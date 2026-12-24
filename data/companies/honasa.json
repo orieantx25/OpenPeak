@@ -1,0 +1,608 @@
+{
+ "id": "honasa",
+ "name": "Honasa Consumer Limited",
+ "short": "Honasa (Mamaearth)",
+ "ticker": "HONASA",
+ "sector": "Beauty and personal care brands",
+ "hq": "Gurugram",
+ "website": "https://honasa.in",
+ "about": "Owns Mamaearth, The Derma Co, Aqualogica, Dr. Sheth's and other beauty brands. It is profitable and carries no loans.",
+ "ownership": "Listed on the Indian stock exchanges and led by its founders, Varun and Ghazal Alagh.",
+ "kind": "startup",
+ "peer": "manufacturing",
+ "unit": "INR crore",
+ "sources": [
+  {
+   "id": "fy26",
+   "title": "Honasa (Mamaearth) annual report 2025-26",
+   "publisher": "Honasa Consumer Limited",
+   "url": "https://honasa.in/cdn/shop/files/Annual_Report_2025-26.pdf",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "id": "fy24",
+   "title": "Honasa (Mamaearth) annual report 2023-24",
+   "publisher": "Honasa Consumer Limited",
+   "url": "https://honasa.in/cdn/shop/files/Annual_Report.pdf",
+   "retrieved": "2026-12-23"
+  }
+ ],
+ "years": [
+  {
+   "fy": "FY23",
+   "end": "2023-03-31",
+   "values": {
+    "revenue": {
+     "v": 1492.75,
+     "src": "fy24",
+     "page": 114
+    },
+    "otherIncome": {
+     "v": 22.52,
+     "src": "fy24",
+     "page": 114
+    },
+    "materials": {
+     "v": 446.73,
+     "src": "fy24",
+     "page": 114
+    },
+    "employeeCost": {
+     "v": 164.88,
+     "src": "fy24",
+     "page": 114
+    },
+    "otherExpenses": {
+     "v": 858.37,
+     "src": "fy24",
+     "page": 114
+    },
+    "depreciation": {
+     "v": 24.96,
+     "src": "fy24",
+     "page": 114
+    },
+    "financeCosts": {
+     "v": 6.66,
+     "src": "fy24",
+     "page": 114
+    },
+    "exceptional": {
+     "v": -154.7,
+     "src": "fy24",
+     "page": 114,
+     "note": "A write-down of goodwill and other intangible assets, with no cash cost"
+    },
+    "pbt": {
+     "v": -141.04,
+     "src": "fy24",
+     "page": 114
+    },
+    "tax": {
+     "v": 9.93,
+     "src": "fy24",
+     "page": 114
+    },
+    "netProfit": {
+     "v": -150.97,
+     "src": "fy24",
+     "page": 114
+    },
+    "totalAssets": {
+     "v": 976.59,
+     "src": "fy24",
+     "page": 114
+    },
+    "currentAssets": {
+     "v": 640.61,
+     "src": "fy24",
+     "page": 114
+    },
+    "inventories": {
+     "v": 110.98,
+     "src": "fy24",
+     "page": 114
+    },
+    "receivables": {
+     "v": 130.78,
+     "src": "fy24",
+     "page": 114
+    },
+    "cash": {
+     "v": 68.06,
+     "src": "fy24",
+     "page": 114,
+     "note": "Cash and other bank balances. More is held in longer bank deposits and long-term investments, which are not counted here"
+    },
+    "currentInvestments": {
+     "v": 260.04,
+     "src": "fy24",
+     "page": 114
+    },
+    "equity": {
+     "v": 605.9,
+     "src": "fy24",
+     "page": 114
+    },
+    "retainedEarnings": {
+     "v": -1893.27,
+     "src": "fy24",
+     "page": 132
+    },
+    "totalLiabilities": {
+     "v": 370.69,
+     "src": "fy24",
+     "page": 114
+    },
+    "currentLiabilities": {
+     "v": 289.28,
+     "src": "fy24",
+     "page": 114
+    },
+    "payables": {
+     "v": 196.67,
+     "src": "fy24",
+     "page": 114
+    },
+    "borrowingsLong": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 114
+    },
+    "borrowingsShort": {
+     "v": 3.61,
+     "src": "fy24",
+     "page": 114
+    },
+    "leaseLiabilities": {
+     "v": 88.58,
+     "src": "fy24",
+     "page": 114
+    },
+    "operatingCashFlow": {
+     "v": -51.55,
+     "src": "fy24",
+     "page": 115
+    },
+    "capex": {
+     "v": 11.72,
+     "src": "fy24",
+     "page": 115
+    }
+   }
+  },
+  {
+   "fy": "FY24",
+   "end": "2024-03-31",
+   "values": {
+    "revenue": {
+     "v": 1919.9,
+     "src": "fy24",
+     "page": 114
+    },
+    "otherIncome": {
+     "v": 49.7,
+     "src": "fy24",
+     "page": 114
+    },
+    "materials": {
+     "v": 580.73,
+     "src": "fy24",
+     "page": 114
+    },
+    "employeeCost": {
+     "v": 170.56,
+     "src": "fy24",
+     "page": 114
+    },
+    "otherExpenses": {
+     "v": 1031.53,
+     "src": "fy24",
+     "page": 114
+    },
+    "depreciation": {
+     "v": 30.62,
+     "src": "fy24",
+     "page": 114
+    },
+    "financeCosts": {
+     "v": 9.04,
+     "src": "fy24",
+     "page": 114
+    },
+    "exceptional": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 114
+    },
+    "pbt": {
+     "v": 147.13,
+     "src": "fy24",
+     "page": 114
+    },
+    "tax": {
+     "v": 36.6,
+     "src": "fy24",
+     "page": 114
+    },
+    "netProfit": {
+     "v": 110.53,
+     "src": "fy24",
+     "page": 114
+    },
+    "totalAssets": {
+     "v": 1632.04,
+     "src": "fy24",
+     "page": 114
+    },
+    "currentAssets": {
+     "v": 1128.34,
+     "src": "fy24",
+     "page": 114
+    },
+    "inventories": {
+     "v": 122.84,
+     "src": "fy24",
+     "page": 114
+    },
+    "receivables": {
+     "v": 159.38,
+     "src": "fy24",
+     "page": 114
+    },
+    "cash": {
+     "v": 485.65,
+     "src": "fy24",
+     "page": 114,
+     "note": "Cash and other bank balances. More is held in longer bank deposits and long-term investments, which are not counted here"
+    },
+    "currentInvestments": {
+     "v": 291.77,
+     "src": "fy24",
+     "page": 114
+    },
+    "equity": {
+     "v": 1095.27,
+     "src": "fy24",
+     "page": 114
+    },
+    "retainedEarnings": {
+     "v": 13.18,
+     "src": "fy24",
+     "page": 132
+    },
+    "totalLiabilities": {
+     "v": 536.77,
+     "src": "fy24",
+     "page": 114
+    },
+    "currentLiabilities": {
+     "v": 413.92,
+     "src": "fy24",
+     "page": 114
+    },
+    "payables": {
+     "v": 294.11,
+     "src": "fy24",
+     "page": 114
+    },
+    "borrowingsLong": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 114
+    },
+    "borrowingsShort": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 114
+    },
+    "leaseLiabilities": {
+     "v": 130.97,
+     "src": "fy24",
+     "page": 114
+    },
+    "operatingCashFlow": {
+     "v": 235.34,
+     "src": "fy24",
+     "page": 115
+    },
+    "capex": {
+     "v": 11.8,
+     "src": "fy24",
+     "page": 115
+    }
+   }
+  },
+  {
+   "fy": "FY25",
+   "end": "2025-03-31",
+   "values": {
+    "revenue": {
+     "v": 2066.95,
+     "src": "fy26",
+     "page": 142
+    },
+    "otherIncome": {
+     "v": 78.73,
+     "src": "fy26",
+     "page": 142
+    },
+    "materials": {
+     "v": 612.92,
+     "src": "fy26",
+     "page": 142
+    },
+    "employeeCost": {
+     "v": 200.42,
+     "src": "fy26",
+     "page": 142
+    },
+    "otherExpenses": {
+     "v": 1185.07,
+     "src": "fy26",
+     "page": 142
+    },
+    "depreciation": {
+     "v": 45.01,
+     "src": "fy26",
+     "page": 142
+    },
+    "financeCosts": {
+     "v": 12.65,
+     "src": "fy26",
+     "page": 142
+    },
+    "exceptional": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 142
+    },
+    "pbt": {
+     "v": 89.61,
+     "src": "fy26",
+     "page": 142
+    },
+    "tax": {
+     "v": 16.93,
+     "src": "fy26",
+     "page": 142
+    },
+    "netProfit": {
+     "v": 72.69,
+     "src": "fy26",
+     "page": 142
+    },
+    "totalAssets": {
+     "v": 1790.14,
+     "src": "fy26",
+     "page": 142
+    },
+    "currentAssets": {
+     "v": 1011.55,
+     "src": "fy26",
+     "page": 142
+    },
+    "inventories": {
+     "v": 158.28,
+     "src": "fy26",
+     "page": 142
+    },
+    "receivables": {
+     "v": 132.33,
+     "src": "fy26",
+     "page": 142
+    },
+    "cash": {
+     "v": 331.29,
+     "src": "fy26",
+     "page": 142,
+     "note": "Cash and other bank balances. More is held in longer bank deposits and long-term investments, which are not counted here"
+    },
+    "currentInvestments": {
+     "v": 304.77,
+     "src": "fy26",
+     "page": 142
+    },
+    "equity": {
+     "v": 1179.83,
+     "src": "fy26",
+     "page": 142
+    },
+    "retainedEarnings": {
+     "v": 85.86,
+     "src": "fy26",
+     "page": 160
+    },
+    "totalLiabilities": {
+     "v": 610.31,
+     "src": "fy26",
+     "page": 142
+    },
+    "currentLiabilities": {
+     "v": 489.75,
+     "src": "fy26",
+     "page": 142
+    },
+    "payables": {
+     "v": 356.79,
+     "src": "fy26",
+     "page": 142
+    },
+    "borrowingsLong": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 142
+    },
+    "borrowingsShort": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 142
+    },
+    "leaseLiabilities": {
+     "v": 136.4,
+     "src": "fy26",
+     "page": 142
+    },
+    "operatingCashFlow": {
+     "v": 102.18,
+     "src": "fy26",
+     "page": 143
+    },
+    "capex": {
+     "v": 20.39,
+     "src": "fy26",
+     "page": 143
+    }
+   }
+  },
+  {
+   "fy": "FY26",
+   "end": "2026-03-31",
+   "values": {
+    "revenue": {
+     "v": 2391.94,
+     "src": "fy26",
+     "page": 142
+    },
+    "otherIncome": {
+     "v": 83.58,
+     "src": "fy26",
+     "page": 142
+    },
+    "materials": {
+     "v": 714.42,
+     "src": "fy26",
+     "page": 142
+    },
+    "employeeCost": {
+     "v": 262.63,
+     "src": "fy26",
+     "page": 142
+    },
+    "otherExpenses": {
+     "v": 1178.73,
+     "src": "fy26",
+     "page": 142
+    },
+    "depreciation": {
+     "v": 44.4,
+     "src": "fy26",
+     "page": 142
+    },
+    "financeCosts": {
+     "v": 13.14,
+     "src": "fy26",
+     "page": 142
+    },
+    "exceptional": {
+     "v": -4.8,
+     "src": "fy26",
+     "page": 142,
+     "note": "One-off charge or gain, shown as gain positive"
+    },
+    "jvShare": {
+     "v": -0.14,
+     "src": "fy26",
+     "page": 142,
+     "note": "Share of an associate or joint venture's result"
+    },
+    "pbt": {
+     "v": 257.26,
+     "src": "fy26",
+     "page": 142
+    },
+    "tax": {
+     "v": 57.07,
+     "src": "fy26",
+     "page": 142
+    },
+    "netProfit": {
+     "v": 200.19,
+     "src": "fy26",
+     "page": 142
+    },
+    "totalAssets": {
+     "v": 2092.49,
+     "src": "fy26",
+     "page": 142
+    },
+    "currentAssets": {
+     "v": 958.94,
+     "src": "fy26",
+     "page": 142
+    },
+    "inventories": {
+     "v": 165.05,
+     "src": "fy26",
+     "page": 142
+    },
+    "receivables": {
+     "v": 198.28,
+     "src": "fy26",
+     "page": 142
+    },
+    "cash": {
+     "v": 213.72,
+     "src": "fy26",
+     "page": 142,
+     "note": "Cash and other bank balances. More is held in longer bank deposits and long-term investments, which are not counted here"
+    },
+    "currentInvestments": {
+     "v": 252.18,
+     "src": "fy26",
+     "page": 142
+    },
+    "equity": {
+     "v": 1411.85,
+     "src": "fy26",
+     "page": 142
+    },
+    "retainedEarnings": {
+     "v": 289.52,
+     "src": "fy26",
+     "page": 160
+    },
+    "totalLiabilities": {
+     "v": 680.64,
+     "src": "fy26",
+     "page": 142
+    },
+    "currentLiabilities": {
+     "v": 568.34,
+     "src": "fy26",
+     "page": 142
+    },
+    "payables": {
+     "v": 377.73,
+     "src": "fy26",
+     "page": 142
+    },
+    "borrowingsLong": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 142
+    },
+    "borrowingsShort": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 142
+    },
+    "leaseLiabilities": {
+     "v": 135.35,
+     "src": "fy26",
+     "page": 142
+    },
+    "operatingCashFlow": {
+     "v": 141.35,
+     "src": "fy26",
+     "page": 143
+    },
+    "capex": {
+     "v": 7.44,
+     "src": "fy26",
+     "page": 143
+    }
+   }
+  }
+ ]
+}

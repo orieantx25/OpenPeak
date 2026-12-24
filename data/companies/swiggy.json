@@ -1,0 +1,632 @@
+{
+ "id": "swiggy",
+ "name": "Swiggy Limited",
+ "short": "Swiggy",
+ "ticker": "SWIGGY",
+ "sector": "Food delivery and quick commerce",
+ "hq": "Bengaluru",
+ "website": "https://www.swiggy.com",
+ "about": "Delivers restaurant food and groceries. It is growing very fast and still spends far more than it earns.",
+ "ownership": "Listed on the stock market in November 2024.",
+ "kind": "startup",
+ "peer": "services",
+ "unit": "INR crore",
+ "sources": [
+  {
+   "id": "fy26",
+   "title": "Swiggy annual report 2025-26",
+   "publisher": "Swiggy Limited",
+   "url": "https://www.swiggy.com/corporate/wp-content/uploads/2026/07/annual-report-2025-26.pdf",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "id": "rhp",
+   "title": "Swiggy prospectus, November 2024",
+   "publisher": "Swiggy Limited",
+   "url": "https://www.swiggy.com/corporate/wp-content/uploads/2025/01/Swiggy-Limited-Prospectus-Final-filing1.pdf",
+   "retrieved": "2026-12-23"
+  }
+ ],
+ "years": [
+  {
+   "fy": "FY23",
+   "end": "2023-03-31",
+   "values": {
+    "revenue": {
+     "v": 8264.6,
+     "src": "rhp",
+     "page": 293
+    },
+    "otherIncome": {
+     "v": 449.86,
+     "src": "rhp",
+     "page": 293
+    },
+    "materials": {
+     "v": 3380.87,
+     "src": "rhp",
+     "page": 293
+    },
+    "employeeCost": {
+     "v": 2129.82,
+     "src": "rhp",
+     "page": 293
+    },
+    "otherExpenses": {
+     "v": 7029.73,
+     "src": "rhp",
+     "page": 293,
+     "note": "Advertising, delivery and other expenses"
+    },
+    "depreciation": {
+     "v": 285.79,
+     "src": "rhp",
+     "page": 293
+    },
+    "financeCosts": {
+     "v": 58.19,
+     "src": "rhp",
+     "page": 293
+    },
+    "exceptional": {
+     "v": -9.26,
+     "src": "rhp",
+     "page": 293,
+     "note": "One-off charge or gain, shown as gain positive"
+    },
+    "jvShare": {
+     "v": -0.1,
+     "src": "rhp",
+     "page": 293,
+     "note": "Share of an associate or joint venture's result"
+    },
+    "pbt": {
+     "v": -4179.31,
+     "src": "rhp",
+     "page": 293
+    },
+    "tax": {
+     "v": 0.0,
+     "src": "rhp",
+     "page": 293
+    },
+    "netProfit": {
+     "v": -4179.31,
+     "src": "rhp",
+     "page": 293
+    },
+    "totalAssets": {
+     "v": 11280.65,
+     "src": "rhp",
+     "page": 292
+    },
+    "currentAssets": {
+     "v": 7822.7,
+     "src": "rhp",
+     "page": 292
+    },
+    "inventories": {
+     "v": 10.64,
+     "src": "rhp",
+     "page": 292
+    },
+    "receivables": {
+     "v": 1062.35,
+     "src": "rhp",
+     "page": 292
+    },
+    "cash": {
+     "v": 863.92,
+     "src": "rhp",
+     "page": 292,
+     "note": "Cash and other bank balances"
+    },
+    "currentInvestments": {
+     "v": 4857.15,
+     "src": "rhp",
+     "page": 292
+    },
+    "equity": {
+     "v": 9056.61,
+     "src": "rhp",
+     "page": 292
+    },
+    "retainedEarnings": {
+     "v": -27074.33,
+     "src": "rhp",
+     "page": 295
+    },
+    "totalLiabilities": {
+     "v": 2224.03,
+     "src": "rhp",
+     "page": 292
+    },
+    "currentLiabilities": {
+     "v": 1703.53,
+     "src": "rhp",
+     "page": 292
+    },
+    "payables": {
+     "v": 873.17,
+     "src": "rhp",
+     "page": 292
+    },
+    "borrowingsLong": {
+     "v": 0.0,
+     "src": "rhp",
+     "page": 292
+    },
+    "borrowingsShort": {
+     "v": 0.0,
+     "src": "rhp",
+     "page": 292
+    },
+    "leaseLiabilities": {
+     "v": 599.6,
+     "src": "rhp",
+     "page": 292
+    },
+    "operatingCashFlow": {
+     "v": -4059.91,
+     "src": "rhp",
+     "page": 296
+    },
+    "capex": {
+     "v": 168.3,
+     "src": "rhp",
+     "page": 296
+    }
+   }
+  },
+  {
+   "fy": "FY24",
+   "end": "2024-03-31",
+   "values": {
+    "revenue": {
+     "v": 11247.39,
+     "src": "rhp",
+     "page": 293
+    },
+    "otherIncome": {
+     "v": 386.96,
+     "src": "rhp",
+     "page": 293
+    },
+    "materials": {
+     "v": 4604.2,
+     "src": "rhp",
+     "page": 293
+    },
+    "employeeCost": {
+     "v": 2012.16,
+     "src": "rhp",
+     "page": 293
+    },
+    "otherExpenses": {
+     "v": 6839.03,
+     "src": "rhp",
+     "page": 293,
+     "note": "Advertising, delivery and other expenses"
+    },
+    "depreciation": {
+     "v": 420.59,
+     "src": "rhp",
+     "page": 293
+    },
+    "financeCosts": {
+     "v": 71.4,
+     "src": "rhp",
+     "page": 293
+    },
+    "exceptional": {
+     "v": -30.59,
+     "src": "rhp",
+     "page": 293,
+     "note": "One-off charge or gain, shown as gain positive"
+    },
+    "jvShare": {
+     "v": -6.61,
+     "src": "rhp",
+     "page": 293,
+     "note": "Share of an associate or joint venture's result"
+    },
+    "pbt": {
+     "v": -2350.24,
+     "src": "rhp",
+     "page": 293
+    },
+    "tax": {
+     "v": 0.0,
+     "src": "rhp",
+     "page": 293
+    },
+    "netProfit": {
+     "v": -2350.24,
+     "src": "rhp",
+     "page": 293
+    },
+    "totalAssets": {
+     "v": 10529.42,
+     "src": "rhp",
+     "page": 292
+    },
+    "currentAssets": {
+     "v": 6736.63,
+     "src": "rhp",
+     "page": 292
+    },
+    "inventories": {
+     "v": 48.69,
+     "src": "rhp",
+     "page": 292
+    },
+    "receivables": {
+     "v": 963.85,
+     "src": "rhp",
+     "page": 292
+    },
+    "cash": {
+     "v": 890.85,
+     "src": "rhp",
+     "page": 292,
+     "note": "Cash and other bank balances"
+    },
+    "currentInvestments": {
+     "v": 3728.47,
+     "src": "rhp",
+     "page": 292
+    },
+    "equity": {
+     "v": 7791.46,
+     "src": "rhp",
+     "page": 292
+    },
+    "retainedEarnings": {
+     "v": -29424.57,
+     "src": "rhp",
+     "page": 295
+    },
+    "totalLiabilities": {
+     "v": 2737.96,
+     "src": "rhp",
+     "page": 292
+    },
+    "currentLiabilities": {
+     "v": 2106.8,
+     "src": "rhp",
+     "page": 292
+    },
+    "payables": {
+     "v": 880.9,
+     "src": "rhp",
+     "page": 292
+    },
+    "borrowingsLong": {
+     "v": 95.98,
+     "src": "rhp",
+     "page": 292
+    },
+    "borrowingsShort": {
+     "v": 115.21,
+     "src": "rhp",
+     "page": 292
+    },
+    "leaseLiabilities": {
+     "v": 653.0,
+     "src": "rhp",
+     "page": 292
+    },
+    "operatingCashFlow": {
+     "v": -1312.74,
+     "src": "rhp",
+     "page": 296
+    },
+    "capex": {
+     "v": 351.71,
+     "src": "rhp",
+     "page": 296
+    }
+   }
+  },
+  {
+   "fy": "FY25",
+   "end": "2025-03-31",
+   "values": {
+    "revenue": {
+     "v": 15227.0,
+     "src": "fy26",
+     "page": 118
+    },
+    "otherIncome": {
+     "v": 396.0,
+     "src": "fy26",
+     "page": 118
+    },
+    "materials": {
+     "v": 6001.0,
+     "src": "fy26",
+     "page": 118
+    },
+    "employeeCost": {
+     "v": 2549.0,
+     "src": "fy26",
+     "page": 118
+    },
+    "otherExpenses": {
+     "v": 9462.0,
+     "src": "fy26",
+     "page": 118,
+     "note": "Advertising, delivery and other expenses"
+    },
+    "depreciation": {
+     "v": 612.0,
+     "src": "fy26",
+     "page": 118
+    },
+    "financeCosts": {
+     "v": 101.0,
+     "src": "fy26",
+     "page": 118
+    },
+    "exceptional": {
+     "v": -12.0,
+     "src": "fy26",
+     "page": 118,
+     "note": "One-off charge or gain, shown as gain positive"
+    },
+    "jvShare": {
+     "v": -3.0,
+     "src": "fy26",
+     "page": 118,
+     "note": "Share of an associate or joint venture's result"
+    },
+    "pbt": {
+     "v": -3117.0,
+     "src": "fy26",
+     "page": 118
+    },
+    "tax": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 118
+    },
+    "netProfit": {
+     "v": -3117.0,
+     "src": "fy26",
+     "page": 118
+    },
+    "totalAssets": {
+     "v": 15205.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "currentAssets": {
+     "v": 9106.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "inventories": {
+     "v": 55.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "receivables": {
+     "v": 2463.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "cash": {
+     "v": 3300.0,
+     "src": "fy26",
+     "page": 117,
+     "note": "Cash and other bank balances. More is held in longer bank deposits and long-term investments, which are not counted here"
+    },
+    "currentInvestments": {
+     "v": 1323.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "equity": {
+     "v": 10220.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "retainedEarnings": {
+     "v": -32539.0,
+     "src": "fy26",
+     "page": 119
+    },
+    "totalLiabilities": {
+     "v": 4985.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "currentLiabilities": {
+     "v": 3587.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "payables": {
+     "v": 1818.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "borrowingsLong": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "borrowingsShort": {
+     "v": 28.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "leaseLiabilities": {
+     "v": 1674.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "operatingCashFlow": {
+     "v": -2169.0,
+     "src": "fy26",
+     "page": 119
+    },
+    "capex": {
+     "v": 750.0,
+     "src": "fy26",
+     "page": 119
+    }
+   }
+  },
+  {
+   "fy": "FY26",
+   "end": "2026-03-31",
+   "values": {
+    "revenue": {
+     "v": 23053.0,
+     "src": "fy26",
+     "page": 118
+    },
+    "otherIncome": {
+     "v": 508.0,
+     "src": "fy26",
+     "page": 118
+    },
+    "materials": {
+     "v": 10067.0,
+     "src": "fy26",
+     "page": 118
+    },
+    "employeeCost": {
+     "v": 2716.0,
+     "src": "fy26",
+     "page": 118
+    },
+    "otherExpenses": {
+     "v": 13501.0,
+     "src": "fy26",
+     "page": 118,
+     "note": "Advertising, delivery and other expenses"
+    },
+    "depreciation": {
+     "v": 1217.0,
+     "src": "fy26",
+     "page": 118
+    },
+    "financeCosts": {
+     "v": 200.0,
+     "src": "fy26",
+     "page": 118
+    },
+    "exceptional": {
+     "v": -10.0,
+     "src": "fy26",
+     "page": 118,
+     "note": "One-off charge or gain, shown as gain positive"
+    },
+    "jvShare": {
+     "v": -4.0,
+     "src": "fy26",
+     "page": 118,
+     "note": "Share of an associate or joint venture's result"
+    },
+    "pbt": {
+     "v": -4154.0,
+     "src": "fy26",
+     "page": 118
+    },
+    "tax": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 118
+    },
+    "netProfit": {
+     "v": -4154.0,
+     "src": "fy26",
+     "page": 118
+    },
+    "totalAssets": {
+     "v": 25237.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "currentAssets": {
+     "v": 16327.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "inventories": {
+     "v": 76.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "receivables": {
+     "v": 4048.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "cash": {
+     "v": 4043.0,
+     "src": "fy26",
+     "page": 117,
+     "note": "Cash and other bank balances. More is held in longer bank deposits and long-term investments, which are not counted here"
+    },
+    "currentInvestments": {
+     "v": 3269.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "equity": {
+     "v": 18314.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "retainedEarnings": {
+     "v": -36693.0,
+     "src": "fy26",
+     "page": 119
+    },
+    "totalLiabilities": {
+     "v": 6923.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "currentLiabilities": {
+     "v": 4877.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "payables": {
+     "v": 2278.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "borrowingsLong": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "borrowingsShort": {
+     "v": 100.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "leaseLiabilities": {
+     "v": 2451.0,
+     "src": "fy26",
+     "page": 117
+    },
+    "operatingCashFlow": {
+     "v": -2898.0,
+     "src": "fy26",
+     "page": 119
+    },
+    "capex": {
+     "v": 919.0,
+     "src": "fy26",
+     "page": 119
+    }
+   }
+  }
+ ]
+}

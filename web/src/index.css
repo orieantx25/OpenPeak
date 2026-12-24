@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/standard.css";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+/* s1 to s3 are chart series, c1 to c5 are the five costs in the ₹100 picture. Both sets were checked for colour-blind readers. */
+:root { --paper:#fff; --card:#f4f2fe; --ink:#170f3d; --muted:#5d5682; --line:#170f3d22; --sun:#ffb21f; --on-sun:#170f3d; --night:#170f3d; --on-night:#fff7e6; --rani:#d81e5b; --neel:#4a42d0;
+  --sky:#ffb21f; --on-sky:#170f3d; --disc:#ffe3a1; --hill:#4a42d0; --hill-2:#332b9f; --rani-2:#a40f41; --snow:#fff7e6;
+  --good:#0a6b55; --warn:#8a4b00; --bad:#b8123f; --s1:#4a42d0; --s2:#cf7c00; --s3:#d81e5b; --c1:#4a42d0; --c2:#0b8a74; --c3:#cf7c00; --c4:#d81e5b; --c5:#1b86c9; color-scheme:light }
+[data-theme=dark] { --paper:#100a2e; --card:#1b1446; --ink:#f6f1ff; --muted:#b3abd8; --line:#f6f1ff26; --night:#080420; --neel:#3f37b8; --rani:#c2154d;
+  --sky:#261b6b; --on-sky:#fff7e6; --disc:#7a2a8c; --hill:#6a62ea; --hill-2:#483fc0; --rani-2:#9c1040;
+  --good:#5fd6b4; --warn:#ffbe55; --bad:#ff8fae; --s1:#7f79f2; --s2:#c98500; --s3:#ee4b80; --c1:#7f79f2; --c2:#1a9e86; --c3:#c98500; --c4:#ee4b80; --c5:#3a97d8; color-scheme:dark }
+@theme inline {
+  --color-paper:var(--paper); --color-card:var(--card); --color-ink:var(--ink); --color-muted:var(--muted); --color-line:var(--line); --color-sun:var(--sun); --color-onsun:var(--on-sun);
+  --color-night:var(--night); --color-onnight:var(--on-night); --color-rani:var(--rani); --color-neel:var(--neel); --color-good:var(--good); --color-warn:var(--warn); --color-bad:var(--bad);
+  --font-sans:"Archivo Variable",system-ui,sans-serif; --font-display:"Archivo Variable",system-ui,sans-serif;
+}
+@layer base {
+  html { scroll-behavior:smooth }
+  body { background:var(--paper); color:var(--ink); font-family:var(--font-sans); font-size:17px; line-height:1.5; -webkit-font-smoothing:antialiased; overflow-x:clip }
+  h1,h2,h3,.poster { font-stretch:82%; font-weight:780; letter-spacing:-.022em; line-height:1.02; text-wrap:balance }
+  h3 { line-height:1.12; letter-spacing:-.012em }
+  a,button,input,select,summary { outline-offset:3px } :focus-visible { outline:3px solid var(--s1) } .on-colour :focus-visible, .on-colour:focus-visible { outline-color:currentColor }
+  button,summary,select { cursor:pointer }
+  input[type=range] { accent-color:var(--s1); width:100% }
+}
+@layer components {
+  .wrap { max-width:1240px; margin-inline:auto; padding-inline:clamp(20px,4vw,40px) }
+  .card { background:var(--card); border-radius:18px }
+  .h-page { font-size:clamp(2.9rem,7.4vw,6.2rem) } .h-sec { font-size:clamp(2.1rem,4.4vw,3.6rem) }
+  .btn { display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:0 20px; border-radius:12px; font-weight:650; border:2px solid currentColor; transition:background .18s,color .18s }
+  .btn:hover { background:color-mix(in srgb,currentColor 12%,transparent) } .btn svg { transition:transform .18s } .btn:hover svg { transform:translateX(4px) }
+  .btn-main { background:var(--ink); color:var(--paper); border-color:var(--ink) } .btn-main:hover { background:color-mix(in srgb,var(--ink) 84%,var(--s1)) }
+  .num { font-variant-numeric:tabular-nums } .poster { font-variant-numeric:tabular-nums }
+  .picker { width:100%; min-height:48px } .picker::file-selector-button { font:inherit; font-weight:600; min-height:48px; padding:0 20px; margin-right:14px; border:2px solid var(--ink); border-radius:12px; background:transparent; color:var(--ink); cursor:pointer } .picker::file-selector-button:hover { background:var(--ink); color:var(--paper) }
+  .field { min-height:48px; padding:0 14px; border:2px solid var(--line); border-radius:12px; background:var(--paper); color:var(--ink); max-width:100% }
+  .link { text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:2px; text-decoration-color:color-mix(in srgb,currentColor 35%,transparent) } .link:hover { text-decoration-color:currentColor }
+  .pick { min-height:44px; padding:0 16px; border-radius:12px; font-weight:600; border:2px solid color-mix(in srgb,currentColor 28%,transparent) } .pick:hover { border-color:currentColor }
+  .peak { transform-box:fill-box; transform-origin:50% 100%; animation:rise .9s cubic-bezier(.2,.9,.25,1) both } .sunrise { animation:sunrise 1.2s ease-out both } .late { animation:late .5s .75s both }
+  .coin { transition:fill .35s } .peak-link .hill { transition:opacity .2s } .range:hover .peak-link:not(:hover) .hill { opacity:.72 }
+}
+@keyframes rise { from { transform:scaleY(0) } } @keyframes sunrise { from { transform:translateY(120px) } } @keyframes late { from { opacity:0 } }
+/* Marks inside an element wait until it is first seen, then draw. --i staggers them. */
+@media (prefers-reduced-motion:no-preference) {
+  .widen,.grow-up,.pop,.drop { transform-box:fill-box; transition:transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*55ms),opacity .4s calc(var(--i,0)*55ms),fill .35s }
+  .widen { transform-origin:0 50% } .from-right { transform-origin:100% 50% } .grow-up { transform-origin:50% 100% } .grow-down { transform-origin:50% 0 } .pop { transform-origin:50% 50% }
+  .draw { stroke-dasharray:1; transition:stroke-dashoffset 1.5s cubic-bezier(.4,0,.2,1) .15s } .late-in { transition:opacity .6s .9s }
+  .wait:not(.seen) .widen { transform:scaleX(0) } .wait:not(.seen) .grow-up { transform:scaleY(0) } .wait:not(.seen) .pop { transform:scale(0) } .wait:not(.seen) .drop { transform:translateY(-60px); opacity:0 }
+  .wait:not(.seen) .draw { stroke-dashoffset:1 } .wait:not(.seen) .late-in { opacity:0 }
+  ::view-transition-old(root) { animation:.18s ease-in both page-out } ::view-transition-new(root) { animation:.32s cubic-bezier(.2,.8,.2,1) both page-in }
+  .site-head { view-transition-name:site-head } .nav-on { view-transition-name:nav-on }
+}
+@keyframes page-out { to { opacity:0; transform:translateY(-10px) } } @keyframes page-in { from { opacity:0; transform:translateY(26px) } }
+/* The menu floats over every page as a dark pill, so it reads on any colour. */
+.nav-pill { background:#170f3d; color:#fff7e6; box-shadow:0 0 0 1.5px #fff7e629,0 10px 30px #0b042840 } [data-theme=dark] .nav-pill { background:#261b6b }
+@media (max-width:1023.9px) { #main-menu { background:#170f3d; box-shadow:0 0 0 1.5px #fff7e629,0 18px 50px #0b042870 } [data-theme=dark] #main-menu { background:#261b6b } }
+.toc { background:var(--card); box-shadow:0 0 0 1.5px var(--line),0 8px 24px #0b04281f; scrollbar-width:none } .toc::-webkit-scrollbar { display:none }
+/* Effects tied to the scroll position. Browsers without them show the finished page. */
+.reading { position:fixed; inset:0 0 auto; height:5px; z-index:60; background:var(--rani); transform-origin:0 50%; transform:scaleX(0) }
+@supports (animation-timeline:scroll()) {
+  .reading { animation:read 1ms linear both; animation-timeline:scroll(root block) }
+  @media (prefers-reduced-motion:no-preference) {
+    .rise { animation:lift 1ms linear both; animation-timeline:view(); animation-range:entry 0% entry min(100%,45svh) }
+    .sunset { animation:set 1ms linear both; animation-timeline:scroll(root block); animation-range:0 90svh }
+    .hero-text { animation:drift 1ms linear both; animation-timeline:scroll(root block); animation-range:0 90svh }
+    .poster-art { animation:drift 1ms linear both; animation-timeline:scroll(root block); animation-range:0 70svh }
+    .stack-card .poster-art { animation:slide 1ms linear both; animation-timeline:view(); animation-range:entry 0% cover 50% }
+    .stack-card { position:sticky; top:0 } .stack-card > .wrap { animation:none }
+  }
+}
+@keyframes read { to { transform:scaleX(1) } } @keyframes lift { from { transform:translateY(70px) } } @keyframes set { to { transform:translateY(34svh) } } @keyframes drift { to { transform:translateY(9svh) } } @keyframes slide { from { transform:translateX(38%) } }
+.stack-card { display:flex }
+/* Front page */
+.band { transform-box:fill-box; transform-origin:50% 100%; transition:transform .7s cubic-bezier(.2,.8,.2,1) } .caption { animation:say .5s cubic-bezier(.2,.8,.2,1) both } .hint { animation:hint 1.8s ease-in-out infinite alternate } .twinkle { animation:twinkle 3.4s ease-in-out infinite alternate }
+@keyframes say { from { transform:translateY(26px); opacity:0 } } @keyframes hint { to { transform:translateY(8px) } } @keyframes twinkle { to { opacity:.15 } }
+.dial { accent-color:var(--sun); height:40px } .ask summary { list-style:none } .ask summary::-webkit-details-marker { display:none } .ask summary svg { transition:transform .25s } .ask[open] summary svg { transform:rotate(45deg) }
+.who { transition:background .25s,color .25s,padding .25s } @media (hover:hover) { .who:hover { background:var(--sun); color:var(--on-sun); padding-inline:28px } .proof:hover { background:color-mix(in srgb,var(--on-night) 8%,transparent) } }
+@supports (animation-timeline:scroll()) { @media (prefers-reduced-motion:no-preference) {
+  .closing { animation:up 1ms linear both; animation-timeline:view(); animation-range:entry 0% cover 60% }
+} }
+@keyframes up { from { translate:0 40vw } }
+.berg { transition:opacity .55s } .swell { animation:swell 9s linear infinite } .swell.slow { animation-duration:16s } .bob { animation:bob 3.4s ease-in-out infinite alternate }
+@keyframes swell { to { transform:translateX(120px) } } @keyframes bob { from { transform:rotate(-2.5deg) translateY(3px) } to { transform:rotate(2.5deg) translateY(-4px) } }
+@media (prefers-reduced-motion:reduce) { *,*::before { animation:none!important; transition:none!important; scroll-behavior:auto!important } }
+@media print { .wait :is(.widen,.grow-up,.pop,.drop) { transform:none!important; opacity:1!important } .wait .draw { stroke-dashoffset:0!important } .wait .late-in { opacity:1!important } header,footer,nav,.no-print { display:none!important } body { background:#fff } .card { break-inside:avoid } }

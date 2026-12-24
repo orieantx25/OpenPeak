@@ -1,0 +1,16 @@
+{
+  "benchmark": {
+    "period": "FY25", "companies": 7992,
+    "title": "Reserve Bank of India, finances of non-government non-financial public limited companies, 2024-25",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62475",
+    "salesGrowth": { "all": 7.8, "manufacturing": 6.3, "services": 10.1 },
+    "interestCover": { "all": 4.3, "manufacturing": 6.8, "services": 3.4 },
+    "debtToEquity": 29.8, "profitGrowth": 23.1
+  },
+  "startups": {
+    "asOf": "31 March 2026", "total": "2.23 lakh", "jobs": "23.36 lakh", "year": "FY26", "recognised": 55200, "before": 36400,
+    "title": "Government of India, Startup India update, Press Information Bureau",
+    "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2253019",
+    "states": [["Maharashtra", 38660], ["Karnataka", 22600], ["Uttar Pradesh", 21960], ["Delhi", 21120], ["Gujarat", 19270], ["Tamil Nadu", 14830], ["Telangana", 12520], ["Haryana", 11620], ["Kerala", 8620], ["Rajasthan", 8100]]
+  }
+}

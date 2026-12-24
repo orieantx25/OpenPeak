@@ -1,0 +1,634 @@
+{
+ "id": "nazara",
+ "name": "Nazara Technologies Limited",
+ "short": "Nazara",
+ "ticker": "NAZARA",
+ "sector": "Mobile games and esports",
+ "hq": "Mumbai",
+ "website": "https://www.nazara.com",
+ "about": "Owns mobile and PC games, sports websites and game centres, mostly bought from others. FY26 holds two very large one-off entries: a gain on its esports company Nodwin, and a write-off of its share in an online poker company.",
+ "ownership": "Listed on the Indian stock exchanges since 2021.",
+ "kind": "startup",
+ "peer": "services",
+ "unit": "INR crore",
+ "sources": [
+  {
+   "id": "fy26",
+   "title": "Nazara annual report 2025-26",
+   "publisher": "Nazara Technologies Limited",
+   "url": "https://investors.nazara.com/content/pdfs/financials/1788771752-nazara-ar-2025-26-final.pdf",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "fy24",
+   "title": "Nazara annual report 2023-24",
+   "publisher": "Nazara Technologies Limited",
+   "url": "https://investors.nazara.com/content/pdfs/financials/66dc94e6f5bef418812cb708_annual-report-fy-23-24.pdf",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "years": [
+  {
+   "fy": "FY23",
+   "end": "2023-03-31",
+   "values": {
+    "revenue": {
+     "v": 1091.02,
+     "src": "fy24",
+     "page": 229,
+     "note": "Continuing business only"
+    },
+    "otherIncome": {
+     "v": 49.48,
+     "src": "fy24",
+     "page": 229
+    },
+    "materials": {
+     "v": 54.21,
+     "src": "fy24",
+     "page": 229
+    },
+    "employeeCost": {
+     "v": 149.01,
+     "src": "fy24",
+     "page": 229
+    },
+    "otherExpenses": {
+     "v": 786.61,
+     "src": "fy24",
+     "page": 229,
+     "note": "Includes content, advertising, commission and impairment, which the report shows separately"
+    },
+    "depreciation": {
+     "v": 57.15,
+     "src": "fy24",
+     "page": 229
+    },
+    "financeCosts": {
+     "v": 4.72,
+     "src": "fy24",
+     "page": 229
+    },
+    "exceptional": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 229
+    },
+    "jvShare": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 229
+    },
+    "pbt": {
+     "v": 88.8,
+     "src": "fy24",
+     "page": 229
+    },
+    "tax": {
+     "v": 25.42,
+     "src": "fy24",
+     "page": 229
+    },
+    "netProfit": {
+     "v": 63.38,
+     "src": "fy24",
+     "page": 229,
+     "note": "Continuing business only. The closed business lost a further ₹2 crore"
+    },
+    "totalAssets": {
+     "v": 1701.78,
+     "src": "fy24",
+     "page": 228
+    },
+    "currentAssets": {
+     "v": 997.44,
+     "src": "fy24",
+     "page": 228
+    },
+    "inventories": {
+     "v": 24.55,
+     "src": "fy24",
+     "page": 228
+    },
+    "receivables": {
+     "v": 186.05,
+     "src": "fy24",
+     "page": 228
+    },
+    "cash": {
+     "v": 329.24,
+     "src": "fy24",
+     "page": 228,
+     "note": "Cash and other bank balances"
+    },
+    "currentInvestments": {
+     "v": 266.78,
+     "src": "fy24",
+     "page": 228
+    },
+    "equity": {
+     "v": 1316.63,
+     "src": "fy24",
+     "page": 228
+    },
+    "totalLiabilities": {
+     "v": 385.15,
+     "src": "fy24",
+     "page": 228
+    },
+    "currentLiabilities": {
+     "v": 334.33,
+     "src": "fy24",
+     "page": 228
+    },
+    "payables": {
+     "v": 198.22,
+     "src": "fy24",
+     "page": 228
+    },
+    "borrowingsLong": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 228
+    },
+    "borrowingsShort": {
+     "v": 30.42,
+     "src": "fy24",
+     "page": 228
+    },
+    "leaseLiabilities": {
+     "v": 7.72,
+     "src": "fy24",
+     "page": 228
+    },
+    "retainedEarnings": {
+     "v": 134.64,
+     "src": "fy24",
+     "page": 232
+    },
+    "operatingCashFlow": {
+     "v": 8.09,
+     "src": "fy24",
+     "page": 230
+    },
+    "capex": {
+     "v": 8.27,
+     "src": "fy24",
+     "page": 230
+    }
+   }
+  },
+  {
+   "fy": "FY24",
+   "end": "2024-03-31",
+   "values": {
+    "revenue": {
+     "v": 1138.28,
+     "src": "fy24",
+     "page": 229,
+     "note": "Continuing business only"
+    },
+    "otherIncome": {
+     "v": 79.63,
+     "src": "fy24",
+     "page": 229
+    },
+    "materials": {
+     "v": 80.28,
+     "src": "fy24",
+     "page": 229
+    },
+    "employeeCost": {
+     "v": 186.0,
+     "src": "fy24",
+     "page": 229
+    },
+    "otherExpenses": {
+     "v": 772.39,
+     "src": "fy24",
+     "page": 229,
+     "note": "Includes content, advertising, commission and impairment, which the report shows separately"
+    },
+    "depreciation": {
+     "v": 66.99,
+     "src": "fy24",
+     "page": 229
+    },
+    "financeCosts": {
+     "v": 6.8,
+     "src": "fy24",
+     "page": 229
+    },
+    "exceptional": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 229
+    },
+    "jvShare": {
+     "v": -2.01,
+     "src": "fy24",
+     "page": 229
+    },
+    "pbt": {
+     "v": 103.44,
+     "src": "fy24",
+     "page": 229
+    },
+    "tax": {
+     "v": 13.98,
+     "src": "fy24",
+     "page": 229
+    },
+    "netProfit": {
+     "v": 89.46,
+     "src": "fy24",
+     "page": 229,
+     "note": "Continuing business only. The closed business lost a further ₹15 crore"
+    },
+    "totalAssets": {
+     "v": 2761.78,
+     "src": "fy24",
+     "page": 228
+    },
+    "currentAssets": {
+     "v": 1896.83,
+     "src": "fy24",
+     "page": 228
+    },
+    "inventories": {
+     "v": 2.11,
+     "src": "fy24",
+     "page": 228
+    },
+    "receivables": {
+     "v": 274.93,
+     "src": "fy24",
+     "page": 228
+    },
+    "cash": {
+     "v": 1209.71,
+     "src": "fy24",
+     "page": 228,
+     "note": "Cash and other bank balances"
+    },
+    "currentInvestments": {
+     "v": 224.17,
+     "src": "fy24",
+     "page": 228
+    },
+    "equity": {
+     "v": 2334.55,
+     "src": "fy24",
+     "page": 228
+    },
+    "totalLiabilities": {
+     "v": 427.23,
+     "src": "fy24",
+     "page": 228
+    },
+    "currentLiabilities": {
+     "v": 382.11,
+     "src": "fy24",
+     "page": 228
+    },
+    "payables": {
+     "v": 240.07,
+     "src": "fy24",
+     "page": 228
+    },
+    "borrowingsLong": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 228
+    },
+    "borrowingsShort": {
+     "v": 9.28,
+     "src": "fy24",
+     "page": 228
+    },
+    "leaseLiabilities": {
+     "v": 18.42,
+     "src": "fy24",
+     "page": 228
+    },
+    "retainedEarnings": {
+     "v": 237.17,
+     "src": "fy24",
+     "page": 233
+    },
+    "operatingCashFlow": {
+     "v": 90.79,
+     "src": "fy24",
+     "page": 230
+    },
+    "capex": {
+     "v": 26.85,
+     "src": "fy24",
+     "page": 230
+    }
+   }
+  },
+  {
+   "fy": "FY25",
+   "end": "2025-03-31",
+   "values": {
+    "revenue": {
+     "v": 1623.91,
+     "src": "fy26",
+     "page": 251,
+     "note": "Continuing business only"
+    },
+    "otherIncome": {
+     "v": 91.53,
+     "src": "fy26",
+     "page": 251
+    },
+    "materials": {
+     "v": 40.07,
+     "src": "fy26",
+     "page": 251
+    },
+    "employeeCost": {
+     "v": 287.44,
+     "src": "fy26",
+     "page": 251
+    },
+    "otherExpenses": {
+     "v": 1174.73,
+     "src": "fy26",
+     "page": 251,
+     "note": "Includes content, advertising, commission and impairment, which the report shows separately"
+    },
+    "depreciation": {
+     "v": 117.69,
+     "src": "fy26",
+     "page": 251
+    },
+    "financeCosts": {
+     "v": 9.94,
+     "src": "fy26",
+     "page": 251
+    },
+    "exceptional": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 251
+    },
+    "jvShare": {
+     "v": -7.7,
+     "src": "fy26",
+     "page": 251
+    },
+    "pbt": {
+     "v": 77.87,
+     "src": "fy26",
+     "page": 251
+    },
+    "tax": {
+     "v": 15.34,
+     "src": "fy26",
+     "page": 251
+    },
+    "netProfit": {
+     "v": 62.53,
+     "src": "fy26",
+     "page": 251,
+     "note": "Continuing business only. The closed business lost a further ₹12 crore"
+    },
+    "totalAssets": {
+     "v": 4435.47,
+     "src": "fy26",
+     "page": 250
+    },
+    "currentAssets": {
+     "v": 1407.73,
+     "src": "fy26",
+     "page": 250
+    },
+    "inventories": {
+     "v": 2.52,
+     "src": "fy26",
+     "page": 250
+    },
+    "receivables": {
+     "v": 575.99,
+     "src": "fy26",
+     "page": 250
+    },
+    "cash": {
+     "v": 458.17,
+     "src": "fy26",
+     "page": 250,
+     "note": "Cash and other bank balances"
+    },
+    "currentInvestments": {
+     "v": 194.42,
+     "src": "fy26",
+     "page": 250
+    },
+    "equity": {
+     "v": 3237.34,
+     "src": "fy26",
+     "page": 250
+    },
+    "totalLiabilities": {
+     "v": 1198.13,
+     "src": "fy26",
+     "page": 250
+    },
+    "currentLiabilities": {
+     "v": 925.91,
+     "src": "fy26",
+     "page": 250
+    },
+    "payables": {
+     "v": 547.24,
+     "src": "fy26",
+     "page": 250
+    },
+    "borrowingsLong": {
+     "v": 91.94,
+     "src": "fy26",
+     "page": 250
+    },
+    "borrowingsShort": {
+     "v": 49.33,
+     "src": "fy26",
+     "page": 250
+    },
+    "leaseLiabilities": {
+     "v": 77.59,
+     "src": "fy26",
+     "page": 250
+    },
+    "retainedEarnings": {
+     "v": 46.81,
+     "src": "fy26",
+     "page": 254
+    },
+    "operatingCashFlow": {
+     "v": 65.5,
+     "src": "fy26",
+     "page": 252
+    },
+    "capex": {
+     "v": 147.78,
+     "src": "fy26",
+     "page": 252
+    }
+   }
+  },
+  {
+   "fy": "FY26",
+   "end": "2026-03-31",
+   "values": {
+    "revenue": {
+     "v": 1828.98,
+     "src": "fy26",
+     "page": 251,
+     "note": "Continuing business only. Nodwin is left out from 13 August 2025, when it stopped being a subsidiary"
+    },
+    "otherIncome": {
+     "v": 145.12,
+     "src": "fy26",
+     "page": 251,
+     "note": "The report also counts a one-off gain of ₹1,098 crore here. This site shows it with one-off items"
+    },
+    "materials": {
+     "v": 27.84,
+     "src": "fy26",
+     "page": 251
+    },
+    "employeeCost": {
+     "v": 314.47,
+     "src": "fy26",
+     "page": 251
+    },
+    "otherExpenses": {
+     "v": 1237.66,
+     "src": "fy26",
+     "page": 251,
+     "note": "Includes content, advertising, commission and impairment, which the report shows separately"
+    },
+    "depreciation": {
+     "v": 230.56,
+     "src": "fy26",
+     "page": 251
+    },
+    "financeCosts": {
+     "v": 22.49,
+     "src": "fy26",
+     "page": 251
+    },
+    "exceptional": {
+     "v": 182.67,
+     "src": "fy26",
+     "page": 251,
+     "note": "A ₹1,098 crore gain, not in cash, from revaluing Nodwin when it stopped being a subsidiary, less a ₹915 crore write-off of its share in the owner of PokerBaazi after the 2025 law on online money games"
+    },
+    "jvShare": {
+     "v": -278.48,
+     "src": "fy26",
+     "page": 251
+    },
+    "pbt": {
+     "v": 45.27,
+     "src": "fy26",
+     "page": 251
+    },
+    "tax": {
+     "v": -21.75,
+     "src": "fy26",
+     "page": 251
+    },
+    "netProfit": {
+     "v": 67.02,
+     "src": "fy26",
+     "page": 251,
+     "note": "Continuing business only"
+    },
+    "totalAssets": {
+     "v": 4371.18,
+     "src": "fy26",
+     "page": 250
+    },
+    "currentAssets": {
+     "v": 1238.39,
+     "src": "fy26",
+     "page": 250
+    },
+    "inventories": {
+     "v": 3.43,
+     "src": "fy26",
+     "page": 250
+    },
+    "receivables": {
+     "v": 376.22,
+     "src": "fy26",
+     "page": 250
+    },
+    "cash": {
+     "v": 255.12,
+     "src": "fy26",
+     "page": 250,
+     "note": "Cash and other bank balances"
+    },
+    "currentInvestments": {
+     "v": 479.21,
+     "src": "fy26",
+     "page": 250
+    },
+    "equity": {
+     "v": 3551.7,
+     "src": "fy26",
+     "page": 250
+    },
+    "totalLiabilities": {
+     "v": 819.48,
+     "src": "fy26",
+     "page": 250
+    },
+    "currentLiabilities": {
+     "v": 605.42,
+     "src": "fy26",
+     "page": 250
+    },
+    "payables": {
+     "v": 376.37,
+     "src": "fy26",
+     "page": 250
+    },
+    "borrowingsLong": {
+     "v": 48.77,
+     "src": "fy26",
+     "page": 250
+    },
+    "borrowingsShort": {
+     "v": 62.74,
+     "src": "fy26",
+     "page": 250
+    },
+    "leaseLiabilities": {
+     "v": 103.42,
+     "src": "fy26",
+     "page": 250
+    },
+    "retainedEarnings": {
+     "v": 88.84,
+     "src": "fy26",
+     "page": 255
+    },
+    "operatingCashFlow": {
+     "v": 148.63,
+     "src": "fy26",
+     "page": 252
+    },
+    "capex": {
+     "v": 112.72,
+     "src": "fy26",
+     "page": 252
+    }
+   }
+  }
+ ]
+}

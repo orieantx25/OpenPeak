@@ -1,0 +1,629 @@
+{
+ "id": "jain-irrigation",
+ "name": "Jain Irrigation Systems Limited",
+ "short": "Jain Irrigation",
+ "ticker": "JISLJALEQS",
+ "sector": "Drip irrigation, pipes and processed food",
+ "hq": "Jalgaon",
+ "website": "https://www.jains.com",
+ "about": "Makes drip irrigation systems, plastic pipes and processed fruit and vegetables. It merged its overseas irrigation business into Rivulis in March 2023 to cut debt, and interest still takes most of its operating profit.",
+ "ownership": "Listed on the Indian stock exchanges and led by the founding Jain family.",
+ "peer": "manufacturing",
+ "unit": "INR crore",
+ "sources": [
+  {
+   "id": "fy26",
+   "title": "Jain Irrigation annual report 2025-26",
+   "publisher": "Jain Irrigation Systems Limited",
+   "url": "https://www.jains.com/Company/investor/data/Home%20Page/Annual%20Report/files/ANNUAL_REPORT_2025-26_Final_17072026.pdf",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "fy24",
+   "title": "Jain Irrigation annual report 2023-24",
+   "publisher": "Jain Irrigation Systems Limited",
+   "url": "https://www.jains.com/Company/investor/data/Home%20Page/Annual%20Report/files/JISL_Annual_Report_FY2023-24.pdf",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "years": [
+  {
+   "fy": "FY23",
+   "end": "2023-03-31",
+   "values": {
+    "revenue": {
+     "v": 5747.58,
+     "src": "fy24",
+     "page": 371,
+     "note": "Continuing business only. The overseas irrigation business was combined with Rivulis in March 2023 and is left out"
+    },
+    "otherIncome": {
+     "v": 66.81,
+     "src": "fy24",
+     "page": 371
+    },
+    "materials": {
+     "v": 3420.56,
+     "src": "fy24",
+     "page": 371
+    },
+    "employeeCost": {
+     "v": 530.5,
+     "src": "fy24",
+     "page": 371
+    },
+    "otherExpenses": {
+     "v": 1205.33,
+     "src": "fy24",
+     "page": 371
+    },
+    "depreciation": {
+     "v": 235.85,
+     "src": "fy24",
+     "page": 371
+    },
+    "financeCosts": {
+     "v": 469.18,
+     "src": "fy24",
+     "page": 371
+    },
+    "exceptional": {
+     "v": -14.79,
+     "src": "fy24",
+     "page": 371
+    },
+    "jvShare": {
+     "v": -27.45,
+     "src": "fy24",
+     "page": 371
+    },
+    "pbt": {
+     "v": -89.26,
+     "src": "fy24",
+     "page": 371
+    },
+    "tax": {
+     "v": 31.51,
+     "src": "fy24",
+     "page": 371
+    },
+    "netProfit": {
+     "v": -120.78,
+     "src": "fy24",
+     "page": 371,
+     "note": "Continuing business only. The overseas irrigation business was combined with Rivulis in March 2023 and is left out. With the gain on that deal, the year showed a profit of ₹832 crore"
+    },
+    "totalAssets": {
+     "v": 11003.44,
+     "src": "fy24",
+     "page": 370
+    },
+    "currentAssets": {
+     "v": 5362.21,
+     "src": "fy24",
+     "page": 370
+    },
+    "inventories": {
+     "v": 1906.38,
+     "src": "fy24",
+     "page": 370,
+     "note": "Includes crops and plants being grown"
+    },
+    "receivables": {
+     "v": 2186.52,
+     "src": "fy24",
+     "page": 370
+    },
+    "cash": {
+     "v": 140.92,
+     "src": "fy24",
+     "page": 370,
+     "note": "Cash and other bank balances"
+    },
+    "currentInvestments": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 370
+    },
+    "equity": {
+     "v": 5276.83,
+     "src": "fy24",
+     "page": 370
+    },
+    "totalLiabilities": {
+     "v": 5726.61,
+     "src": "fy24",
+     "page": 370
+    },
+    "currentLiabilities": {
+     "v": 4214.49,
+     "src": "fy24",
+     "page": 370
+    },
+    "payables": {
+     "v": 997.41,
+     "src": "fy24",
+     "page": 370
+    },
+    "borrowingsLong": {
+     "v": 1386.0,
+     "src": "fy24",
+     "page": 370
+    },
+    "borrowingsShort": {
+     "v": 2496.83,
+     "src": "fy24",
+     "page": 370
+    },
+    "leaseLiabilities": {
+     "v": 83.67,
+     "src": "fy24",
+     "page": 370
+    },
+    "retainedEarnings": {
+     "v": 2520.47,
+     "src": "fy24",
+     "page": 374
+    },
+    "operatingCashFlow": {
+     "v": 44.98,
+     "src": "fy24",
+     "page": 372,
+     "note": "Includes the overseas business until it was combined with Rivulis"
+    },
+    "capex": {
+     "v": 159.92,
+     "src": "fy24",
+     "page": 372
+    }
+   }
+  },
+  {
+   "fy": "FY24",
+   "end": "2024-03-31",
+   "values": {
+    "revenue": {
+     "v": 6147.3,
+     "src": "fy24",
+     "page": 371
+    },
+    "otherIncome": {
+     "v": 4.62,
+     "src": "fy24",
+     "page": 371
+    },
+    "materials": {
+     "v": 3506.63,
+     "src": "fy24",
+     "page": 371
+    },
+    "employeeCost": {
+     "v": 618.49,
+     "src": "fy24",
+     "page": 371
+    },
+    "otherExpenses": {
+     "v": 1238.42,
+     "src": "fy24",
+     "page": 371
+    },
+    "depreciation": {
+     "v": 242.59,
+     "src": "fy24",
+     "page": 371
+    },
+    "financeCosts": {
+     "v": 418.7,
+     "src": "fy24",
+     "page": 371
+    },
+    "exceptional": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 371
+    },
+    "jvShare": {
+     "v": 0.57,
+     "src": "fy24",
+     "page": 371
+    },
+    "pbt": {
+     "v": 127.66,
+     "src": "fy24",
+     "page": 371
+    },
+    "tax": {
+     "v": 36.65,
+     "src": "fy24",
+     "page": 371
+    },
+    "netProfit": {
+     "v": 91.01,
+     "src": "fy24",
+     "page": 371,
+     "note": "Continuing business only. A further ₹48 crore was lost on closing the overseas sale"
+    },
+    "totalAssets": {
+     "v": 11197.67,
+     "src": "fy24",
+     "page": 370
+    },
+    "currentAssets": {
+     "v": 5421.04,
+     "src": "fy24",
+     "page": 370
+    },
+    "inventories": {
+     "v": 1971.25,
+     "src": "fy24",
+     "page": 370,
+     "note": "Includes crops and plants being grown"
+    },
+    "receivables": {
+     "v": 2221.06,
+     "src": "fy24",
+     "page": 370
+    },
+    "cash": {
+     "v": 107.85,
+     "src": "fy24",
+     "page": 370,
+     "note": "Cash and other bank balances"
+    },
+    "currentInvestments": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 370
+    },
+    "equity": {
+     "v": 5578.17,
+     "src": "fy24",
+     "page": 370
+    },
+    "totalLiabilities": {
+     "v": 5619.5,
+     "src": "fy24",
+     "page": 370
+    },
+    "currentLiabilities": {
+     "v": 3978.03,
+     "src": "fy24",
+     "page": 370
+    },
+    "payables": {
+     "v": 852.58,
+     "src": "fy24",
+     "page": 370
+    },
+    "borrowingsLong": {
+     "v": 1464.9,
+     "src": "fy24",
+     "page": 370
+    },
+    "borrowingsShort": {
+     "v": 2467.93,
+     "src": "fy24",
+     "page": 370
+    },
+    "leaseLiabilities": {
+     "v": 107.55,
+     "src": "fy24",
+     "page": 370
+    },
+    "retainedEarnings": {
+     "v": 2577.84,
+     "src": "fy24",
+     "page": 374
+    },
+    "operatingCashFlow": {
+     "v": 534.79,
+     "src": "fy24",
+     "page": 372
+    },
+    "capex": {
+     "v": 227.88,
+     "src": "fy24",
+     "page": 372
+    }
+   }
+  },
+  {
+   "fy": "FY25",
+   "end": "2025-03-31",
+   "values": {
+    "revenue": {
+     "v": 5779.34,
+     "src": "fy26",
+     "page": 299
+    },
+    "otherIncome": {
+     "v": 13.9,
+     "src": "fy26",
+     "page": 299
+    },
+    "materials": {
+     "v": 3331.87,
+     "src": "fy26",
+     "page": 299
+    },
+    "employeeCost": {
+     "v": 684.84,
+     "src": "fy26",
+     "page": 299
+    },
+    "otherExpenses": {
+     "v": 1045.85,
+     "src": "fy26",
+     "page": 299
+    },
+    "depreciation": {
+     "v": 253.15,
+     "src": "fy26",
+     "page": 299
+    },
+    "financeCosts": {
+     "v": 432.93,
+     "src": "fy26",
+     "page": 299
+    },
+    "exceptional": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 299
+    },
+    "jvShare": {
+     "v": 1.88,
+     "src": "fy26",
+     "page": 299
+    },
+    "pbt": {
+     "v": 46.48,
+     "src": "fy26",
+     "page": 299
+    },
+    "tax": {
+     "v": 20.79,
+     "src": "fy26",
+     "page": 299
+    },
+    "netProfit": {
+     "v": 25.69,
+     "src": "fy26",
+     "page": 299
+    },
+    "totalAssets": {
+     "v": 11443.79,
+     "src": "fy26",
+     "page": 298
+    },
+    "currentAssets": {
+     "v": 5375.86,
+     "src": "fy26",
+     "page": 298
+    },
+    "inventories": {
+     "v": 2009.35,
+     "src": "fy26",
+     "page": 298,
+     "note": "Includes crops and plants being grown"
+    },
+    "receivables": {
+     "v": 2122.08,
+     "src": "fy26",
+     "page": 298
+    },
+    "cash": {
+     "v": 101.08,
+     "src": "fy26",
+     "page": 298,
+     "note": "Cash and other bank balances"
+    },
+    "currentInvestments": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 298
+    },
+    "equity": {
+     "v": 5759.7,
+     "src": "fy26",
+     "page": 298
+    },
+    "totalLiabilities": {
+     "v": 5684.09,
+     "src": "fy26",
+     "page": 298
+    },
+    "currentLiabilities": {
+     "v": 4099.45,
+     "src": "fy26",
+     "page": 298
+    },
+    "payables": {
+     "v": 906.67,
+     "src": "fy26",
+     "page": 298,
+     "note": "Includes bills accepted for payment later"
+    },
+    "borrowingsLong": {
+     "v": 1282.3,
+     "src": "fy26",
+     "page": 298
+    },
+    "borrowingsShort": {
+     "v": 2519.03,
+     "src": "fy26",
+     "page": 298
+    },
+    "leaseLiabilities": {
+     "v": 246.38,
+     "src": "fy26",
+     "page": 298
+    },
+    "retainedEarnings": {
+     "v": 2718.22,
+     "src": "fy26",
+     "page": 302
+    },
+    "operatingCashFlow": {
+     "v": 793.77,
+     "src": "fy26",
+     "page": 300
+    },
+    "capex": {
+     "v": 245.44,
+     "src": "fy26",
+     "page": 300
+    }
+   }
+  },
+  {
+   "fy": "FY26",
+   "end": "2026-03-31",
+   "values": {
+    "revenue": {
+     "v": 6399.52,
+     "src": "fy26",
+     "page": 299
+    },
+    "otherIncome": {
+     "v": 13.79,
+     "src": "fy26",
+     "page": 299
+    },
+    "materials": {
+     "v": 3615.04,
+     "src": "fy26",
+     "page": 299
+    },
+    "employeeCost": {
+     "v": 784.98,
+     "src": "fy26",
+     "page": 299
+    },
+    "otherExpenses": {
+     "v": 1190.58,
+     "src": "fy26",
+     "page": 299
+    },
+    "depreciation": {
+     "v": 281.85,
+     "src": "fy26",
+     "page": 299
+    },
+    "financeCosts": {
+     "v": 458.38,
+     "src": "fy26",
+     "page": 299
+    },
+    "exceptional": {
+     "v": -55.33,
+     "src": "fy26",
+     "page": 299
+    },
+    "jvShare": {
+     "v": -7.55,
+     "src": "fy26",
+     "page": 299
+    },
+    "pbt": {
+     "v": 19.6,
+     "src": "fy26",
+     "page": 299
+    },
+    "tax": {
+     "v": 59.59,
+     "src": "fy26",
+     "page": 299
+    },
+    "netProfit": {
+     "v": -39.99,
+     "src": "fy26",
+     "page": 299
+    },
+    "totalAssets": {
+     "v": 12155.44,
+     "src": "fy26",
+     "page": 298
+    },
+    "currentAssets": {
+     "v": 5748.0,
+     "src": "fy26",
+     "page": 298
+    },
+    "inventories": {
+     "v": 2082.62,
+     "src": "fy26",
+     "page": 298,
+     "note": "Includes crops and plants being grown"
+    },
+    "receivables": {
+     "v": 2273.94,
+     "src": "fy26",
+     "page": 298
+    },
+    "cash": {
+     "v": 153.1,
+     "src": "fy26",
+     "page": 298,
+     "note": "Cash and other bank balances"
+    },
+    "currentInvestments": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 298
+    },
+    "equity": {
+     "v": 5997.82,
+     "src": "fy26",
+     "page": 298
+    },
+    "totalLiabilities": {
+     "v": 6157.62,
+     "src": "fy26",
+     "page": 298
+    },
+    "currentLiabilities": {
+     "v": 4940.83,
+     "src": "fy26",
+     "page": 298
+    },
+    "payables": {
+     "v": 1094.62,
+     "src": "fy26",
+     "page": 298,
+     "note": "Includes bills accepted for payment later"
+    },
+    "borrowingsLong": {
+     "v": 864.77,
+     "src": "fy26",
+     "page": 298
+    },
+    "borrowingsShort": {
+     "v": 3197.69,
+     "src": "fy26",
+     "page": 298
+    },
+    "leaseLiabilities": {
+     "v": 243.3,
+     "src": "fy26",
+     "page": 298
+    },
+    "retainedEarnings": {
+     "v": 2686.47,
+     "src": "fy26",
+     "page": 302
+    },
+    "operatingCashFlow": {
+     "v": 618.77,
+     "src": "fy26",
+     "page": 300
+    },
+    "capex": {
+     "v": 353.58,
+     "src": "fy26",
+     "page": 300
+    }
+   }
+  }
+ ]
+}

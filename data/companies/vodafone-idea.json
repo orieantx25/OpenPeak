@@ -1,0 +1,659 @@
+{
+ "id": "vodafone-idea",
+ "name": "Vodafone Idea Limited",
+ "short": "Vodafone Idea",
+ "ticker": "IDEA",
+ "sector": "Mobile telecom",
+ "hq": "Mumbai",
+ "website": "https://www.myvi.in",
+ "about": "Runs the Vi mobile network in India. Most of its debt is owed to the government for spectrum and licence fees.",
+ "ownership": "The Government of India held 49.00% and the promoters 25.64% on 31 March 2026, according to the annual report.",
+ "peer": "services",
+ "unit": "INR crore",
+ "sources": [
+  {
+   "id": "fy26",
+   "title": "Vodafone Idea annual report 2025-26",
+   "publisher": "Vodafone Idea Limited",
+   "url": "https://www.myvi.in/documents/106724/171100/VIL-Annual-Report-2025-26.pdf",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "id": "fy25",
+   "title": "Vodafone Idea annual report 2024-25",
+   "publisher": "Vodafone Idea Limited",
+   "url": "https://www.myvi.in/documents/106724/171100/VIL-Annual-Report-2024-25.pdf",
+   "retrieved": "2026-12-23"
+  },
+  {
+   "id": "fy23",
+   "title": "Vodafone Idea annual report 2022-23",
+   "publisher": "Vodafone Idea Limited",
+   "url": "https://www.myvi.in/documents/106724/171100/Annual_Report_2022-23.pdf",
+   "retrieved": "2026-12-23"
+  }
+ ],
+ "years": [
+  {
+   "fy": "FY23",
+   "end": "2023-03-31",
+   "values": {
+    "revenue": {
+     "v": 42177.2,
+     "src": "fy23",
+     "page": 258
+    },
+    "otherIncome": {
+     "v": 311.3,
+     "src": "fy23",
+     "page": 258
+    },
+    "materials": {
+     "v": 7.8,
+     "src": "fy23",
+     "page": 258
+    },
+    "employeeCost": {
+     "v": 1866.3,
+     "src": "fy23",
+     "page": 258
+    },
+    "otherExpenses": {
+     "v": 23486.1,
+     "src": "fy23",
+     "page": 258,
+     "note": "Network, licence fees, roaming, customer acquisition, marketing and other expenses"
+    },
+    "depreciation": {
+     "v": 23049.7,
+     "src": "fy23",
+     "page": 258
+    },
+    "financeCosts": {
+     "v": 23354.3,
+     "src": "fy23",
+     "page": 258
+    },
+    "exceptional": {
+     "v": -22.4,
+     "src": "fy23",
+     "page": 258,
+     "note": "One-off charge or gain, shown as gain positive"
+    },
+    "jvShare": {
+     "v": 0.5,
+     "src": "fy23",
+     "page": 258
+    },
+    "pbt": {
+     "v": -29297.6,
+     "src": "fy23",
+     "page": 258
+    },
+    "tax": {
+     "v": 3.5,
+     "src": "fy23",
+     "page": 258
+    },
+    "netProfit": {
+     "v": -29301.1,
+     "src": "fy23",
+     "page": 258
+    },
+    "totalAssets": {
+     "v": 207242.7,
+     "src": "fy23",
+     "page": 256
+    },
+    "currentAssets": {
+     "v": 13853.6,
+     "src": "fy23",
+     "page": 256
+    },
+    "inventories": {
+     "v": 16.3,
+     "src": "fy23",
+     "page": 256
+    },
+    "receivables": {
+     "v": 2164.0,
+     "src": "fy23",
+     "page": 256
+    },
+    "cash": {
+     "v": 855.4,
+     "src": "fy23",
+     "page": 256,
+     "note": "Cash and other bank balances"
+    },
+    "currentInvestments": {
+     "v": 0.0,
+     "src": "fy23",
+     "page": 256
+    },
+    "equity": {
+     "v": -74359.1,
+     "src": "fy23",
+     "page": 257
+    },
+    "retainedEarnings": {
+     "v": -203318.3,
+     "src": "fy23",
+     "page": 291
+    },
+    "totalLiabilities": {
+     "v": 281601.8,
+     "src": "fy23",
+     "page": 257
+    },
+    "currentLiabilities": {
+     "v": 60022.7,
+     "src": "fy23",
+     "page": 257
+    },
+    "payables": {
+     "v": 13642.2,
+     "src": "fy23",
+     "page": 257
+    },
+    "borrowingsLong": {
+     "v": 935.1,
+     "src": "fy23",
+     "page": 257
+    },
+    "borrowingsShort": {
+     "v": 12295.9,
+     "src": "fy23",
+     "page": 257,
+     "note": "Includes the part of long-term dues payable within a year"
+    },
+    "leaseLiabilities": {
+     "v": 36180.0,
+     "src": "fy23",
+     "page": 257
+    },
+    "otherDebt": {
+     "v": 188355.0,
+     "src": "fy23",
+     "page": 257,
+     "note": "Dues to the government for spectrum and licence fees, payable over many years"
+    },
+    "operatingCashFlow": {
+     "v": 18868.7,
+     "src": "fy23",
+     "page": 262
+    },
+    "capex": {
+     "v": 5622.2,
+     "src": "fy23",
+     "page": 262
+    }
+   }
+  },
+  {
+   "fy": "FY24",
+   "end": "2024-03-31",
+   "values": {
+    "revenue": {
+     "v": 42651.7,
+     "src": "fy25",
+     "page": 261
+    },
+    "otherIncome": {
+     "v": 113.2,
+     "src": "fy25",
+     "page": 261
+    },
+    "materials": {
+     "v": 15.6,
+     "src": "fy25",
+     "page": 261
+    },
+    "employeeCost": {
+     "v": 2122.4,
+     "src": "fy25",
+     "page": 261
+    },
+    "otherExpenses": {
+     "v": 23387.7,
+     "src": "fy25",
+     "page": 261,
+     "note": "Network, licence fees, roaming, customer acquisition, marketing and other expenses"
+    },
+    "depreciation": {
+     "v": 22633.5,
+     "src": "fy25",
+     "page": 261
+    },
+    "financeCosts": {
+     "v": 25765.5,
+     "src": "fy25",
+     "page": 261
+    },
+    "exceptional": {
+     "v": 755.5,
+     "src": "fy25",
+     "page": 261,
+     "note": "One-off charge or gain, shown as gain positive"
+    },
+    "jvShare": {
+     "v": -5.5,
+     "src": "fy25",
+     "page": 261
+    },
+    "pbt": {
+     "v": -30409.8,
+     "src": "fy25",
+     "page": 261
+    },
+    "tax": {
+     "v": 828.6,
+     "src": "fy25",
+     "page": 261
+    },
+    "netProfit": {
+     "v": -31238.4,
+     "src": "fy25",
+     "page": 261
+    },
+    "totalAssets": {
+     "v": 184997.7,
+     "src": "fy25",
+     "page": 259
+    },
+    "currentAssets": {
+     "v": 12860.5,
+     "src": "fy25",
+     "page": 259
+    },
+    "inventories": {
+     "v": 1.2,
+     "src": "fy25",
+     "page": 259
+    },
+    "receivables": {
+     "v": 2194.8,
+     "src": "fy25",
+     "page": 259
+    },
+    "cash": {
+     "v": 536.2,
+     "src": "fy25",
+     "page": 259,
+     "note": "Cash and other bank balances"
+    },
+    "currentInvestments": {
+     "v": 0.2,
+     "src": "fy25",
+     "page": 259
+    },
+    "equity": {
+     "v": -104166.8,
+     "src": "fy25",
+     "page": 260
+    },
+    "retainedEarnings": {
+     "v": -234565.7,
+     "src": "fy25",
+     "page": 295
+    },
+    "totalLiabilities": {
+     "v": 289164.5,
+     "src": "fy25",
+     "page": 260
+    },
+    "currentLiabilities": {
+     "v": 54141.3,
+     "src": "fy25",
+     "page": 260
+    },
+    "payables": {
+     "v": 13474.5,
+     "src": "fy25",
+     "page": 260
+    },
+    "borrowingsLong": {
+     "v": 0.0,
+     "src": "fy25",
+     "page": 260,
+     "note": "No long-term loan balance is shown for this year"
+    },
+    "borrowingsShort": {
+     "v": 4196.2,
+     "src": "fy25",
+     "page": 260
+    },
+    "leaseLiabilities": {
+     "v": 36179.2,
+     "src": "fy25",
+     "page": 260
+    },
+    "otherDebt": {
+     "v": 203433.6,
+     "src": "fy25",
+     "page": 260,
+     "note": "Dues to the government for spectrum and licence fees, payable over many years"
+    },
+    "operatingCashFlow": {
+     "v": 20826.1,
+     "src": "fy25",
+     "page": 265
+    },
+    "capex": {
+     "v": 1613.9,
+     "src": "fy25",
+     "page": 265
+    }
+   }
+  },
+  {
+   "fy": "FY25",
+   "end": "2025-03-31",
+   "values": {
+    "revenue": {
+     "v": 43572.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "otherIncome": {
+     "v": 1020.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "materials": {
+     "v": 2.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "employeeCost": {
+     "v": 2232.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "otherExpenses": {
+     "v": 23212.0,
+     "src": "fy26",
+     "page": 263,
+     "note": "Network, licence fees, roaming, customer acquisition, marketing and other expenses"
+    },
+    "depreciation": {
+     "v": 21973.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "financeCosts": {
+     "v": 24543.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "exceptional": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "jvShare": {
+     "v": 2.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "pbt": {
+     "v": -27368.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "tax": {
+     "v": 16.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "netProfit": {
+     "v": -27384.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "totalAssets": {
+     "v": 197867.0,
+     "src": "fy26",
+     "page": 261
+    },
+    "currentAssets": {
+     "v": 31039.0,
+     "src": "fy26",
+     "page": 261
+    },
+    "inventories": {
+     "v": 1.0,
+     "src": "fy26",
+     "page": 261
+    },
+    "receivables": {
+     "v": 2000.0,
+     "src": "fy26",
+     "page": 261
+    },
+    "cash": {
+     "v": 10568.0,
+     "src": "fy26",
+     "page": 261,
+     "note": "Cash and other bank balances"
+    },
+    "currentInvestments": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 261
+    },
+    "equity": {
+     "v": -70320.0,
+     "src": "fy26",
+     "page": 262
+    },
+    "retainedEarnings": {
+     "v": -261967.0,
+     "src": "fy26",
+     "page": 298
+    },
+    "totalLiabilities": {
+     "v": 268187.0,
+     "src": "fy26",
+     "page": 262
+    },
+    "currentLiabilities": {
+     "v": 55614.0,
+     "src": "fy26",
+     "page": 262
+    },
+    "payables": {
+     "v": 10747.0,
+     "src": "fy26",
+     "page": 262
+    },
+    "borrowingsLong": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 262
+    },
+    "borrowingsShort": {
+     "v": 2326.0,
+     "src": "fy26",
+     "page": 262
+    },
+    "leaseLiabilities": {
+     "v": 36933.0,
+     "src": "fy26",
+     "page": 262
+    },
+    "otherDebt": {
+     "v": 193970.0,
+     "src": "fy26",
+     "page": 262,
+     "note": "Dues to the government for spectrum and licence fees, payable over many years"
+    },
+    "operatingCashFlow": {
+     "v": 9290.0,
+     "src": "fy26",
+     "page": 267
+    },
+    "capex": {
+     "v": 10335.0,
+     "src": "fy26",
+     "page": 267
+    }
+   }
+  },
+  {
+   "fy": "FY26",
+   "end": "2026-03-31",
+   "values": {
+    "revenue": {
+     "v": 44873.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "otherIncome": {
+     "v": 541.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "materials": {
+     "v": 6.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "employeeCost": {
+     "v": 2337.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "otherExpenses": {
+     "v": 23527.0,
+     "src": "fy26",
+     "page": 263,
+     "note": "Network, licence fees, roaming, customer acquisition, marketing and other expenses"
+    },
+    "depreciation": {
+     "v": 22108.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "financeCosts": {
+     "v": 21495.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "exceptional": {
+     "v": 58607.0,
+     "src": "fy26",
+     "page": 263,
+     "note": "Mostly an accounting gain from revised government dues. No cash came in"
+    },
+    "jvShare": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "pbt": {
+     "v": 34548.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "tax": {
+     "v": -4.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "netProfit": {
+     "v": 34552.0,
+     "src": "fy26",
+     "page": 263
+    },
+    "totalAssets": {
+     "v": 191638.0,
+     "src": "fy26",
+     "page": 261
+    },
+    "currentAssets": {
+     "v": 21876.0,
+     "src": "fy26",
+     "page": 261
+    },
+    "inventories": {
+     "v": 21.0,
+     "src": "fy26",
+     "page": 261
+    },
+    "receivables": {
+     "v": 1969.0,
+     "src": "fy26",
+     "page": 261
+    },
+    "cash": {
+     "v": 5731.0,
+     "src": "fy26",
+     "page": 261,
+     "note": "Cash and other bank balances"
+    },
+    "currentInvestments": {
+     "v": 107.0,
+     "src": "fy26",
+     "page": 261
+    },
+    "equity": {
+     "v": -35758.0,
+     "src": "fy26",
+     "page": 262
+    },
+    "retainedEarnings": {
+     "v": -227402.0,
+     "src": "fy26",
+     "page": 298
+    },
+    "totalLiabilities": {
+     "v": 227396.0,
+     "src": "fy26",
+     "page": 262
+    },
+    "currentLiabilities": {
+     "v": 39689.0,
+     "src": "fy26",
+     "page": 262
+    },
+    "payables": {
+     "v": 8826.0,
+     "src": "fy26",
+     "page": 262
+    },
+    "borrowingsLong": {
+     "v": 3275.0,
+     "src": "fy26",
+     "page": 262
+    },
+    "borrowingsShort": {
+     "v": 726.0,
+     "src": "fy26",
+     "page": 262
+    },
+    "leaseLiabilities": {
+     "v": 43073.0,
+     "src": "fy26",
+     "page": 262
+    },
+    "otherDebt": {
+     "v": 145454.0,
+     "src": "fy26",
+     "page": 262,
+     "note": "Dues to the government for spectrum and licence fees, payable over many years"
+    },
+    "operatingCashFlow": {
+     "v": 19411.0,
+     "src": "fy26",
+     "page": 267
+    },
+    "capex": {
+     "v": 10979.0,
+     "src": "fy26",
+     "page": 267
+    }
+   }
+  }
+ ]
+}
