@@ -17,6 +17,8 @@ export interface Company {
   basis?: 'standalone'
   /** A startup here is a company that grew up on venture money and now publishes audited accounts. */
   kind?: 'startup'
+  /** A plain-word group of similar companies, used to filter charts and lists. */
+  industry?: string
   /** Which RBI benchmark it is measured against. */
   peer?: 'manufacturing' | 'services'
   /** All figures are in crore rupees. */

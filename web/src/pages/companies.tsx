@@ -1,10 +1,12 @@
 import { FitDetail, fitTitle } from '../fit-view.tsx'
 import { fit } from '../lib/fit.ts'
+import { INDUSTRIES, inIndustry, LARGEST, Options, useGroup, useMore } from '../groups.tsx'
+import { FieldView, RaceView } from '../views.tsx'
 import { metas } from 'virtual:articles'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { CoinStory, Coins, Fan, Field, Futures, Key, Poster, Range, Ridge, States, Strip, type Art } from '../art.tsx'
-import { Climb, Heat, Mix, Panel, Race, Recipe, Towers, Walk } from '../charts.tsx'
+import { CoinStory, Coins, Fan, Futures, Key, Poster, Range, Ridge, States, Strip, type Art } from '../art.tsx'
+import { Climb, Heat, Mix, Panel, Recipe, Towers, Walk } from '../charts.tsx'
 import { AskLink } from '../contact.tsx'
 import { brief, byId, companies, deals, look, RBI, STARTUP_INDIA, startups } from '../data.ts'
 import { cashWalk, changeWalk, profitWalk, returns, scores } from '../lib/analysis.ts'
@@ -21,6 +23,9 @@ import { NotFound } from './missing.tsx'
 const summary = (c: Company) => { const ds = deriveAll(c); return { c, ds, d: ds.at(-1)!, h: health(ds), v: verdict(ds) } }
 const list = (xs: string[]) => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`
 
+/** The first few names, and how many more there are. */
+const named = (xs: string[]) => xs.length <= 5 ? list(xs) : `${xs.slice(0, 4).join(', ')} and ${xs.length - 4} more`
+
 /** Findings for the front page, worked out from the accounts so they stay true after a sync. */
 function takeaways() {
   const all = companies.map(summary), cannot = all.filter((x) => { const r = room(x.c); return r && r.kind !== 'room' })
@@ -29,12 +34,15 @@ function takeaways() {
   return [
     { n: `₹${owed.i}`, t: `of every ₹100 ${brief(owed.x.c)} earns from customers goes on interest.`, id: owed.x.c.id },
     { n: `${climb.r.toFixed(1)}×`, t: `is how much ${brief(climb.x.c)}’s sales have multiplied since ${climb.x.ds[0].fy}, the steepest climb here.`, id: climb.x.c.id },
-    { n: `${cannot.length} in ${all.length}`, t: `do not earn enough from operations to pay their interest: ${list(cannot.map((x) => brief(x.c)))}.`, id: null },
+    { n: `${Math.round((cannot.length / all.length) * 100)}%`, t: `of these ${all.length} companies do not earn enough from operations to pay their interest: ${named(cannot.sort((a, b) => (b.d.revenue ?? 0) - (a.d.revenue ?? 0)).map((x) => brief(x.c)))}.`, id: null },
   ]
 }
 
+/** A few well-known names from both ends, one tap away. */
+const QUICK = [0, 7, 1, 8, 2, 9].flatMap((i) => LARGEST[i] ?? [])
+
 export function Home() {
-  const [pick, setPick] = useState('swiggy'), c = byId(pick) ?? companies[0], growth = Math.round((STARTUP_INDIA.recognised / STARTUP_INDIA.before - 1) * 100)
+  const [pick, setPick] = useState('swiggy'), g = useGroup(), c = byId(pick) ?? companies[0], growth = Math.round((STARTUP_INDIA.recognised / STARTUP_INDIA.before - 1) * 100)
   const field = companies.map(summary), winners = field.filter((x) => (x.d.growth ?? -1) > RBI.salesGrowth.all && (x.d.ebitdaMargin ?? -1) > 0).length
   return <>
     <div className="on-colour relative overflow-hidden -mt-20 pt-20" style={{ background: 'var(--sky)', color: 'var(--on-sky)' }}>
@@ -42,16 +50,16 @@ export function Home() {
       <div className="wrap relative z-10 pt-8 sm:pt-10 pointer-events-none"><h1 className="hero-text text-[clamp(3rem,5.7vw,5.6rem)] max-w-[17.5ch] leading-[.95]">See which Indian businesses stand tall, and what would lift the rest.</h1>
         <p className="text-lg sm:text-xl mt-6 max-w-[40ch]">{word(companies.length)} companies, {word(startups.length).toLowerCase()} of them startups, read from their own audited accounts.</p>
         <div className="flex flex-wrap gap-3 mt-7 pointer-events-auto"><Link className="btn bg-night text-onnight border-night! hover:bg-neel!" to="/companies">Explore the companies <Arrow /></Link><Link className="btn" to="/your-company">Analyse your own</Link></div></div>
-      <div className="relative mt-10 md:-mt-6 lg:-mt-16 xl:-mt-28"><Range /></div>
+      <div className="relative mt-10 md:-mt-6 lg:-mt-16 xl:-mt-28"><Range key={g.on} list={g.list} /></div>
     </div>
-    <Band colour="night"><p className="flex flex-wrap gap-x-6 gap-y-2 -mt-8 sm:-mt-14 mb-14 text-sm"><span>Taller is healthier. Wider has more sales. Snow marks a strong score.</span><Key colour="var(--hill)">Established company</Key><Key colour="var(--rani)">Startup</Key><Link className="link" to="/method">How the score works</Link></p>
+    <Band colour="night"><div className="-mt-10 sm:-mt-16 mb-8">{g.chips}</div><p className="flex flex-wrap gap-x-6 gap-y-2 mb-14 text-sm"><span>Taller is healthier. Wider has more sales. Snow marks a strong score.</span><Key colour="var(--hill)">Established company</Key><Key colour="var(--rani)">Startup</Key><Link className="link" to="/method">How the score works</Link></p>
       <h2 className="sr-only">What the accounts say</h2>
       <ul>{takeaways().map((t) => <li key={t.n} className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] items-end gap-x-10 gap-y-3 py-8 first:pt-0 border-b-2 border-onnight/20 last:border-0 last:pb-0"><p className="poster text-[clamp(5rem,13vw,11.5rem)] leading-[.8] text-sun"><Count text={t.n} /></p><p className="text-2xl sm:text-3xl leading-snug">{t.t} {t.id && <Link className="link text-lg whitespace-nowrap" to={`/companies/${t.id}`}>See why</Link>}</p></li>)}</ul></Band>
     <div className="wrap"><Section title="Follow ₹100 from the customer’s pocket" lead="Each coin is one rupee of sales. Pick a company, then scroll to spend its coins.">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Company">{companies.map((x) => <button key={x.id} className={`pick ${x.id === c.id ? 'bg-ink text-paper border-ink!' : ''}`} aria-pressed={x.id === c.id} onClick={() => setPick(x.id)}>{brief(x)}</button>)}</div>
+      <div className="flex flex-wrap items-center gap-2"><label className="flex items-center gap-3 mr-2"><span className="font-semibold">Company</span><select className="field" value={c.id} onChange={(e) => setPick(e.target.value)}><Options /></select></label>{QUICK.map((x) => <button key={x.id} className={`pick ${x.id === c.id ? 'bg-ink text-paper border-ink!' : ''}`} aria-pressed={x.id === c.id} onClick={() => setPick(x.id)}>{brief(x)}</button>)}</div>
       <CoinStory key={c.id} c={c} name={brief(c)} /></Section>
-      <Section title="Everyone starts at ₹100. See who pulls away." lead="Sales of every company, with FY23 set to ₹100."><Race /></Section>
-      <Section title={`${word(winners)} of ${word(field.length).toLowerCase()} are growing faster than average and making an operating profit`} lead="The marigold corner is where a buyer wants a company to be."><Field /></Section></div>
+      <Section title="Everyone starts at ₹100. See who pulls away." lead="Sales since FY23, with the first year set to ₹100."><RaceView /></Section>
+      <Section title={`${word(winners)} of ${word(field.length).toLowerCase()} are growing faster than average and making an operating profit`} lead="The marigold corner is where a buyer wants a company to be."><FieldView /></Section></div>
     <Band colour="tint" className="mt-24 sm:mt-32"><div className="grid lg:grid-cols-[1fr_1.15fr] gap-12 items-center"><div><h2 className="h-sec">India recognised {STARTUP_INDIA.recognised.toLocaleString('en-IN')} startups in {STARTUP_INDIA.year}, {growth}% more than the year before</h2><p className="text-lg mt-5 max-w-[46ch]">{(STARTUP_INDIA.states as [string, number][])[0][0]} leads, but five states and territories have passed 19,000 each.</p><Link className="btn mt-7" to="/startups">Go to startups <Arrow /></Link></div><States /></div></Band>
     <div className="stack">{([['/turnaround', 'Can it be fixed?', 'Move prices, costs and debt, and watch five years change.', 'bg-neel text-white', 'valley'], ['/buyout', 'Would a buyout pay?', 'Set the price, the loan and the sale. See the return.', 'bg-sun text-onsun', 'slabs'], ['/outlook', 'What happens next?', 'Two-year outlooks built from real Indian ups and downs.', 'bg-rani text-white', 'paths']] as [string, string, string, string, Art][]).map(([to, t, p, k, art]) =>
       <Link key={to} to={to} className={`on-colour group stack-card relative overflow-hidden ${k}`}><Poster kind={art} /><span className="wrap w-full relative py-16 flex flex-col min-h-[24rem] lg:min-h-[34rem]"><h2 className="text-6xl sm:text-8xl max-w-[8ch]">{t}</h2><span className="text-xl mt-6 max-w-[30ch]">{p}</span><span className="mt-auto pt-10 transition-transform group-hover:translate-x-3"><svg width="72" height="44" viewBox="0 0 54 34" aria-hidden="true"><path d="M0 17h49M34 2l16 15-16 15" fill="none" stroke="currentColor" strokeWidth="5" /></svg></span></span></Link>)}</div>
@@ -61,22 +69,25 @@ export function Home() {
 
 const Spark = ({ c }: { c: Company }) => { const v = c.years.map((y) => get(y, 'revenue') ?? 0), m = Math.max(...v); return <svg width="92" height="46" viewBox="0 0 92 46" aria-hidden="true">{v.map((q, i) => <rect key={i} x={i * 24} y={46 - (q / m) * 44} width="20" height={(q / m) * 44} rx="3" fill={i === v.length - 1 ? (c.kind === 'startup' ? 'var(--s3)' : 'var(--s1)') : 'var(--line)'} />)}</svg> }
 export function Companies() {
-  const [q, setQ] = useState(''), [sort, setSort] = useState('health'), [kind, setKind] = useState('all'), [watch, setWatch] = useStored<string[]>('watchlist', []), [only, setOnly] = useState(false)
+  const [q, setQ] = useState(''), [trade, setTrade] = useState(''), [sort, setSort] = useState('health'), [kind, setKind] = useState('all'), [watch, setWatch] = useStored<string[]>('watchlist', []), [only, setOnly] = useState(false)
   const rows = useMemo(() => companies.map(summary), [])
-  const found = rows.filter(({ c }) => `${c.name} ${c.short} ${c.ticker} ${c.sector}`.toLowerCase().includes(q.trim().toLowerCase()) && (!only || watch.includes(c.id)) && (kind === 'all' || (kind === 'startup') === (c.kind === 'startup')))
+  const found = rows.filter(({ c }) => `${c.name} ${c.short} ${c.ticker} ${c.sector} ${c.industry}`.toLowerCase().includes(q.trim().toLowerCase()) && (!only || watch.includes(c.id)) && (kind === 'all' || (kind === 'startup') === (c.kind === 'startup')) && (!trade || c.industry === trade))
     .sort((a, b) => sort === 'name' ? a.c.short.localeCompare(b.c.short) : sort === 'revenue' ? (b.d.revenue ?? 0) - (a.d.revenue ?? 0) : sort === 'growth' ? (b.d.growth ?? -999) - (a.d.growth ?? -999) : (b.h.score ?? -1) - (a.h.score ?? -1))
+  const { shown, more } = useMore(found, 20), grid = useMore(found.map((x) => x.c), 20)
   return <><PageHead art="range" title="Companies" lead={`${word(companies.length)} Indian businesses. Every figure was read from the company’s own report and checked against its page.`}>
     <div className="flex flex-wrap gap-2 mt-8" role="group" aria-label="Kind of company">{[['all', 'All'], ['startup', 'Startups'], ['old', 'Established']].map(([k, l]) => <button key={k} className={`pick ${kind === k ? 'bg-night text-onnight border-night!' : ''}`} aria-pressed={kind === k} onClick={() => setKind(k)}>{l}</button>)}</div></PageHead>
     <div className="wrap pt-8 pb-24"><div className="flex flex-wrap gap-3 items-center"><label className="grow max-w-md"><span className="sr-only">Search</span><input className="field w-full" type="search" placeholder="Name, ticker or industry" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+      <label className="flex items-center gap-2">Industry <select className="field min-w-0 max-w-[15rem]" value={trade} onChange={(e) => setTrade(e.target.value)}><option value="">All</option>{INDUSTRIES.map((x) => <option key={x}>{x}</option>)}</select></label>
       <label className="flex items-center gap-2">Sort by <select className="field" value={sort} onChange={(e) => setSort(e.target.value)}><option value="health">Strongest first</option><option value="revenue">Largest sales</option><option value="growth">Fastest growth</option><option value="name">Name</option></select></label>
       <label className="flex items-center gap-2 min-h-11"><input type="checkbox" className="size-5" checked={only} onChange={(e) => setOnly(e.target.checked)} />Watchlist only</label></div>
-    <ul className="mt-6">{found.map(({ c, d, h, v }) => <li key={c.id} className="group relative border-b-2 border-line py-7 grid gap-x-8 gap-y-4 grid-cols-[auto_1fr_auto] lg:grid-cols-[auto_1fr_auto_auto] items-center">
-      <p className="poster text-6xl sm:text-8xl w-[1.25em]" aria-label={`Health score ${h.score ?? 'not available'}`}>{h.score ?? '–'}</p>
+    <p className="mt-6 text-muted" role="status">{found.length === companies.length ? `${found.length} companies` : `${found.length} of ${companies.length} companies`}</p>
+    <ul className="mt-2">{shown.map(({ c, d, h, v }) => <li key={c.id} className="group relative border-b-2 border-line py-7 grid gap-x-8 gap-y-4 grid-cols-[auto_1fr_auto] lg:grid-cols-[auto_1fr_auto_auto] items-center">
+      <p className="poster text-6xl sm:text-8xl w-[1.7em]" aria-label={`Health score ${h.score ?? 'not available'}`}>{h.score ?? '–'}</p>
       <div className="min-w-0"><h2 className="text-3xl sm:text-4xl"><Link to={`/companies/${c.id}`} className="after:absolute after:inset-0 group-hover:underline decoration-[3px] underline-offset-4">{c.short}</Link></h2><p className="mt-1"><span className={`font-semibold ${tone(h.band)}`}>{h.band}</span> · {c.sector}{c.kind === 'startup' ? ' · Startup' : ''}</p><p className="mt-2 max-w-[56ch] text-muted hidden sm:block">{v}</p></div>
       <button className="relative z-10 min-h-11 min-w-11 text-2xl lg:order-last" aria-pressed={watch.includes(c.id)} aria-label={`${watch.includes(c.id) ? 'Remove' : 'Add'} ${c.short} ${watch.includes(c.id) ? 'from' : 'to'} watchlist`} onClick={() => setWatch(watch.includes(c.id) ? watch.filter((x) => x !== c.id) : [...watch, c.id])}>{watch.includes(c.id) ? '★' : '☆'}</button>
-      <div className="col-span-3 sm:col-start-2 sm:col-span-2 lg:col-auto flex flex-wrap items-end gap-x-8 gap-y-3"><Spark c={c} />{[[`Sales, ${d.fy}`, cr(d.revenue)], ['Growth', fmt(d.growth, '%')], ['Operating margin', fmt(d.ebitdaMargin, '%')]].map(([l, x]) => <div key={l} className="lg:w-28"><p className="text-sm text-muted whitespace-nowrap">{l}</p><p className="poster text-2xl whitespace-nowrap">{x}</p></div>)}</div></li>)}</ul>
+      <div className="col-span-3 sm:col-start-2 sm:col-span-2 lg:col-auto flex flex-wrap items-end gap-x-8 gap-y-3"><Spark c={c} />{[[`Sales, ${d.fy}`, cr(d.revenue)], ['Growth', fmt(d.growth, '%')], ['Operating margin', fmt(d.ebitdaMargin, '%')]].map(([l, x]) => <div key={l} className="lg:w-28"><p className="text-sm text-muted whitespace-nowrap">{l}</p><p className="poster text-2xl whitespace-nowrap">{x}</p></div>)}</div></li>)}</ul>{more}
     {!found.length && <p className="card p-6 mt-3">{only && !watch.length ? 'Your watchlist is empty. Select the star beside a company to add it.' : 'No company matches. Try a shorter name, or analyse your own file.'}</p>}
-    <Section title="Every company, every measure" lead="Read across for one company, or down to see who leads."><Seen><Heat /></Seen></Section></div></>
+    {found.length > 1 && <Section title="Every company, every measure" lead="Read across for one company, or down to see who leads. It follows the filters above."><Seen><Heat list={grid.shown} /></Seen>{grid.more}</Section>}</div></>
 }
 
 export function CompanyPage() { const c = byId(useParams().id); return c ? <Profile c={c} key={c.id} /> : <NotFound /> }
@@ -133,7 +144,7 @@ export function Profile({ c }: { c: Company }) {
       <Panel title={(d.equity ?? 0) < 0 ? 'It owes more than it owns' : `Owners’ money pays for ${fmt(((d.equity ?? 0) / (get(c.years.at(-1)!, 'totalAssets') || 1)) * 100, '%', 0)} of what it owns`} note={`Balance sheet at the end of ${d.fy}, ₹ crore.`}><Towers c={c} /></Panel>
       <Panel wide title={re?.roe == null ? 'Return on owners’ money cannot be measured' : `Owners’ money ${re.roe >= 0 ? 'earned' : 'lost'} ${fmt(Math.abs(re.roe), '%')} in ${d.fy}`} note={re?.roe == null ? 'Owners’ money has run out, so only the first two parts can be shown.' : 'Three things multiply together to make that return.'}><Recipe c={c} ds={ds} /></Panel>
       {sc.length > 1 && <Panel wide title={climbTitle(sc)} note="The same rules, using only what was known at the end of each year."><Climb ds={ds} /></Panel>}
-      {!mine && <Panel title={`${brief(c)} beside the others`} note={`Latest year for each company. ${brief(c)} is underlined.`} wide><div className="min-w-0"><Heat mine={c.id} /></div></Panel>}
+      {!mine && c.industry && <Panel title={`${brief(c)} beside its neighbours`} note={`Companies here in ${c.industry[0].toLowerCase()}${c.industry.slice(1)}, latest year for each. ${brief(c)} is underlined.`} wide><div className="min-w-0"><Heat list={inIndustry(c.industry)} mine={c.id} /></div></Panel>}
     </div></Section>
 
     {mineThen && <Section id="peers" title={`Against ${RBI.companies.toLocaleString('en-IN')} Indian companies`} lead={<>The RBI adds up the accounts of {RBI.companies.toLocaleString('en-IN')} public limited companies. {RBI.period} is the latest full year it covers, so every dot here is {RBI.period} too. <a className="link" href={RBI.url} target="_blank" rel="noreferrer">Read the RBI figures</a></>}><div className="grid lg:grid-cols-3 gap-x-10 gap-y-12">
@@ -141,7 +152,7 @@ export function Profile({ c }: { c: Company }) {
       <Strip c={c} title={mineThen.interestCover === null ? 'Paying interest' : mineThen.interestCover >= RBI.interestCover.all ? 'More able to pay interest' : 'Less able to pay interest'} values={same.map((x) => ({ c: x.c, v: x.d?.interestCover ?? null }))} avg={RBI.interestCover.all} unit="×" lo={-12} hi={20} note="Operating profit divided by interest. The RBI’s definition may differ slightly from ours." />
       <Strip c={c} title={de(mineThen && same.at(-1)!.y) === null ? 'Borrowing cannot be compared' : de(same.at(-1)!.y)! <= RBI.debtToEquity ? 'Borrowing less than average' : 'Borrowing more than average'} values={same.map((x) => ({ c: x.c, v: de(x.y) }))} avg={RBI.debtToEquity} unit="%" lo={0} hi={100} note={de(same.at(-1)!.y) === null ? 'Owners’ money is below zero, so debt cannot be measured against it.' : 'Loans as a share of owners’ money, leaving out leases.'} /></div></Section>}
 
-    {o && r && <Section id="next" title={inFive! >= 90 ? 'It should be able to pay its interest in two years' : inFive! <= 10 ? `Paying its interest by ${o.years[1]} looks unlikely` : `It covers its interest in ${inFive} of 100 possible futures`} lead={<>Each dot is one possible {o.years[1]}, built from surprises that really happened at {c.kind === 'startup' ? 'the startups' : 'the established companies'} on this site. <Link className="link" to="/outlook">How well this works</Link></>}>
+    {o && r && <Section id="next" title={inFive! >= 90 ? 'It should be able to pay its interest in two years' : inFive! <= 10 ? `Paying its interest by ${o.years[1]} looks unlikely` : `It covers its interest in ${inFive} of 100 possible futures`} lead={<>A hundred possible versions of {o.years[1]}, built from surprises that really happened at {c.kind === 'startup' ? 'the startups' : 'the established companies'} on this site. <Link className="link" to="/outlook">How well this works</Link></>}>
       <Futures o={o} name={c.short} /><p className="text-lg mt-6 max-w-[60ch]">{r.kind === 'room' ? `Operating profit could fall ${Math.round(r.fall!)}% before it stopped covering the interest bill.` : r.kind === 'short' ? `It needs ₹${fmt(-r.points)} more profit from every ₹100 of sales just to cover its interest.` : `It has no operating profit after depreciation. It needs ₹${fmt(-r.points)} more from every ₹100 of sales to cover its interest.`}</p>
       <div className="grid lg:grid-cols-2 gap-5 mt-8"><div className="card p-5 sm:p-7 min-w-0"><h3 className="text-2xl">Sales, ₹ crore</h3><Fan labels={labels} past={ds.map((x) => x.revenue!)} o={o} pick="revenue" unit="cr" /></div><div className="card p-5 sm:p-7 min-w-0"><h3 className="text-2xl">Operating margin</h3><Fan labels={labels} past={ds.map((x) => x.ebitdaMargin!)} o={o} pick="margin" unit="%" /></div></div><p className="text-sm text-muted mt-3">The marigold area holds the middle half of the futures. An estimate, not a promise.</p></Section>}
 

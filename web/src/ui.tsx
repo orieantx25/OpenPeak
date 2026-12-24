@@ -9,7 +9,7 @@ let lib: Lib | undefined
 const getLib = () => import('./echarts.ts').then((m) => (lib = m))
 
 export const cr = (v: N | undefined, digits = 0) => v === null || v === undefined ? 'Not found' : `${v < 0 ? '−' : ''}₹${Math.abs(v).toLocaleString('en-IN', { maximumFractionDigits: digits })} cr`
-export const fmt = (v: N | undefined, unit = '', d = 1) => v === null || v === undefined ? 'Not found' : `${v < 0 ? '−' : ''}${Math.abs(v).toLocaleString('en-IN', { maximumFractionDigits: d, minimumFractionDigits: d })}${unit}`
+export const fmt = (v: N | undefined, unit = '', d = 1) => v === null || v === undefined ? 'Not found' : `${v < 0 && Math.abs(v) >= 0.5 / 10 ** d ? '−' : ''}${Math.abs(v).toLocaleString('en-IN', { maximumFractionDigits: d, minimumFractionDigits: d })}${unit}`
 
 export interface Series { name: string; data: N[]; kind?: 'bar' | 'line' }
 /** One axis per chart. Missing values leave a gap; a table view sits under every chart. */

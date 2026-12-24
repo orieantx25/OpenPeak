@@ -13,12 +13,15 @@ REPORTS = json.loads((ROOT / "pipeline/reports.json").read_text(encoding="utf-8"
 DATA = json.loads((ROOT / "data/facts/facts.json").read_text(encoding="utf-8"))
 
 def shown(n):
-    """All the ways a report may print n: Indian or Western commas, brackets for negatives."""
-    s = f"{abs(n):.2f}" if isinstance(n, float) else str(abs(n))
-    whole, _, dec = s.partition(".")
-    west = re.sub(r"(?<=\d)(?=(\d{3})+$)", ",", whole)
-    ind = (re.sub(r"(?<=\d)(?=(\d{2})+$)", ",", whole[:-3]) + "," + whole[-3:]) if len(whole) > 3 else whole
-    return {x + ("." + dec if dec else "") for x in (whole, west, ind)}
+    """All the ways a report may print n: Indian or Western commas, brackets for negatives, and 0, 1 or 2 decimals if none are lost."""
+    n, out = abs(n), set()
+    for places in range(3):
+        if abs(round(n, places) - n) > 1e-9: continue
+        whole, _, dec = f"{n:.{places}f}".partition(".")
+        west = re.sub(r"(?<=\d)(?=(\d{3})+$)", ",", whole)
+        ind = (re.sub(r"(?<=\d)(?=(\d{2})+$)", ",", whole[:-3]) + "," + whole[-3:]) if len(whole) > 3 else whole
+        out |= {x + ("." + dec if dec else "") for x in (whole, west, ind)}
+    return out
 
 def main():
     failed = False

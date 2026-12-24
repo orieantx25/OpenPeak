@@ -2,13 +2,14 @@ import { marked, type Token, type Tokens } from 'marked'
 import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { bodies, metas, type ArticleMeta } from 'virtual:articles'
-import { Coins, Fan, Field, Futures, Poster, States, type Art } from '../art.tsx'
-import { Climb, Race, Towers, Walk } from '../charts.tsx'
+import { Coins, Fan, Futures, Poster, States, type Art } from '../art.tsx'
+import { Climb, Towers, Walk } from '../charts.tsx'
 import { brief, byId, look } from '../data.ts'
 import { cashWalk, profitWalk } from '../lib/analysis.ts'
 import { deriveAll, health } from '../lib/finance.ts'
 import { hundred, marginStory, salesStory } from '../lib/story.ts'
 import { SITE } from '../site.ts'
+import { FieldView, RaceView } from '../views.tsx'
 import { Arrow, Band, Chart, fmt, PageHead } from '../ui.tsx'
 import { NotFound } from './missing.tsx'
 
@@ -63,8 +64,8 @@ const Block = ({ t }: { t: Token }): ReactNode => {
 /** A chart from the site, dropped into an article with a line such as [[coins swiggy]]. It always shows today's data. */
 function Live({ kind, id }: { kind: string; id?: string }) {
   const c = byId(id), wrap = (title: string, x: ReactNode) => <figure className="my-10 lg:-mr-24"><figcaption className="poster text-2xl sm:text-3xl mb-5">{title}</figcaption>{x}</figure>
-  if (kind === 'field') return wrap('Growth against profit', <Field />)
-  if (kind === 'race') return <div className="my-10 lg:-mr-24"><Race first={id} /></div>
+  if (kind === 'field') return wrap('Growth against profit', <FieldView />)
+  if (kind === 'race') return <div className="my-10 lg:-mr-24"><RaceView first={id} /></div>
   if (kind === 'states') return wrap('Recognised startups by state', <States />)
   if (!c) return null
   const ds = deriveAll(c), y = c.years.at(-1)!, l = ds.map((d) => d.fy), n = brief(c)

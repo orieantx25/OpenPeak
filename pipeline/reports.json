@@ -83,5 +83,222 @@
  "ola-electric": {
   "fy26": "https://cdn.olaelectric.com/sites/evdp/pages/investor/financials/fy26/OLA_Electric_Mobility_Limited_FY26_Annual_Report.pdf",
   "fy24": "https://cdn.olaelectric.com/sites/evdp/pages/investor/report/industry_report_01.pdf"
+ },
+ "reliance": {
+  "fy26": "https://www.ril.com/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+  "fy24": "https://www.ril.com/sites/default/files/2024-08/RIL-Integrated-Annual-Report-2023-24.pdf"
+ },
+ "airtel": {
+  "fy26": "https://assets.airtel.in/static-assets/cms/investor/docs/annual_results_2025_26/Airtel---Annual-Report-2026.pdf",
+  "fy24": "https://www.airtel.in/airtel-annual-report-2023-24/pdf/Bharti%20Airtel%20IR%2023-24%20financial%20statements.pdf"
+ },
+ "itc": {
+  "fy26": "https://itcportal.com/content/dam/itc-corporate/investors/annual-report-2026/itc-r-and-a-consolidated-fin-statements-2026.pdf",
+  "fy24": "https://itcportal.com/content/dam/itc-corporate/pdfs/report-and-accounts/ITC-Report-and-Accounts-2024.pdf"
+ },
+ "hcltech": {
+  "fy26": "https://www.hcltech.com/hcl-annual-report-2026/pdfs/Annual-Report-2025-26.pdf",
+  "fy24": "https://www.hcltech.com/sites/default/files/document/open/annual-report/2024-08/HCLTech_Annual_Report2023-24.pdf"
+ },
+ "wipro": {
+  "fy26": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2025-2026/Integrated-annual-report-2025-26.pdf",
+  "fy24": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf"
+ },
+ "tech-mahindra": {
+  "fy26": "https://insights.techmahindra.com/investors/tml-integrated-annual-report-fy-2025-26.pdf",
+  "fy24": "https://insights.techmahindra.com/investors/tml-integrated-annual-report-fy-2023-2024.pdf"
+ },
+ "ltimindtree": {
+  "fy26": "https://www.ltm.com/annual-report-2026/ltm-limited-ir-2025-26.pdf",
+  "fy24": "https://www.ltm.com/annual-report/pdf/Integrated-Annual-Report-FY-2023-24.pdf"
+ },
+ "persistent": {
+  "fy26": "https://www.persistent.com/wp-content/uploads/2026/07/persistent-annual-report-2026.pdf",
+  "fy24": "https://www.persistent.com/wp-content/uploads/2024/06/persistent-annual-report-2024.pdf"
+ },
+ "sun-pharma": {
+  "fy26": "https://sunpharma.com/wp-content/uploads/2026/07/Sun-Pharma_AR-2025-26.pdf",
+  "fy24": "https://sunpharma.com/wp-content/uploads/2024/07/SPIL-Annual-Report-2023-24.pdf"
+ },
+ "cipla": {
+  "fy26": "https://www.cipla.com/sites/default/files/Cipla-Annual-Report-FY2025-26.pdf",
+  "fy24": "https://www.cipla.com/sites/default/files/Annual%20Report%202023-24-(Single%20page).pdf"
+ },
+ "titan": {
+  "fy26": "https://www.titancompany.in/sites/default/files/2026-07/Titan%20AR%202026.pdf",
+  "fy25": "https://www.titancompany.in/sites/default/files/2025-07/Titan%20AR%202024-25%20(1)%20(1).pdf"
+ },
+ "asian-paints": {
+  "fy26": "https://static.asianpaints.com/content/dam/annual-report-2526/pdf/Asian-Paints-rev-ar-25-26.pdf",
+  "fy24": "https://static.asianpaints.com/content/dam/annual-report-2024/pdf/Asian%20Paints%20IR23-24.pdf"
+ },
+ "ultratech": {
+  "fy26": "https://www.ultratechcement.com/content/dam/ultratechcementwebsite/pdf/financials/annual-reports/integrated-and-sustainability-report-2025-26-single-page.pdf",
+  "fy24": "https://www.ultratechcement.com/content/dam/ultratechcementwebsite/pdf/financials/annual-reports/Integrated-and-Sustainability-Report-FY24-(single-page).pdf"
+ },
+ "tata-steel": {
+  "fy26": "https://www.tatasteel.com/investors/integrated-report-2025-26/pdf/Consolidated.pdf",
+  "fy24": "https://www.tatasteel.com/media/21241/tata-steel-limited-ir-2024.pdf"
+ },
+ "jsw-steel": {
+  "fy26": "https://www.jswsteel.in/jsw-steel-annual-report-2025-26/pdf/JSW-Steel-Limited-IAR-2025-26-Consolidated.pdf",
+  "fy24": "https://www.jswsteel.in/jsw-steel-annual-report-2023-24/pdf/consolidate.pdf"
+ },
+ "hindalco": {
+  "fy26": "https://www.hindalco.com/iar-summary-online-report-2026/pdf/Financial%20Statements.pdf",
+  "fy24": "https://www.hindalco.com/upload/pdf/hindalco-annual-report-2023-24.pdf"
+ },
+ "ntpc": {
+  "fy26": "https://ntpc.co.in/sites/default/files/annual-report/complete-reports/Annual%20Report%202025-26%20%283%29.pdf",
+  "fy24": "https://ntpc.co.in/sites/default/files/annual-report/complete-reports/Annual%20Report%202023-24.pdf"
+ },
+ "tata-power": {
+  "fy26": "https://www.tatapower.com/content/dam/tatapoweraemsitesprogram/static/pdf/Consolidated-Financial-Report-from-Tata-Power-IR-2025-26-C-to-C-HR-8.pdf",
+  "fy24": "https://www.tatapower.com/company-financials/annual-reports/105annualreport-2023-24.pdf"
+ },
+ "ongc": {
+  "fy26": "https://ongcindia.com/documents/77751/2660534/ONGC-AnnualReport_07082026.pdf",
+  "fy24": "https://ongcindia.com/documents/77751/2660534/ar2023-24.pdf"
+ },
+ "adani-enterprises": {
+  "fy26": "https://www.adanienterprises.com/-/media/project/enterprisesv1/investors/investor-downloads/annual-report/ael-fy26.pdf",
+  "fy24": "https://www.adanienterprises.com/-/media/Project/Enterprises/Investors/Investor-Downloads/Annual-Report/AEL-FY24.pdf"
+ },
+ "adani-ports": {
+  "fy26": "https://www.adaniports.com/-/media/project/ports/investor/investor-downloads/annual-report/fy26.pdf",
+  "fy24": "https://www.adaniports.com/-/media/project/ports/investor/investor-downloads/annual-report/fy24.pdf"
+ },
+ "indigo": {
+  "fy26": "https://www.goindigo.in/content/dam/s6web/in/en/assets/investor-relations/policies/2026/annual_report_FY26.pdf",
+  "fy24": "https://www.goindigo.in/content/dam/goindigo/investor-relations/annual-report/2023-24/Annual-Report-2023-24.pdf"
+ },
+ "indian-hotels": {
+  "fy26": "https://ir.ihcltata.com/IHCL-Annual-Report-2025-26.pdf",
+  "fy24": "https://ir.ihcltata.com/IHCL_Integrated_Annual_Report_2023-24.pdf"
+ },
+ "dlf": {
+  "fy25": "https://www.dlf.in/annual_docket/Annual-report-2024-25.pdf",
+  "fy24": "https://www.dlf.in/annual_docket/Annual-report-2023-24.pdf"
+ },
+ "dmart": {
+  "fy25": "https://api.dmartindia.com/corporate/content/file/v1/6/vLobSX3O9BXYtJt1WfpFGuYr1752926697/Annual%20Report%202024-25.pdf",
+  "fy24": "https://api.dmartindia.com/corporate/content/file/v1/6/KhDFKqO1CnIL85k4TBXcxnhy1721903509/Annual%20Report%202023-24.pdf"
+ },
+ "eicher": {
+  "fy26": "https://www.eicher.in/content/dam/eicher-motors/investor/financial-and-reports/annual-reports/eml-ir-2026-high-res.pdf",
+  "fy24": "https://www.eicher.in/content/dam/eicher-motors/investor/financial-and-reports/annual-reports/Eicher-Motors-Integrated-Annual-Report-2023-24.pdf"
+ },
+ "hero": {
+  "fy26": "https://www.heromotocorp.com/content/dam/hero-aem-website/in/en-in/company-section/investors/annual-report/annual-reports/2025-26/Hero_MotoCorp_IR_25_26_Web_final_v2_hq.pdf",
+  "fy24": "https://www.heromotocorp.com/content/dam/hero-aem-website/in/en-in/company-section/investors/annual-report/annual-reports/2023-2024/Hero_MotoCorp_AR_23-24_Web_final.pdf"
+ },
+ "havells": {
+  "fy26": "https://havells.com/media/wysiwyg/PDF/Financial/Annual-Reports/2025-2026/Integrated-Report.pdf",
+  "fy24": "https://havells.com/media/wysiwyg/PDF/Financial/Annual-Reports/2023-2024/Integrated-Report.pdf"
+ },
+ "polycab": {
+  "fy26": "https://polycab.com/external/annual-reports/ar2026/pdf/Polycab_IR_2026.pdf",
+  "fy24": "https://polycab.com/external/annual-reports/ar2024/pdf/consolidated.pdf"
+ },
+ "pidilite": {
+  "fy26": "https://www.pidilite.com/content/dam/pidilitecorporatewebsite/financial/annual-reports/annual-report-2025-26.pdf",
+  "fy24": "https://www.pidilite.com/content/dam/pidilitecorporatewebsite/financial/annual-reports/Annual%20Report%202023-24.pdf"
+ },
+ "britannia": {
+  "fy26": "https://media.britannia.co.in/Audited_Consolidated_Financial_Results_31_03_2026_c1fd2887e5.pdf",
+  "fy25": "https://media.britannia.co.in/2_annual_report_25_V1_Digital_FIN_Hires_1_SAP_b1a1c4c085.pdf",
+  "fy24": "https://media.britannia.co.in/BRITANNIA_Annual_Report_2023_24_18_07_2024_Final_01_High_1_8d1bc38e58.pdf"
+ },
+ "dabur": {
+  "fy26": "https://www.dabur.com/digital-annual-report-2025-26/reports/dabur-consolidated-financials.pdf",
+  "fy24": "https://www.dabur.com/Investors/Financial%20Information/Reports/Annual%20Reports/2023-24/Annual%20Report%202023-24.pdf"
+ },
+ "marico": {
+  "fy26": "https://marico.com/investorspdf/Marico_Annual_Report_FY26.pdf",
+  "fy24": "https://marico.com/investorspdf/Marico_Annual_Report_FY24.pdf"
+ },
+ "godrej-consumer": {
+  "fy26": "https://www.godrejcp.com/uploads/336612_Godrej_Consumer_AR_2025_26_Full_File_High2_1_67ee1af55b.pdf",
+  "fy24": "https://www.godrejcp.com/uploads/Consolidated_2023_24_060a0d20cf.pdf"
+ },
+ "tata-consumer": {
+  "fy26": "https://www.tataconsumer.com/iar-2025-26/docs/consolidated.pdf",
+  "fy24": "https://www.tataconsumer.com/sites/g/files/gfwrlq316/files/2025-05/tata-consumer-ar-2023-24.pdf"
+ },
+ "info-edge": {
+  "fy26": "https://www.infoedge.in/pdfs/Report_filings/InfoEdge_Annual_Report_2026.pdf",
+  "fy24": "https://www.infoedge.in/pdfs/Report_filings/InfoEdge_Annual_Report_2024.pdf"
+ },
+ "indiamart": {
+  "fy26": "https://investor.indiamart.com/files/IndiaMART_IR_2025-26_Web_upload.pdf",
+  "fy24": "https://investor.indiamart.com/files/IndiaMART_Annual_Report_FY_2023-24.pdf"
+ },
+ "affle": {
+  "fy26": "https://affle.com/hubfs/annual-reports-agm-information/2025-26/Affle_3i_Limited_IR-2025-26.pdf",
+  "fy24": "https://affle.com/hubfs/annual-reports-agm-information/2023-24/Affle-IR-2023-24.pdf"
+ },
+ "paytm": {
+  "fy26": "https://paytm.com/document/ir/stock-exchange-submissions/fy2026-27/aug/Paytm_Notice_AGM_Annual_Report_2026.pdf",
+  "fy24": "https://paytm.com/document/ir/agm/fy/-24/Paytm_Annual_Report_2024.pdf"
+ },
+ "policybazaar": {
+  "fy26": "https://www.pbfintech.in/pdf/annual-report-fy26-pbfintech.pdf",
+  "fy24": "https://www.pbfintech.in/pdf/pb-fintech-consolidated-financial-results-march-31-2024.pdf"
+ },
+ "groww": {
+  "fy26": "https://resources.groww.in/web-assets/media-library/2026/4/Q4%20FY26%20Financial%20Results.pdf",
+  "rhp": "https://resources.groww.in/web-assets/media-library/2025/11/Prospectus.pdf"
+ },
+ "physicswallah": {
+  "fy26": "https://static.pw.live/5eb393ee95fab7468a79d189/9c6ae738-322b-4a8a-894c-55f00d3bf349.pdf",
+  "rhp": "https://www.pw.live/version14/assets/pdfs/red_herring_prospectus.pdf"
+ },
+ "pine-labs": {
+  "fy26": "https://cdn.pinelabs.com/india/investors/pdf/financial-results/annual-report/2026/Pine-Labs-Limited_Annual-Report_FY25-26.pdf",
+  "rhp": "https://cdn.pinelabs.com/india/investors/pdf/offer-documents/Pine-Labs-Limited-DRHP.pdf"
+ },
+ "mobikwik": {
+  "fy25": "https://documents.mobikwik.com/files/investor-relations/meetings/agm-2025/MobiKwik_Annual_Report_FY24-25.pdf",
+  "rhp": "https://documents.mobikwik.com/files/investor-relations/filings/red-herring-prospectus-Mobikwik.pdf"
+ },
+ "zaggle": {
+  "fy26": "https://zaggle-corporate-website.s3.ap-south-1.amazonaws.com/uploads/Annual+Report+-+2025-26.pdf",
+  "fy24": "https://zaggle-corporate-website.s3.ap-south-1.amazonaws.com/uploads/annual-report-2023-24.pdf"
+ },
+ "ixigo": {
+  "fy26": "https://rocket.ixigo.com/investors/Le-Travenues-Technology-Limited---Annual-Report-FY-2025-26-new.pdf",
+  "fy24": "https://rocket.ixigo.com/investor-relation/Le-Travenues-Technology-Limited-Annual-Report-2023-24.pdf"
+ },
+ "easemytrip": {
+  "fy26": "https://www.easemytrip.com/investor-pdf/2026/Annual-Report-2025-2026.pdf",
+  "fy24": "https://www.easemytrip.com/investor-pdf/2024/Annual-Report-2023-2024.pdf"
+ },
+ "tbo-tek": {
+  "fy26": "https://tbo-static-files.s3.eu-west-1.amazonaws.com/tbo-investor-relations/Financial-Reporting/Annual-Report/2025-2026/TBO_Tek_AR_2026_040626_Final_WEB.pdf",
+  "fy24": "https://tbo-static-files.s3.eu-west-1.amazonaws.com/tbo-investor-relations/Financial-Reporting/Annual-Report/2023-2024/Annual-Report.pdf"
+ },
+ "mapmyindia": {
+  "fy26": "https://cdn-public.mappls.com/about-mappls/assets/investor_doc/Annual-Report-2025-26.pdf",
+  "fy24": "https://cdn-public.mappls.com/about-mappls/assets/investor_doc/Annual-Report-2023-24.pdf"
+ },
+ "ideaforge": {
+  "fy26": "https://ideaforgetech.com/uploads/Other/SE_AnnualReportupload_2025-26.pdf",
+  "fy24": "https://ideaforgetech.com/uploads/Other/ideaForgeTechnologyAR2023-24_CTCPDFfileforweb-upload.pdf"
+ },
+ "bluestone": {
+  "fy26": "https://kinclimg1.bluestone.com/static/ir/msf/files/af/BlueStone-Annual-Report-FY25-26.pdf",
+  "rhp": "https://kinclimg1.bluestone.com/static/ir/anno/Project-Aurum-Prospectus-Final-14082025.pdf"
+ },
+ "awfis": {
+  "fy26": "https://www.awfis.com/images/reports/financial-report/annual-reports/Annual%20Report-%20Awfis%20Space%20Solutions%202026.pdf",
+  "fy24": "https://www.awfis.com/images/reports/financial-report/annual-reports/Annual-Report.pdf"
+ },
+ "smartworks": {
+  "fy26": "https://files.smartworksoffice.com/uploads/Smartworks_Interactive_Annual_Report_2025-26.pdf",
+  "fy25": "https://www.smartworksoffice.com/html/annualreport/pdf/Consolidated-Financial-Statements.pdf"
+ },
+ "fractal": {
+  "fy26": "https://fractal.ai/docs/Investor-Relations/Annual-Reports-and-Postal-Ballot-Notice/Fractal-Annual-Report-FY-2025-26.pdf",
+  "rhp": "https://fractal.ai/docs/Investor-Relations/Offer-Documents/Fractal-Prospectus.pdf"
  }
 }

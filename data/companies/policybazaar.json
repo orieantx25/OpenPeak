@@ -1,0 +1,607 @@
+{
+ "id": "policybazaar",
+ "name": "PB Fintech Limited",
+ "short": "PB Fintech (Policybazaar)",
+ "ticker": "POLICYBZR",
+ "sector": "Online insurance and loans",
+ "hq": "Gurugram",
+ "website": "https://www.pbfintech.in",
+ "about": "Runs Policybazaar, where people compare and buy insurance, and Paisabazaar for loans and credit cards.",
+ "ownership": "Listed in November 2021. Co-founded by Yashish Dahiya and Alok Bansal.",
+ "peer": "services",
+ "kind": "startup",
+ "industry": "Payments and finance apps",
+ "unit": "INR crore",
+ "sources": [
+  {
+   "id": "fy26",
+   "title": "PB Fintech (Policybazaar) annual report 2025-26",
+   "publisher": "PB Fintech Limited",
+   "url": "https://www.pbfintech.in/pdf/annual-report-fy26-pbfintech.pdf",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "fy24",
+   "title": "PB Fintech (Policybazaar) audited results, 2023-24",
+   "publisher": "PB Fintech Limited",
+   "url": "https://www.pbfintech.in/pdf/pb-fintech-consolidated-financial-results-march-31-2024.pdf",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "years": [
+  {
+   "fy": "FY23",
+   "end": "2023-03-31",
+   "values": {
+    "revenue": {
+     "v": 2557.85,
+     "src": "fy24",
+     "page": 7
+    },
+    "otherIncome": {
+     "v": 258.99,
+     "src": "fy24",
+     "page": 7
+    },
+    "materials": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 7
+    },
+    "employeeCost": {
+     "v": 1539.6,
+     "src": "fy24",
+     "page": 7
+    },
+    "otherExpenses": {
+     "v": 1679.85,
+     "src": "fy24",
+     "page": 7
+    },
+    "depreciation": {
+     "v": 63.82,
+     "src": "fy24",
+     "page": 7
+    },
+    "financeCosts": {
+     "v": 21.36,
+     "src": "fy24",
+     "page": 7
+    },
+    "exceptional": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 7
+    },
+    "jvShare": {
+     "v": -0.17,
+     "src": "fy24",
+     "page": 7
+    },
+    "pbt": {
+     "v": -487.96,
+     "src": "fy24",
+     "page": 7
+    },
+    "tax": {
+     "v": -0.02,
+     "src": "fy24",
+     "page": 7
+    },
+    "netProfit": {
+     "v": -487.94,
+     "src": "fy24",
+     "page": 7
+    },
+    "totalAssets": {
+     "v": 6254.03,
+     "src": "fy24",
+     "page": 6
+    },
+    "currentAssets": {
+     "v": 4122.22,
+     "src": "fy24",
+     "page": 6
+    },
+    "inventories": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 6
+    },
+    "receivables": {
+     "v": 677.31,
+     "src": "fy24",
+     "page": 6
+    },
+    "cash": {
+     "v": 762.72,
+     "src": "fy24",
+     "page": 6
+    },
+    "currentInvestments": {
+     "v": 562.25,
+     "src": "fy24",
+     "page": 6
+    },
+    "equity": {
+     "v": 5484.8,
+     "src": "fy24",
+     "page": 6
+    },
+    "totalLiabilities": {
+     "v": 769.23,
+     "src": "fy24",
+     "page": 6
+    },
+    "currentLiabilities": {
+     "v": 550.92,
+     "src": "fy24",
+     "page": 6
+    },
+    "payables": {
+     "v": 306.1,
+     "src": "fy24",
+     "page": 6
+    },
+    "borrowingsLong": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 6
+    },
+    "borrowingsShort": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 6
+    },
+    "leaseLiabilities": {
+     "v": 226.59,
+     "src": "fy24",
+     "page": 6
+    },
+    "operatingCashFlow": {
+     "v": -298.97,
+     "src": "fy24",
+     "page": 8
+    },
+    "capex": {
+     "v": 65.7,
+     "src": "fy24",
+     "page": 8
+    }
+   }
+  },
+  {
+   "fy": "FY24",
+   "end": "2024-03-31",
+   "values": {
+    "revenue": {
+     "v": 3437.68,
+     "src": "fy24",
+     "page": 7
+    },
+    "otherIncome": {
+     "v": 380.57,
+     "src": "fy24",
+     "page": 7
+    },
+    "materials": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 7
+    },
+    "employeeCost": {
+     "v": 1644.12,
+     "src": "fy24",
+     "page": 7
+    },
+    "otherExpenses": {
+     "v": 1979.82,
+     "src": "fy24",
+     "page": 7
+    },
+    "depreciation": {
+     "v": 88.72,
+     "src": "fy24",
+     "page": 7
+    },
+    "financeCosts": {
+     "v": 26.46,
+     "src": "fy24",
+     "page": 7
+    },
+    "exceptional": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 7
+    },
+    "jvShare": {
+     "v": -2.02,
+     "src": "fy24",
+     "page": 7
+    },
+    "pbt": {
+     "v": 77.11,
+     "src": "fy24",
+     "page": 7
+    },
+    "tax": {
+     "v": 12.7,
+     "src": "fy24",
+     "page": 7
+    },
+    "netProfit": {
+     "v": 64.41,
+     "src": "fy24",
+     "page": 9
+    },
+    "totalAssets": {
+     "v": 6728.51,
+     "src": "fy24",
+     "page": 6
+    },
+    "currentAssets": {
+     "v": 4822.46,
+     "src": "fy24",
+     "page": 6
+    },
+    "inventories": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 6
+    },
+    "receivables": {
+     "v": 650.52,
+     "src": "fy24",
+     "page": 6
+    },
+    "cash": {
+     "v": 734.97,
+     "src": "fy24",
+     "page": 6
+    },
+    "currentInvestments": {
+     "v": 423.55,
+     "src": "fy24",
+     "page": 6
+    },
+    "equity": {
+     "v": 5876.47,
+     "src": "fy24",
+     "page": 6
+    },
+    "totalLiabilities": {
+     "v": 852.04,
+     "src": "fy24",
+     "page": 6
+    },
+    "currentLiabilities": {
+     "v": 603.17,
+     "src": "fy24",
+     "page": 6
+    },
+    "payables": {
+     "v": 301.06,
+     "src": "fy24",
+     "page": 6
+    },
+    "borrowingsLong": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 6
+    },
+    "borrowingsShort": {
+     "v": 0.0,
+     "src": "fy24",
+     "page": 6
+    },
+    "leaseLiabilities": {
+     "v": 253.33,
+     "src": "fy24",
+     "page": 6
+    },
+    "operatingCashFlow": {
+     "v": 8.65,
+     "src": "fy24",
+     "page": 8
+    },
+    "capex": {
+     "v": 63.35,
+     "src": "fy24",
+     "page": 8
+    }
+   }
+  },
+  {
+   "fy": "FY25",
+   "end": "2025-03-31",
+   "values": {
+    "revenue": {
+     "v": 4977.21,
+     "src": "fy26",
+     "page": 182
+    },
+    "employeeCost": {
+     "v": 1958.67,
+     "src": "fy26",
+     "page": 182
+    },
+    "financeCosts": {
+     "v": 33.83,
+     "src": "fy26",
+     "page": 182
+    },
+    "depreciation": {
+     "v": 121.27,
+     "src": "fy26",
+     "page": 182
+    },
+    "otherExpenses": {
+     "v": 2925.88,
+     "src": "fy26",
+     "page": 182
+    },
+    "otherIncome": {
+     "v": 407.81,
+     "src": "fy26",
+     "page": 182
+    },
+    "materials": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 182
+    },
+    "pbt": {
+     "v": 386.68,
+     "src": "fy26",
+     "page": 182
+    },
+    "tax": {
+     "v": 34.46,
+     "src": "fy26",
+     "page": 182
+    },
+    "netProfit": {
+     "v": 352.22,
+     "src": "fy26",
+     "page": 182
+    },
+    "totalAssets": {
+     "v": 7530.54,
+     "src": "fy26",
+     "page": 181
+    },
+    "currentAssets": {
+     "v": 3854.31,
+     "src": "fy26",
+     "page": 181
+    },
+    "receivables": {
+     "v": 999.61,
+     "src": "fy26",
+     "page": 181
+    },
+    "cash": {
+     "v": 793.14,
+     "src": "fy26",
+     "page": 181
+    },
+    "currentInvestments": {
+     "v": 639.96,
+     "src": "fy26",
+     "page": 181
+    },
+    "equity": {
+     "v": 6438.0,
+     "src": "fy26",
+     "page": 181
+    },
+    "currentLiabilities": {
+     "v": 752.23,
+     "src": "fy26",
+     "page": 181
+    },
+    "totalLiabilities": {
+     "v": 1092.54,
+     "src": "fy26",
+     "page": 181
+    },
+    "leaseLiabilities": {
+     "v": 322.22,
+     "src": "fy26",
+     "page": 181
+    },
+    "payables": {
+     "v": 367.8,
+     "src": "fy26",
+     "page": 181
+    },
+    "operatingCashFlow": {
+     "v": -183.24,
+     "src": "fy26",
+     "page": 184
+    },
+    "capex": {
+     "v": 97.12,
+     "src": "fy26",
+     "page": 184
+    },
+    "exceptional": {
+     "v": 41.05,
+     "src": "fy26",
+     "page": 182
+    },
+    "jvShare": {
+     "v": 0.26,
+     "src": "fy26",
+     "page": 182
+    },
+    "borrowingsLong": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 181
+    },
+    "borrowingsShort": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 181
+    },
+    "inventories": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 181
+    },
+    "retainedEarnings": {
+     "v": -1995.08,
+     "src": "fy26",
+     "page": 198
+    }
+   }
+  },
+  {
+   "fy": "FY26",
+   "end": "2026-03-31",
+   "values": {
+    "revenue": {
+     "v": 6794.02,
+     "src": "fy26",
+     "page": 182
+    },
+    "employeeCost": {
+     "v": 2465.91,
+     "src": "fy26",
+     "page": 182
+    },
+    "financeCosts": {
+     "v": 37.09,
+     "src": "fy26",
+     "page": 182
+    },
+    "depreciation": {
+     "v": 135.97,
+     "src": "fy26",
+     "page": 182
+    },
+    "otherExpenses": {
+     "v": 3818.87,
+     "src": "fy26",
+     "page": 182
+    },
+    "otherIncome": {
+     "v": 372.43,
+     "src": "fy26",
+     "page": 182
+    },
+    "materials": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 182
+    },
+    "pbt": {
+     "v": 707.37,
+     "src": "fy26",
+     "page": 182
+    },
+    "tax": {
+     "v": 37.24,
+     "src": "fy26",
+     "page": 182
+    },
+    "netProfit": {
+     "v": 670.13,
+     "src": "fy26",
+     "page": 182
+    },
+    "totalAssets": {
+     "v": 8706.52,
+     "src": "fy26",
+     "page": 181
+    },
+    "currentAssets": {
+     "v": 4376.02,
+     "src": "fy26",
+     "page": 181
+    },
+    "receivables": {
+     "v": 1728.7,
+     "src": "fy26",
+     "page": 181
+    },
+    "cash": {
+     "v": 759.85,
+     "src": "fy26",
+     "page": 181
+    },
+    "currentInvestments": {
+     "v": 1355.8,
+     "src": "fy26",
+     "page": 181
+    },
+    "equity": {
+     "v": 7317.52,
+     "src": "fy26",
+     "page": 181
+    },
+    "currentLiabilities": {
+     "v": 991.97,
+     "src": "fy26",
+     "page": 181
+    },
+    "totalLiabilities": {
+     "v": 1389.0,
+     "src": "fy26",
+     "page": 181
+    },
+    "leaseLiabilities": {
+     "v": 360.15,
+     "src": "fy26",
+     "page": 181
+    },
+    "payables": {
+     "v": 471.13,
+     "src": "fy26",
+     "page": 181
+    },
+    "operatingCashFlow": {
+     "v": 41.49,
+     "src": "fy26",
+     "page": 184
+    },
+    "capex": {
+     "v": 79.9,
+     "src": "fy26",
+     "page": 184
+    },
+    "exceptional": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 182
+    },
+    "jvShare": {
+     "v": -1.24,
+     "src": "fy26",
+     "page": 182
+    },
+    "borrowingsLong": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 181
+    },
+    "borrowingsShort": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 181
+    },
+    "inventories": {
+     "v": 0.0,
+     "src": "fy26",
+     "page": 181
+    },
+    "retainedEarnings": {
+     "v": -1325.24,
+     "src": "fy26",
+     "page": 198
+    }
+   }
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { brief, companies, RBI, STARTUP_INDIA } from './data.ts'
 import { deriveAll, get, health, verdict, type N } from './lib/finance.ts'
@@ -24,18 +24,19 @@ export const L = ({ x, y, children, size = 13, bold, end, mid, fill = 'var(--ink
   <text x={x} y={y} {...(halo && { stroke: halo, strokeWidth: 4, strokeLinejoin: 'round', paintOrder: 'stroke' })} fontSize={size} fontWeight={bold ? 780 : 500} style={bold ? { fontStretch: '82%' } : undefined} textAnchor={end ? 'end' : mid ? 'middle' : 'start'} fill={fill} className={className}>{children}</text>
 
 /* ---------- The range: every company is a mountain. Height is its health score, width follows its sales. ---------- */
-const rows = companies.map((c) => { const ds = deriveAll(c), h = health(ds); return { c, d: ds.at(-1)!, h, v: verdict(ds) } }).filter((r) => r.h.score !== null).sort((a, b) => a.h.score! - b.h.score! || (b.d.revenue ?? 0) - (a.d.revenue ?? 0))
-const big = Math.max(...rows.map((r) => r.d.revenue ?? 0)), jag = (s: string, k: number) => { let h = 7 + k * 131; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 9973; return (h % 100) / 100 }
-export function Range() {
+const peaks = (list: Company[]) => list.map((c) => { const ds = deriveAll(c), h = health(ds); return { c, d: ds.at(-1)!, h, v: verdict(ds) } }).filter((r) => r.h.score !== null).sort((a, b) => a.h.score! - b.h.score! || (b.d.revenue ?? 0) - (a.d.revenue ?? 0))
+const jag = (s: string, k: number) => { let h = 7 + k * 131; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 9973; return (h % 100) / 100 }
+export function Range({ list }: { list: Company[] }) {
+  const rows = useMemo(() => peaks(list), [list]), big = Math.max(...rows.map((r) => r.d.revenue ?? 0))
   const [ref, W] = useWidth<HTMLDivElement>(), per = W < 760 ? 3 : rows.length > 14 ? Math.ceil(rows.length / 2) : rows.length, groups = Array.from({ length: Math.ceil(rows.length / per) }, (_, i) => rows.slice(i * per, i * per + per))
   const [on, setOn] = useState<string | null>(null), tall = W < 760 ? 150 : Math.min(per < rows.length ? 300 : 360, W * (per < rows.length ? 0.21 : 0.25)), head = W < 760 ? 58 : 76, H = tall + head
   const hot = rows.find((r) => r.c.id === on)
   return <div ref={ref} className="range relative" onMouseLeave={() => setOn(null)}>
     {groups.map((g, gi) => { const step = W / (W < 760 ? per : g.length), y = (s: number) => head + tall * (1 - s / 100)
       return <svg key={gi} width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="block" role="group" aria-label="Companies as mountains. Taller means a higher health score.">
-        {[45, 70].map((s) => <g key={s} opacity=".55"><line x1="0" x2={W} y1={y(s)} y2={y(s)} stroke="var(--on-sky)" strokeDasharray="2 7" />{W >= 1200 && gi === 0 && <L x={14} y={y(s) - 7} fill="var(--on-sky)">{s === 45 ? 'Mixed from 45' : 'Strong from 70'}</L>}</g>)}
+        {[45, 70].map((s) => <g key={s} opacity=".55"><line x1="0" x2={W} y1={y(s)} y2={y(s)} stroke="var(--on-sky)" strokeDasharray="2 7" />{W >= 1200 && gi === 0 && Math.abs(y(g[0].h.score!) - 30 - y(s)) > 48 && <L x={14} y={y(s) - 7} fill="var(--on-sky)">{s === 45 ? 'Mixed from 45' : 'Strong from 70'}</L>}</g>)}
         {g.map((r, i) => ({ r, i })).sort((a, b) => b.r.h.score! - a.r.h.score!).map(({ r, i }) => {
-          const cx = step * (i + 0.5), s = r.h.score!, top = y(s), hw = step * (0.52 + 0.43 * Math.pow((r.d.revenue ?? 0) / big, 0.4)), j = (k: number) => jag(r.c.id, k), ht = H - top, up = r.c.kind === 'startup'
+          const cx = step * (i + 0.5), s = r.h.score!, top = y(s), hw = step * (0.52 + 0.43 * Math.pow((r.d.revenue ?? 0) / big, 0.4)), j = (k: number) => jag(r.c.id, k), ht = H - top, up = r.c.kind === 'startup', full = brief(r.c), cut = full.lastIndexOf(' '), name = W < 760 || cut < 0 || full.length * 7.8 < step - 4 ? [full] : [full.slice(0, cut), full.slice(cut + 1)]
           const left = [[cx - hw, H], [cx - hw * (0.62 + j(1) * 0.08), H - ht * 0.3], [cx - hw * (0.36 + j(2) * 0.08), H - ht * (0.56 + j(3) * 0.08)], [cx - hw * 0.15, H - ht * (0.78 + j(4) * 0.05)]], right = [[cx + hw * (0.17 + j(5) * 0.05), H - ht * 0.8], [cx + hw * 0.42, H - ht * (0.48 + j(6) * 0.1)], [cx + hw * (0.7 + j(7) * 0.06), H - ht * 0.26], [cx + hw, H]]
           const pts = (p: number[][]) => p.map((q) => q.map((n) => n.toFixed(1)).join()).join(' '), sum = [cx, top]
           const spine = [[cx + hw * 0.1, H], [cx - hw * 0.04, H - ht * 0.3], [cx + hw * 0.09, H - ht * 0.55], [cx - hw * 0.02, H - ht * 0.8]]
@@ -43,7 +44,7 @@ export function Range() {
           const cap = [sum, rr, [l[0] + wide * 0.78, rr[1] - ht * 0.045], [l[0] + wide * 0.6, rr[1] + ht * 0.03], [l[0] + wide * 0.4, rr[1] - ht * 0.05], [l[0] + wide * 0.2, l[1] + ht * 0.02], l]
           return <Link key={r.c.id} to={`/companies/${r.c.id}`} className="peak-link" aria-label={`${r.c.short}, health ${s} of 100, ${r.h.band}`} onMouseEnter={() => setOn(r.c.id)}>
             <g className="peak" style={{ animationDelay: `${(gi * per + i) * 60}ms` }}><g className="hill"><polygon points={pts([...left, sum, ...right])} fill={up ? 'var(--rani)' : 'var(--hill)'} /><polygon points={pts([sum, ...right, ...spine])} fill={up ? 'var(--rani-2)' : 'var(--hill-2)'} />{r.h.band === 'Strong' && <polygon points={pts(cap)} fill="var(--snow)" />}</g></g>
-            <g className="late"><L x={cx} y={top - (W < 760 ? 26 : 32)} size={W < 760 ? 26 : 38} bold mid fill="var(--on-sky)">{s}</L><L x={cx} y={top - 11} size={W < 760 ? 13 : 15} mid fill="var(--on-sky)">{step < 150 && W >= 760 ? r.c.short.split(" ")[0] : brief(r.c)}</L></g></Link> })}
+            <g className="late"><L x={cx} y={top - (W < 760 ? 26 : name.length > 1 ? 47 : 32)} size={W < 760 ? 26 : 38} bold mid fill="var(--on-sky)">{s}</L><L x={cx} y={top - 11} size={W < 760 ? 13 : 15} mid fill="var(--on-sky)">{name.at(-1)}</L>{name.length > 1 && <L x={cx} y={top - 27} size={15} mid fill="var(--on-sky)">{name[0]}</L>}</g></Link> })}
       </svg> })}
     {hot && W >= 760 && (() => { const i = rows.indexOf(hot), x = (W / rows.length) * (i + 0.5); return <div className="absolute z-20 w-72 bg-paper text-ink rounded-2xl p-4 text-sm pointer-events-none" style={{ bottom: 24, left: Math.min(W - 304, Math.max(16, i > rows.length / 2 ? x - 288 - 40 : x + 40)) }}><p className="poster text-xl">{hot.c.short}</p><p className="mt-1">{hot.v}</p><p className="mt-2 text-muted">{hot.d.fy} sales {cr(hot.d.revenue)}</p></div> })()}
   </div>
@@ -83,20 +84,21 @@ export function CoinStory({ c, name }: { c: Company; name: string }) {
 }
 
 /* ---------- The field: growth against margin ---------- */
-export function Field({ list = companies }: { list?: Company[] }) {
+/** Every company is drawn. Those in `list` are in full colour with their names; the rest stay faint, to show where the group sits. */
+export function Field({ list }: { list: Company[] }) {
   const [ref, W] = useWidth<HTMLDivElement>(), H = W < 640 ? 560 : 780, m = { l: 8, r: 8, t: 16, b: 34 }
-  const pts = list.map((c) => ({ c, d: deriveAll(c).at(-1)! })).filter((p) => p.d.growth !== null && p.d.ebitdaMargin !== null && p.d.revenue !== null).sort((a, b) => b.d.revenue! - a.d.revenue!)
-  // One company far ahead of the rest is held at the edge, with its growth written beside it, so the others stay readable.
-  const fast = pts.map((p) => p.d.growth!).sort((a, b) => b - a), cap = fast[0] > 90 && fast[0] > (fast[1] ?? 0) * 1.6 ? Math.max(70, fast[1] + 18) : Infinity, floor = -8, out = (p: { d: { growth: number | null } }) => p.d.growth! > cap || p.d.growth! < floor
-  const x1 = Math.max(70, ...pts.map((p) => Math.min(p.d.growth!, cap) + 6)), x = (g: number) => m.l + ((Math.max(floor, Math.min(g, cap)) + 12) / (x1 + 12)) * (W - m.l - m.r), y0 = Math.min(-22, ...pts.map((p) => p.d.ebitdaMargin! - 6)), y1 = Math.max(50, ...pts.map((p) => p.d.ebitdaMargin! + 6)), y = (v: number) => m.t + ((y1 - v) / (y1 - y0)) * (H - m.t - m.b)
-  const r = (v: number) => (W < 640 ? 28 : 62) * Math.sqrt(v / big) + 5, placed: number[][] = pts.map((p) => { const q = r(p.d.revenue!); return [x(p.d.growth!) - q, y(p.d.ebitdaMargin!) - q, x(p.d.growth!) + q, y(p.d.ebitdaMargin!) + q] })
+  const pts = useMemo(() => companies.map((c) => ({ c, d: deriveAll(c).at(-1)! })).filter((p) => p.d.growth !== null && p.d.ebitdaMargin !== null && p.d.revenue !== null).sort((a, b) => b.d.revenue! - a.d.revenue!), []), lit = new Set(list), named = pts.filter((p) => lit.has(p.c)), big = Math.max(...named.map((p) => p.d.revenue!))
+  // A company growing far faster than the rest is held at the edge, with its growth written beside it, so the others stay readable.
+  const cap = pts.some((p) => p.d.growth! > 80) ? 78 : Infinity, floor = -12, out = (p: { d: { growth: number | null } }) => p.d.growth! > cap || p.d.growth! < floor
+  const x1 = Math.max(70, ...pts.map((p) => Math.min(p.d.growth!, cap) + 6)), x = (g: number) => m.l + ((Math.max(floor, Math.min(g, cap)) + 16) / (x1 + 16)) * (W - m.l - m.r), y0 = Math.min(-22, ...pts.map((p) => p.d.ebitdaMargin! - 6)), y1 = Math.max(50, ...pts.map((p) => p.d.ebitdaMargin! + 6)), y = (v: number) => m.t + ((y1 - v) / (y1 - y0)) * (H - m.t - m.b)
+  const r = (v: number) => (W < 640 ? 28 : 62) * Math.sqrt(Math.min(1, v / big)) + 5, placed: number[][] = pts.map((p) => { const q = r(p.d.revenue!); return [x(p.d.growth!) - q, y(p.d.ebitdaMargin!) - q, x(p.d.growth!) + q, y(p.d.ebitdaMargin!) + q] })
   // The three fixed captions count as occupied, so company names keep clear of them.
   const ax = x(RBI.salesGrowth.all); placed.push([W - 240, m.t, W, m.t + 32], [W - 190, H - m.b - 36, W, H - m.b], [ax, H - m.b - 24, ax + 230, H - m.b])
-  const ls = W < 640 ? 13 : 15, nm = (c: Company) => { const n = W < 640 ? c.short.split(' ')[0] : brief(c), p = pts.find((q) => q.c === c); return !p || !out(p) ? n : p.d.growth! > 0 ? `${n} +${Math.round(p.d.growth!)}% →` : `← ${n} −${Math.round(-p.d.growth!)}%` }, labels = pts.map((p) => { const q = r(p.d.revenue!), px = x(p.d.growth!), py = y(p.d.ebitdaMargin!), w = nm(p.c).length * ls * 0.54, own = pts.indexOf(p)
+  const ls = W < 640 ? 13 : 15, nm = (c: Company) => { const n = W < 640 ? c.short.split(' ')[0] : brief(c), p = pts.find((q) => q.c === c); return !p || !out(p) ? n : p.d.growth! > 0 ? `${n} +${Math.round(p.d.growth!)}% →` : `← ${n} −${Math.round(-p.d.growth!)}%` }, labels = named.map((p) => { const q = r(p.d.revenue!), px = x(p.d.growth!), py = y(p.d.ebitdaMargin!), w = nm(p.c).length * ls * 0.54, own = pts.indexOf(p)
     // Beside the bubble first, then further out in a ring. A name placed far away gets a line back to its bubble.
     const near = [[px + q + 7, py - 9], [px - q - 7 - w, py - 9], [px - w / 2, py - q - 24], [px - w / 2, py + q + 5]], ring = [22, 44, 70, 100].flatMap((g) => Array.from({ length: 16 }, (_, k) => { const t = (k / 16) * 2 * Math.PI, cx = px + Math.cos(t) * (q + g), cy = py + Math.sin(t) * (q + g); return [Math.cos(t) > 0.3 ? cx : Math.cos(t) < -0.3 ? cx - w : cx - w / 2, cy - 9] }))
     const tries = [...near, ...ring].map(([a, b], k) => ({ b: [a, b, a + w, b + 18], cost: k < 4 ? k * 0.02 : 0.15 + Math.floor((k - 4) / 16) * 0.12 }))
-    const clash = (b: number[]) => (b[0] < 0 || b[2] > W || b[1] < 0 || b[3] > H - m.b ? 9 : 0) + placed.reduce((n, o, i) => n + (b[0] - 3 < o[2] && b[2] + 3 > o[0] && b[1] < o[3] && b[3] > o[1] ? (i === own ? 0.5 : i < pts.length ? 1 : 3) : 0), 0)
+    const clash = (b: number[]) => (b[0] < 0 || b[2] > W || b[1] < 0 || b[3] > H - m.b ? 9 : 0) + placed.reduce((n, o, i) => n + (b[0] - 3 < o[2] && b[2] + 3 > o[0] && b[1] < o[3] && b[3] > o[1] ? (i === own ? 0.5 : i >= pts.length ? 3 : lit.has(pts[i].c) ? 1 : 0.25) : 0), 0)
     const { b, n } = tries.map((t) => ({ ...t, n: clash(t.b) + t.cost })).sort((a, b) => a.n - b.n)[0]
     // A phone has no room for every name, so only those that fit close to their circle are written.
     if (W < 640 && n >= 0.4) return null
@@ -106,10 +108,10 @@ export function Field({ list = companies }: { list?: Company[] }) {
     <line x1={m.l} x2={W - m.r} y1={y(0)} y2={y(0)} stroke="var(--ink)" strokeWidth="2" /><line x1={x(RBI.salesGrowth.all)} x2={x(RBI.salesGrowth.all)} y1={m.t} y2={H - m.b} stroke="var(--ink)" strokeDasharray="3 6" />
     <L x={W - m.r - 8} y={m.t + 26} end bold size={W < 640 ? 17 : 22}>Growing and profitable</L><L x={W - m.r - 8} y={H - m.b - 12} end bold size={W < 640 ? 17 : 22}>Growing at a loss</L>
     {[0, 20, 40, 60].map((t) => <L key={t} x={x(t)} y={H - 12} mid fill="var(--muted)">{t}%</L>)}
-    {pts.map((p) => <Link key={p.c.id} to={`/companies/${p.c.id}`} aria-label={`${p.c.short}: sales growth ${fmt(p.d.growth, '%')}, operating margin ${fmt(p.d.ebitdaMargin, '%')}`}><circle cx={x(p.d.growth!)} cy={y(p.d.ebitdaMargin!)} r={r(p.d.revenue!)} fill={p.c.kind === 'startup' ? 'var(--s3)' : 'var(--s1)'} className="pop" style={{ '--i': pts.indexOf(p) * 1.5 } as React.CSSProperties} fillOpacity=".88" stroke="var(--paper)" strokeWidth="2"><title>{`${p.c.short}\nSales growth ${fmt(p.d.growth, '%')}\nOperating margin ${fmt(p.d.ebitdaMargin, '%')}\nSales ${cr(p.d.revenue)}`}</title></circle></Link>)}
+    {[...pts].sort((a, b) => +lit.has(a.c) - +lit.has(b.c)).map((p) => <Link key={p.c.id} to={`/companies/${p.c.id}`} aria-label={`${p.c.short}: sales growth ${fmt(p.d.growth, '%')}, operating margin ${fmt(p.d.ebitdaMargin, '%')}`}><circle cx={x(p.d.growth!)} cy={y(p.d.ebitdaMargin!)} r={r(p.d.revenue!)} fill={p.c.kind === 'startup' ? 'var(--s3)' : 'var(--s1)'} className="pop" style={{ '--i': pts.indexOf(p) / 3 } as React.CSSProperties} fillOpacity={lit.has(p.c) ? 0.88 : 0.16} stroke="var(--paper)" strokeWidth="2"><title>{`${p.c.short}\nSales growth ${fmt(p.d.growth, '%')}\nOperating margin ${fmt(p.d.ebitdaMargin, '%')}\nSales ${cr(p.d.revenue)}`}</title></circle></Link>)}
     <L x={x(RBI.salesGrowth.all) + 8} y={H - m.b - 10} fill="var(--muted)" halo="var(--paper)">{W < 640 ? 'Average, ' : 'Average Indian company, '}{RBI.salesGrowth.all}%</L>
-    {pts.map((p, i) => { const at = labels[i]; return at && <g key={p.c.id} pointerEvents="none">{(() => { const [a, b, c, d] = at, cx = x(p.d.growth!), cy = y(p.d.ebitdaMargin!), nx = Math.min(c, Math.max(a, cx)), ny = Math.min(d, Math.max(b, cy)), far = Math.hypot(nx - cx, ny - cy); return far > r(p.d.revenue!) + 14 && <><line x1={cx} y1={cy} x2={nx} y2={ny} stroke="var(--ink)" strokeWidth="1.5" /><circle cx={cx} cy={cy} r="3" fill="var(--ink)" /></> })()}<L x={at[0]} y={at[1] + 14} size={ls} halo="var(--paper)">{nm(p.c)}</L></g> })}
-  </svg></div><figcaption className="text-sm text-muted mt-3 flex flex-wrap gap-x-6 gap-y-1"><Key colour="var(--s1)">Established company</Key><Key colour="var(--s3)">Startup</Key><span>Right is faster sales growth. Up is a higher operating margin. Bigger circles have more sales.{pts.some(out) && ' An arrow marks a change too big to fit.'}{labels.some((l) => !l) && ' Tap a circle to open that company.'}</span></figcaption></figure>
+    {named.map((p, i) => { const at = labels[i]; return at && <g key={p.c.id} pointerEvents="none">{(() => { const [a, b, c, d] = at, cx = x(p.d.growth!), cy = y(p.d.ebitdaMargin!), nx = Math.min(c, Math.max(a, cx)), ny = Math.min(d, Math.max(b, cy)), far = Math.hypot(nx - cx, ny - cy); return far > r(p.d.revenue!) + 14 && <><line x1={cx} y1={cy} x2={nx} y2={ny} stroke="var(--ink)" strokeWidth="1.5" /><circle cx={cx} cy={cy} r="3" fill="var(--ink)" /></> })()}<L x={at[0]} y={at[1] + 14} size={ls} halo="var(--paper)">{nm(p.c)}</L></g> })}
+  </svg></div><figcaption className="text-sm text-muted mt-3 flex flex-wrap gap-x-6 gap-y-1"><Key colour="var(--s1)">Established company</Key><Key colour="var(--s3)">Startup</Key><span>Right is faster sales growth. Up is a higher operating margin. Bigger circles have more sales. Faint circles are the other companies here.{named.some(out) && ' An arrow marks a change too big to fit.'}{labels.some((l) => !l) && ' Tap a circle to open that company.'}</span></figcaption></figure>
 }
 export const Key = ({ colour, children }: { colour: string; children: React.ReactNode }) => <span className="inline-flex items-center gap-2"><span className="size-3 rounded-full" style={{ background: colour }} />{children}</span>
 
@@ -125,11 +127,19 @@ export function Strip({ c, title, values, avg, unit, lo, hi, note }: { c: Compan
   </svg></div><p className="text-sm text-muted">{me === null ? `${c.short}: not available for this year. ` : ''}{note}</p></div>
 }
 
-/* ---------- Every possible future as a dot ---------- */
+/* ---------- The possible futures as dots ---------- */
+const DOTS = 100
+/** There are thousands of futures, so the picture draws a hundred: evenly spaced from the worst margin to the best, in the same split. */
+function hundredOf(fs: Outlook['futures']) {
+  if (fs.length <= DOTS) return fs
+  const by = (xs: Outlook['futures'], n: number) => { const s = [...xs].sort((p, q) => p.margin[1] - q.margin[1]); return Array.from({ length: n }, (_, i) => s[Math.floor(((i + 0.5) / n) * s.length)]) }
+  const yes = fs.filter((f) => f.covers), n = Math.round((yes.length / fs.length) * DOTS)
+  return [...by(yes, n), ...by(fs.filter((f) => !f.covers), DOTS - n)]
+}
 export function Futures({ o, name }: { o: Outlook; name: string }) {
-  const [ref, W] = useWidth<HTMLDivElement>(700), ms = o.futures.map((f) => f.margin[1]), a = Math.min(...ms) - 0.5, b = Math.max(...ms) + 0.5, bins = W < 520 ? 14 : 26, stacks: number[] = Array(bins).fill(0)
-  const wide = W - 8, x = (v: number) => 4 + ((v - a) / (b - a)) * wide, dots = [...o.futures].sort((p, q) => +q.covers - +p.covers).map((f) => { const k = Math.min(bins - 1, Math.floor(((f.margin[1] - a) / (b - a)) * bins)); return { f, k, n: stacks[k]++ } }), s = Math.min((W - 8) / bins, 30, 330 / Math.max(...stacks)), H = Math.max(...stacks) * s + 40, base = H - 34
-  return <figure><div ref={ref}><svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${o.futures.filter((f) => f.covers).length} of ${o.futures.length} futures have ${name} earning enough to pay its interest in ${o.years[1]}.`}>
+  const [ref, W] = useWidth<HTMLDivElement>(700), all = useMemo(() => hundredOf(o.futures), [o]), ms = all.map((f) => f.margin[1]), a = Math.min(...ms) - 0.5, b = Math.max(...ms) + 0.5, bins = W < 520 ? 14 : 26, stacks: number[] = Array(bins).fill(0)
+  const wide = W - 8, x = (v: number) => 4 + ((v - a) / (b - a)) * wide, dots = [...all].sort((p, q) => +q.covers - +p.covers).map((f) => { const k = Math.min(bins - 1, Math.floor(((f.margin[1] - a) / (b - a)) * bins)); return { f, k, n: stacks[k]++ } }), s = Math.min((W - 8) / bins, 34, 330 / Math.max(...stacks)), H = Math.max(...stacks) * s + 40, base = H - 34
+  return <figure><div ref={ref}><svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`In ${Math.round(o.covers * 100)} of 100 possible futures ${name} earns enough to pay its interest in ${o.years[1]}.`}>
     {dots.map(({ f, k, n }, i) => <circle key={i} className="drop" style={{ '--i': n + k / 3 } as React.CSSProperties} cx={4 + ((k + 0.5) / bins) * wide} cy={base - (n + 0.5) * s} r={s * 0.42} fill={f.covers ? 'var(--c2)' : 'none'} stroke={f.covers ? 'var(--c2)' : 'var(--s3)'} strokeWidth="2.5"><title>{`Margin ${fmt(f.margin[1], '%')}, sales ${cr(f.revenue[1])}`}</title></circle>)}
     <line x1="0" x2={W} y1={base + 2} y2={base + 2} stroke="var(--ink)" strokeWidth="2" />{[quantile(ms, 0), quantile(ms, 0.5), quantile(ms, 1)].map((v, i) => <L key={i} x={i === 0 ? 0 : i === 2 ? W : x(v)} y={H - 10} end={i === 2} mid={i === 1} fill="var(--muted)">{fmt(v, '%', 0)}{i === 1 ? ' margin' : ''}</L>)}
   </svg></div><figcaption className="text-sm text-muted mt-2 flex flex-wrap gap-x-6 gap-y-1"><Key colour="var(--c2)">Operating profit pays the interest</Key><span className="inline-flex items-center gap-2"><span className="size-3 rounded-full border-2" style={{ borderColor: 'var(--s3)' }} />It does not</span></figcaption></figure>

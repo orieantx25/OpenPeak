@@ -1,5 +1,5 @@
 // Writes one finished HTML file per page into dist, with its own title, description and structured data.
-import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -33,6 +33,5 @@ if (SITE.url) {
   writeFileSync(at('dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map((p) => `  <url><loc>${esc(SITE.url + p)}</loc>${date(p)}</url>`).join('\n')}\n</urlset>\n`)
 }
 writeFileSync(at('dist/robots.txt'), `User-agent: *\nAllow: /\n${SITE.url ? `Sitemap: ${SITE.url}/sitemap.xml\n` : ''}`)
-copyFileSync(at('vercel.json'), at('dist/vercel.json'))
 rmSync(at('dist-ssr'), { recursive: true })
 console.log(`${all.length} pages written.${SITE.url ? '' : ' No sitemap or canonical links: set SITE_URL to the live address and build again.'}`)

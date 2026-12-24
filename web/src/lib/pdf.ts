@@ -75,7 +75,8 @@ export const halves = (p: Page): Sheet[] => {
 
 export const KIND = {
   profit: (t: string) => /revenue from (?:operations|contracts?)|sale of (?:products|services)/.test(t) && /total (?:income|revenue)/.test(t) && /before[^\n]{0,60}tax/.test(t) && /finance costs?|interest/.test(t) && /depreciation/.test(t),
-  balance: (t: string) => /total assets/.test(t) && /non[\s-]*current assets/.test(t) && /inventories|receivables/.test(t),
+  // Some reports write only "Total" at the foot of each side.
+  balance: (t: string) => (/total\s*[-–—]?\s*assets/.test(t) || /\ntotal [\d,]/.test(t) && /equity (?:and|&) liabilities/.test(t)) && /non[\s-]*current assets/.test(t) && /inventories|receivables/.test(t),
   cash: (t: string) => /operating activities/.test(t) && /adjustments? (?:for|to)/.test(t) && /depreciation/.test(t),
 }
 /** Lowest page score wins: group accounts before single-company ones, and the statement itself before notes that repeat it. */
@@ -122,7 +123,7 @@ export function readReport(pages: Page[]): Draft | null {
 
   // A total printed without a name belongs to the block above it.
   const bare = (sec: string) => last(B.filter((r) => r.section === sec && !/[a-z]/i.test(r.label) && r.cells.every((x) => x !== null)))
-  put('totalAssets', first(hits(B, /^total assets/))); put('currentAssets', first([...hits(B, /^total current assets/), ...bare('ca')])); put('inventories', first(hits(B, /^inventor/, undefined, 'ca'))); put('receivables', first(hits(B, /^(?:\S+ )?trade receivables/, undefined, 'ca')))
+  put('totalAssets', first([...hits(B, /^total [-–—]?\s*assets/), ...B.filter((r) => r.section === 'ca' && /^total$/i.test(r.label.trim()))])); put('currentAssets', first([...hits(B, /^total current assets/), ...bare('ca')])); put('inventories', first(hits(B, /^inventor/, undefined, 'ca'))); put('receivables', first(hits(B, /^(?:\S+ )?trade receivables/, undefined, 'ca')))
   put('cash', hits(B, /cash and cash equivalents?|bank balances?|balances? with banks/, /^total/, 'ca').slice(0, 2)); put('currentInvestments', first(hits(B, /^(?:\S+ )?investments/, undefined, 'ca')))
   const own = hits(B, /^total equity/, /liabilities/); put('equity', own.length ? last(own) : bare('eq')); put('currentLiabilities', first([...hits(B, /^total current liab/), ...bare('cl')])); put('totalLiabilities', first(hits(B, /^total liabilities/, /equity/)))
   const loans = (sec: string) => B.filter((r) => r.section === sec && /borrowings/.test(tidy(r.label))), split = (sec: string) => !loans(sec).length && B.some((r) => r.section === sec && /borrowings/i.test(r.joined))

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { brief, byId, companies } from '../data.ts'
 import { FitDetail, FitTable, fitTitle } from '../fit-view.tsx'
+import { Options } from '../groups.tsx'
 import { fit } from '../lib/fit.ts'
 import { deriveAll, diagnose, health } from '../lib/finance.ts'
 import { lbo, type Deal } from '../lib/lbo.ts'
@@ -17,7 +18,7 @@ export const setUploaded = (c: Company | null) => { uploaded = c }
 const weakest = [...companies].sort((a, b) => (health(deriveAll(a)).score ?? 999) - (health(deriveAll(b)).score ?? 999))[0]
 function usePick(first = companies[0]) {
   const [sp, set] = useSearchParams(), c = byId(sp.get('c') ?? '') ?? uploaded ?? first
-  const picker = <label className="flex flex-wrap items-center gap-3 no-print"><span className="font-semibold">Company</span><select className="field text-ink" value={c?.id} onChange={(e) => set(e.target.value === 'yours' ? {} : { c: e.target.value })}>{uploaded && <option value="yours">{uploaded.short} (your file)</option>}{companies.map((x) => <option key={x.id} value={x.id}>{x.short}</option>)}</select></label>
+  const picker = <label className="flex flex-wrap items-center gap-3 no-print"><span className="font-semibold">Company</span><select className="field text-ink" value={c?.id} onChange={(e) => set(e.target.value === 'yours' ? {} : { c: e.target.value })}>{uploaded && <option value="yours">{uploaded.short} (your file)</option>}<Options /></select></label>
   return { c, picker }
 }
 

@@ -26,15 +26,21 @@ http://localhost:5173. Close its window to stop the site.
 5. Run `python pipeline/sync.py`. It looks up every figure on the page you cited, checks three totals for each year,
    tests the calculations and builds the site. It stops if anything is wrong.
 
+A new company also needs an `industry` in its profile. Use one of the names already there, or a new one, which adds a new button.
+
 Some reports are scanned pictures, and the hidden text in them misreads digits. List those under `"scans"` for the company in
 `facts.json`. The figures the look-up cannot confirm are printed for you to compare with the page yourself.
 
 The look-up proves the number is on that page. It cannot prove you picked the right row, so read the row label too.
 
 ## Publish
-Upload `web/dist` to any static host. On Cloudflare Pages: create a project, choose direct upload, and drop the folder in.
+**Vercel, from GitHub.** `vercel.json` in this folder builds `web` and publishes it as one website. When you import the
+repository, keep Root Directory as the top folder and choose Vite as the framework. Every push then updates the site, and the
+sitemap uses the project's own address by itself. The `pipeline` folder is not deployed: run it on your computer, then push.
 
-Before the first real upload, build with the live address, or search engines will not get a sitemap:
+**Any other host.** Upload `web/dist`. On Cloudflare Pages: create a project, choose direct upload, and drop the folder in.
+
+On other hosts, build with the live address, or search engines will not get a sitemap:
 
 - Windows PowerShell: `$env:SITE_URL="https://your-domain.com"; npm run build` in the `web` folder
 - Mac or Linux: `SITE_URL=https://your-domain.com npm run build`
