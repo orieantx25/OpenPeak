@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { Contact } from './contact.tsx'
 import { canMove } from './motion.tsx'
 import { SITE } from './site.ts'
-import { Arrow } from './ui.tsx'
 
 const LINKS = [['/companies', 'Companies'], ['/startups', 'Startups'], ['/your-company', 'Analyse your company'], ['/articles', 'Articles'], ['/method', 'Method and sources']]
 const clear = (g: CanvasRenderingContext2D) => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, g.canvas.width, g.canvas.height); g.restore() }
@@ -66,11 +66,11 @@ export function Footer() {
   const link = 'inline-flex items-center min-h-11 hover:text-[#ffb21f] transition-colors'
   return <footer className="on-colour relative overflow-hidden bg-night text-onnight">
     <div className="absolute inset-x-0 bottom-0 h-[30rem] max-h-[70%]" style={{ background: 'radial-gradient(60% 85% at 50% 100%,#d81e5b66,#4a42d04d 48%,transparent 78%)' }} aria-hidden="true" />
-    <div className="wrap relative pt-12 sm:pt-14">
+    <Contact />
+    <div className="wrap relative pt-16 sm:pt-24">
       <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
         <Link to="/" className="poster text-3xl flex items-center gap-3 min-h-11"><svg width="38" height="38" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4a42d0" /><circle cx="22" cy="10" r="4" fill="#ffb21f" /><path d="M2 27 12 10l6 9 3-4 9 12z" fill="#fff7e6" /></svg>{SITE.name}</Link>
         <nav aria-label="Footer" className="max-xl:order-3 max-xl:w-full"><ul className="flex flex-wrap gap-x-8 font-semibold">{LINKS.map(([to, l]) => <li key={to}><Link className={link} to={to}>{l}</Link></li>)}</ul></nav>
-        <a className="inline-flex items-center gap-3 min-h-12 px-6 rounded-full bg-[#ffb21f] text-[#170f3d] font-semibold hover:bg-[#fff7e6] transition-colors" href={SITE.briefUrl}>Contact us <Arrow /></a>
       </div>
       <p className="mt-8 pt-8 border-t-2 border-onnight/15 text-sm leading-relaxed max-w-none text-pretty opacity-85">Research and education only, not investment, legal or restructuring advice. Figures come from published company reports and can contain errors, so check the linked source before relying on one.</p>
       <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-1 mt-5 text-sm"><p>© 2026 <a className="link" href={SITE.ownerUrl}>{SITE.owner}</a></p><ul className="flex gap-x-7"><li><Link className={link} to="/privacy">Privacy</Link></li><li><Link className={link} to="/terms">Terms of use</Link></li></ul></div>

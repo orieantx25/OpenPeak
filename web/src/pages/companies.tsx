@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { CoinStory, Coins, Fan, Field, Futures, Key, Poster, Range, Ridge, States, Strip, type Art } from '../art.tsx'
 import { Climb, Heat, Mix, Panel, Race, Recipe, Towers, Walk } from '../charts.tsx'
+import { AskLink } from '../contact.tsx'
 import { brief, byId, companies, deals, look, RBI, STARTUP_INDIA, startups } from '../data.ts'
 import { cashWalk, changeWalk, profitWalk, returns, scores } from '../lib/analysis.ts'
 import { checks, deriveAll, diagnose, get, health, RULES, verdict } from '../lib/finance.ts'
@@ -13,7 +14,6 @@ import { cashStory, coverStory, daysStory, debtStory, hundred, marginStory, sale
 import type { Company, Metric } from '../lib/types.ts'
 import { ROWS } from '../lib/upload.ts'
 import { Count, Seen } from '../motion.tsx'
-import { SITE } from '../site.ts'
 import { Arrow, Band, Chart, cr, fmt, PageHead, Section, Stat, tone, useStored, word } from '../ui.tsx'
 import { Tile } from './articles.tsx'
 import { NotFound } from './missing.tsx'
@@ -160,7 +160,7 @@ export function Profile({ c }: { c: Company }) {
 
     <Section id="proof" title="The proof" lead={`Reported figures in ₹ crore${mine ? '' : c.basis === 'standalone' ? ', for the company alone because it has no subsidiaries' : ', for the whole group'}. “Not found” means exactly that; it is never counted as zero.`}><Statement c={c} />
       {!mine && <><h3 className="text-xl mt-8">Source documents</h3><ul className="mt-2 grid gap-2">{c.sources.map((s) => <li key={s.id}><a className="link" href={s.url} target="_blank" rel="noreferrer">{s.title}</a> <span className="text-muted text-sm">{s.publisher}, read {s.retrieved}</span></li>)}</ul></>}</Section>
-    </div>{!mine && <Band colour="sun" className="no-print"><div className="flex flex-wrap gap-8 items-end justify-between"><h2 className="h-sec max-w-[18ch]">Need a deeper look at {c.short}?</h2><div className="max-w-sm"><p className="text-lg">Ask for a written brief with peers, scenarios and sources.</p><a className="btn mt-5 bg-night text-onnight border-night! hover:bg-neel!" href={SITE.briefUrl}>Request a brief <Arrow /></a></div></div></Band>}
+    </div>{!mine && <Band colour="sun" className="no-print"><div className="flex flex-wrap gap-8 items-end justify-between"><h2 className="h-sec max-w-[18ch]">Need a deeper look at {c.short}?</h2><div className="max-w-sm"><p className="text-lg">Ask for a written brief with peers, scenarios and sources.</p><AskLink topic="deep" company={c.short} className="btn mt-5 bg-night text-onnight border-night! hover:bg-neel!">Request an analysis <Arrow /></AskLink></div></div></Band>}
   </>
 }
 export const pct = (p: number) => p < 0.01 ? 'Under 1%' : p > 0.99 ? 'Over 99%' : `${Math.round(p * 100)}%`
