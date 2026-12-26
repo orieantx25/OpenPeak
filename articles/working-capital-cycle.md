@@ -67,7 +67,7 @@ If you sell to larger companies as a registered micro or small enterprise, the l
 
 If you are the buyer, the same rule applies to you. Money owed to small suppliers has to be disclosed in your accounts, and paying late can delay the tax deduction for the expense.
 
-The law was amended in 2026, so check the current text and the ministry's online dispute portal before making a claim.
+The law was amended in 2026. Parts of it started in October and December, but the new dispute deadlines had not started when we checked in December. Look at the ministry's online portal before making a claim.
 
 ## Common questions
 
@@ -83,5 +83,6 @@ Monthly for most small businesses. Year-end figures can flatter, because many co
 
 - [Suzlon annual report 2025-26, pages 376 and 377](https://www.suzlon.com/pdf/investor/financial-reports-presentations/2025-26/fourth-quarter/Annual-Report.pdf#page=376)
 - [Ather Energy annual report 2025-26, page 59](https://media.atherenergy.com/Annual-Report-FY-25-26.pdf#page=59)
-- [Legal Recovery, The MSMED Amendment Act 2026 explained](https://www.legalrecovery.in/law/msmed-amendment-act-2026)
+- [Ministry of MSME, delayed payments to micro and small enterprises](https://ramp.msme.gov.in/ramp/sites/default/files/2026-05/msefc.pdf)
+- [TaxGuru, MSME Amendment Act 2026 effective dates](https://taxguru.in/corporate-law/msme-amendment-act-2026-sections-effective-15-october-15-december.html)
 - [TaxGuru, MSME payment rules after the 2026 amendment](https://taxguru.in/income-tax/msme-payment-controls-2026-amendment-section-37-2-msefc-guide.html)

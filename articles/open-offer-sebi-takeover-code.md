@@ -31,12 +31,12 @@ Shareholders decide whether to sell. If few accept, the buyer ends up with less.
 
 For shares that trade often, the lowest price allowed is the highest of several figures, including:
 
-- The price agreed with the main seller
+- The highest price agreed in the deal that triggered the offer
 - The average price the buyer paid over the last 52 weeks, weighted by volume
 - The highest price the buyer paid in the last 26 weeks
 - The market average over the last 60 trading days, weighted by volume
 
-If a share trades rarely, a valuation is used instead. The buyer can always offer more than the minimum.
+If a share trades rarely, an independent registered valuer sets the price. The buyer can always offer more than the minimum.
 
 ## What happens, step by step
 
@@ -70,14 +70,16 @@ This is not a view on whether to accept any offer.
 
 ### Can the buyer end up with more than 75%?
 
-Listed companies generally need at least 25% of shares held by the public. A buyer who goes past 75% has to bring the holding down within the time SEBI allows, or follow the separate rules for delisting.
+Listed companies generally need at least 25% of shares held by the public. A buyer who goes past 75% has to bring the holding down within the time SEBI allows. If the offer says from the start that the company will stay listed, the buyer can instead scale back its purchases to stay at 75%.
 
 ### Are there exemptions?
 
-Yes. Transfers between certain family members or long-standing promoters, and purchases under an approved [insolvency plan](/articles/corporate-insolvency-process-ibc-2026), are examples. Conditions apply.
+Yes. Transfers between close relatives or promoters of at least three years' standing, within a price limit, and purchases under an approved [insolvency plan](/articles/corporate-insolvency-process-ibc-2026), are examples. Conditions apply.
 
 ## Sources
 
+- [SEBI, takeover regulations of 2011, amended to December 2025](https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1785911192198.pdf)
+- [SEBI, frequently asked questions on takeovers](https://www.sebi.gov.in/sebi_data/faqfiles/mar-2022/1648620806406.pdf)
 - [iPleaders, Open offer under the SEBI takeover code](https://blog.ipleaders.in/open-offer-under-the-sebi-takeover-code-triggers-pricing-and-process/)
 - [Seasaw, SEBI takeover and delisting rules when control changes, August 2026](https://seasaw.ai/resources/sebi-takeover-delisting-control-change/)
 - [Business Standard, Advent and Temasek launch open offer, May 2016](https://www.business-standard.com/article/pti-stories/advent-intl-temasek-launch-open-offer-to-buy-26-stake-in-cg-116051300934_1.html)

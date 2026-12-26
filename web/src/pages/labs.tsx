@@ -8,14 +8,11 @@ import { deriveAll, diagnose, health } from '../lib/finance.ts'
 import { lbo, type Deal } from '../lib/lbo.ts'
 import { LEVERS, topLevers } from '../lib/plan.ts'
 import { baseOf, defaults, simulate, type Assumptions, type SimBase } from '../lib/simulate.ts'
+import { outcome, presetsFor, startDeal, uploaded, weakest } from '../sim-parts.ts'
 import { SHARED } from '../site.ts'
 import type { Company } from '../lib/types.ts'
 import { Chart, cr, fmt, PageHead, Pinned, Section, Slider, Stat } from '../ui.tsx'
 
-export let uploaded: Company | null = null
-export const setUploaded = (c: Company | null) => { uploaded = c }
-/** The turnaround page opens on the company that needs one most. */
-const weakest = [...companies].sort((a, b) => (health(deriveAll(a)).score ?? 999) - (health(deriveAll(b)).score ?? 999))[0]
 function usePick(first = companies[0]) {
   const [sp, set] = useSearchParams(), c = byId(sp.get('c') ?? '') ?? uploaded ?? first
   const picker = <label className="flex flex-wrap items-center gap-3 no-print"><span className="font-semibold">Company</span><select className="field text-ink" value={c?.id} onChange={(e) => set(e.target.value === 'yours' ? {} : { c: e.target.value })}>{uploaded && <option value="yours">{uploaded.short} (your file)</option>}<Options /></select></label>
@@ -30,12 +27,7 @@ export function Turnaround() {
     {b ? <Sim key={c.id} c={c} b={b} /> : <p className="card p-5 mt-6">{c.short} is missing a figure the simulator needs. <Link className="link" to={`/companies/${c.id}`}>See which figures were not found</Link></p>}</div></>
 }
 function Sim({ c, b }: { c: Company; b: SimBase }) {
-  const ds = deriveAll(c), base = defaults(b, ds.at(-1)!.growth), found = diagnose(ds)
-  const presets: Record<string, Assumptions> = {
-    'No action': base,
-    Recovery: { ...base, growth: Math.max(base.growth, 6), price: 3, materialSaving: 3, peopleSaving: 5, overheadSaving: 8, workingCapitalDays: 10, assetSale: Math.round(b.debt * 0.05), newEquity: Math.round(b.debt * 0.1), debtRepayment: Math.round(b.debt * 0.03) },
-    Downside: { ...base, growth: Math.min(base.growth - 8, -3), price: -2, costInflation: 7, interestRate: Math.round((base.interestRate + 1.5) * 10) / 10 },
-  }
+  const ds = deriveAll(c), base = defaults(b, ds.at(-1)!.growth), found = diagnose(ds), presets = presetsFor(b, base)
   const [name, setName] = useState('Recovery'), [a, setA] = useState(presets.Recovery)
   const s = simulate(b, a), z = simulate(b, base), end = s[4], idle = z[4], labels = [b.label, ...s.map((x) => x.label)], d = ds.at(-1)!
   const up = (k: keyof Assumptions) => (n: number) => { setName('Custom'); setA({ ...a, [k]: n }) }
@@ -62,13 +54,6 @@ function Sim({ c, b }: { c: Company; b: SimBase }) {
       {!SHARED && <button className="btn mt-5 no-print" onClick={() => window.print()}>Save as PDF</button>}</Section>
     <details className="mt-10"><summary>How the simulator works</summary><ul className="list-disc pl-5 mt-3 grid gap-2 max-w-[70ch] text-muted"><li>Materials move with volume. Employee and other costs move with inflation and half of volume growth.</li><li>Asset sales and new equity repay debt in year 1. If cash runs out, the shortfall becomes new debt.</li><li>Depreciation stays at its {b.label} level. Tax is 25% of profit, and past losses give no tax relief.</li><li>Lease payments are treated as part of debt and interest. Accounting gains and one-off items are left out.</li></ul></details></>
 }
-function outcome(n: string, y: { netProfit: number; cover: number | null; fcf: number }) {
-  if (y.netProfit > 0 && y.fcf > 0) return `On these assumptions, ${n} is profitable and generating cash by year 5.`
-  if (y.netProfit > 0) return `On these assumptions, ${n} is profitable by year 5 but still spends more cash than it makes.`
-  if (y.cover !== null && y.cover > 1) return `On these assumptions, ${n} covers its interest by year 5.`
-  return `On these assumptions, ${n} is still losing money in year 5.`
-}
-
 export function Buyout() {
   const { c, picker } = usePick(byId('crompton')), [, set] = useSearchParams()
   const pick = (id: string) => { set({ c: id }, { preventScrollReset: true }); requestAnimationFrame(() => document.getElementById('test')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })) }
@@ -78,8 +63,7 @@ export function Buyout() {
 }
 function Lbo({ c }: { c: Company }) {
   const d = deriveAll(c).at(-1)!, ok = d.ebitda !== null && d.ebitda > 0 && d.ebitdaMargin !== null
-  const y = c.years.at(-1)!, clamp = (v: number, a: number, b: number) => Math.round(Math.min(b, Math.max(a, v)) * 10) / 10
-  const [x, setX] = useState<Deal>({ ebitda: ok ? d.ebitda! : 100, margin: ok ? d.ebitdaMargin! : 15, entryMultiple: 10, debtPct: 50, interestRate: 11, growth: clamp(d.growth ?? 8, 0, 12), marginGain: 2, capexPct: clamp(((y.values.capex?.v ?? 0) / (d.revenue ?? 1)) * 100, 1, 12), taxRate: 25, feePct: 2, exitMultiple: 10, years: 5, depreciationPct: clamp(((y.values.depreciation?.v ?? 0) / (d.revenue ?? 1)) * 100, 1, 15) })
+  const [x, setX] = useState<Deal>(() => startDeal(c))
   const r = lbo(x), up = (k: keyof Deal) => (n: number) => setX({ ...x, [k]: n })
   const irr = (v: number | null) => v === null ? 'Total loss' : fmt(v, '%'), marks = (m: number) => [-2, -1, 0, 1, 2].map((k) => m + k).filter((v) => v > 0)
   const weak = r.minCover !== null && r.minCover < 1.5

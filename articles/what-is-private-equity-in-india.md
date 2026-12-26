@@ -53,7 +53,7 @@ There is more on the first two in [private equity and venture capital compared](
 
 ## Can an ordinary person invest?
 
-Funds in India are usually set up as Alternative Investment Funds registered with SEBI. Private equity normally falls in Category II. The general minimum is ₹1 crore per investor, with lower amounts allowed for some people, such as the fund manager's own employees. That puts it out of reach for most savers.
+Funds in India are usually set up as Alternative Investment Funds registered with SEBI. Private equity normally falls in Category II. The general minimum is ₹1 crore per investor. It is ₹25 lakh for the fund manager's own employees and directors, and it does not apply to accredited investors, who have to meet set income or wealth tests. That puts it out of reach for most savers.
 
 Learning how it works costs nothing. Company accounts are public, and the analysis funds do starts with the same documents anyone can read.
 
@@ -81,4 +81,4 @@ No. In India many deals are for minority stakes, because founding families often
 - [Business Standard, Avantha completes stake sale to Advent and Temasek, August 2016](https://www.business-standard.com/amp/article/pti-stories/avantha-completes-stake-sale-of-cgcel-to-advent-temasek-116082900884_1.html)
 - [AVCJ, Blackstone completes exit from Sona Comstar](https://www.avcj.com/avcj/news/3028857/blackstone-completes-exit-from-indias-sona-comstar)
 - [Autocar Professional, Blackstone sells 20.5% stake, March 2023](https://www.autocarpro.in/news/blackstone-sells-205-stake-in-sona-comstar-for-rs-4917-cr-114385)
-- [Trilithon, SEBI AIF regulations explained](https://www.trilithon.in/sebi-aif-regulations)
+- [SEBI, Alternative Investment Funds Regulations 2012](https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1785301664601.pdf)

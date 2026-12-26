@@ -22,7 +22,7 @@ The unpaid amount must be at least ₹1 crore.
 3. **Pause on claims.** A moratorium stops lawsuits and recovery action against the company.
 4. **New control.** The board is suspended, and an insolvency professional takes over.
 5. **Creditors' committee.** Financial creditors form a committee and vote by the size of their loans.
-6. **Bids.** Buyers submit resolution plans. Section 29A bars certain people from bidding, including many defaulting promoters.
+6. **Bids.** Buyers submit resolution plans. Section 29A bars certain people from bidding. They include wilful defaulters, and promoters whose company's loans have been classed as bad for a year or more and not cleared. The second bar does not apply to micro, small and medium enterprises.
 7. **Vote.** A plan needs 66% of the committee's votes.
 8. **Tribunal approval.** The approved plan binds everyone, including government departments.
 
@@ -57,7 +57,7 @@ Where a rescue plan was approved, creditors recovered **30.5% of what they claim
 - **A second chance.** With a 66% vote, creditors can ask for the rescue process to be restored once, for up to 120 days.
 - **Easier pre-packs.** Approval needed from lenders to file fell from 66% to 51%. A pre-pack is a rescue agreed in advance, meant for smaller companies.
 
-**Not yet in force** when we last checked: a new route that lets notified lenders start a case mostly outside the tribunal, rules for group insolvency, and cross-border cases. Each waits for a government notification.
+**Not yet in force** when we last checked, in December 2026: a new route that lets notified lenders start a case mostly outside the tribunal, rules for group insolvency, and cross-border cases. Each waits for a government notification.
 
 ## If you are a supplier
 
@@ -83,6 +83,9 @@ Yes, with 90% approval from the creditors' committee, and only before the first 
 ## Sources
 
 - [Insolvency and Bankruptcy Board of India, newsletter for April to June 2026](https://ibbi.gov.in/uploads/whatsnew/2a6b0d98890fdf684bb77baa10b131bc.pdf)
+- [Insolvency and Bankruptcy Code (Amendment) Act 2026, official text](https://ibbi.gov.in/uploads/legalframwork/2026-04-07-115842-i5nsk-7ed69ef2a4d23a8b0d472cc0fcd55e79.pdf)
+- [Bylaw, What is in force under the 2026 Act](https://bylaw.in/insolvency/)
+- [Taxmann, Section 29A and who cannot bid](https://www.taxmann.com/post/blog/section-29a-ibc-ineligible-resolution-applicants)
 - [Taxmann, IBC (Amendment) Act 2026 analysis](https://www.taxmann.com/post/blog/ibc-amendment-act-2026-key-changes)
 - [India Code, Insolvency and Bankruptcy Code 2016](https://www.indiacode.nic.in/bitstream/123456789/2154/1/A201631.pdf)
 - [IBBI, Understanding the IBC](https://ibbi.gov.in/uploads/publication/190609_UnderstandingtheIBC_Final.pdf)

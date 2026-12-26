@@ -14,18 +14,18 @@ import { Arrow, Band, Chart, fmt, PageHead } from '../ui.tsx'
 import { NotFound } from './missing.tsx'
 
 /* Topic decides the colour and the drawing, so readers can tell the kinds apart at a glance. */
-const LOOK: Record<string, { art: Art; tile: string; colour: 'sun' | 'neel' | 'rani' | 'night' }> = {
+export const LOOK: Record<string, { art: Art; tile: string; colour: 'sun' | 'neel' | 'rani' | 'night' }> = {
   'Basics': { art: 'range', tile: 'bg-sun text-onsun', colour: 'sun' }, 'Reading accounts': { art: 'contours', tile: 'bg-night text-onnight', colour: 'night' }, 'Private equity': { art: 'slabs', tile: 'bg-sun text-onsun', colour: 'sun' },
   'Turnarounds': { art: 'valley', tile: 'bg-neel text-white', colour: 'neel' }, 'Startups': { art: 'dawn', tile: 'bg-rani text-white', colour: 'rani' }, 'Company stories': { art: 'rings', tile: 'bg-sun text-onsun', colour: 'sun' },
 }
-const when = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+export const when = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
 export const Tile = ({ a, large }: { a: ArticleMeta; large?: boolean }) => <Link to={`/articles/${a.slug}`} className={`on-colour group relative overflow-hidden rounded-[22px] ${LOOK[a.topic].tile} flex flex-col p-6 sm:p-8 ${large ? 'min-h-[26rem] md:col-span-2' : 'min-h-[22rem]'}`}>
   <p className="text-sm font-semibold relative">{a.topic} · {a.minutes} min read</p><h2 className={`relative mt-3 ${large ? 'text-4xl sm:text-6xl max-w-[14ch]' : 'text-3xl max-w-[16ch]'}`}>{a.title}</h2>
   {large && <p className="relative mt-4 max-w-[38ch] text-lg">{a.description}</p>}
   <span className="mt-auto pt-24 relative font-semibold flex items-center gap-3">Read <span className="transition-transform group-hover:translate-x-1.5"><Arrow /></span></span><Poster kind={LOOK[a.topic].art} tile /></Link>
 
 /* Newest first, with topics taking turns so that the wall of tiles stays varied. */
-const mixed = metas.map((m, i) => ({ m, turn: metas.slice(0, i).filter((x) => x.topic === m.topic).length })).sort((a, b) => a.turn - b.turn).map((x) => x.m)
+export const mixed = metas.map((m, i) => ({ m, turn: metas.slice(0, i).filter((x) => x.topic === m.topic).length })).sort((a, b) => a.turn - b.turn).map((x) => x.m)
 
 export function Articles() {
   const topics = Object.keys(LOOK).filter((t) => metas.some((m) => m.topic === t)), [topic, setTopic] = useState('All'), [q, setQ] = useState('')
@@ -38,9 +38,9 @@ export function Articles() {
 }
 
 /* ---------- Markdown, drawn as React so nothing in a file can run as code ---------- */
-const plain = (t: Token[] = []): string => t.map((x) => 'tokens' in x && x.tokens ? plain(x.tokens) : 'text' in x ? x.text : '').join('')
-const idOf = (s: string) => s.toLowerCase().replace(/&\w+;|[^\w\s-]/g, '').trim().replace(/\s+/g, '-')
-const unescape = (s: string) => s.replace(/&(amp|lt|gt|quot|#39);/g, (_, k: string) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[k]!)
+export const plain = (t: Token[] = []): string => t.map((x) => 'tokens' in x && x.tokens ? plain(x.tokens) : 'text' in x ? x.text : '').join('')
+export const idOf = (s: string) => s.toLowerCase().replace(/&\w+;|[^\w\s-]/g, '').trim().replace(/\s+/g, '-')
+export const unescape = (s: string) => s.replace(/&(amp|lt|gt|quot|#39);/g, (_, k: string) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[k]!)
 const inline = (ts: Token[] = []): ReactNode => ts.map((t, i) => {
   const kids = 'tokens' in t && t.tokens ? inline(t.tokens) : 'text' in t ? unescape(t.text) : t.raw
   if (t.type === 'strong') return <strong key={i}>{kids}</strong>
@@ -52,7 +52,7 @@ const inline = (ts: Token[] = []): ReactNode => ts.map((t, i) => {
   if (t.type === 'link') return /^\/(?!\/)/.test(t.href) ? <Link key={i} className="link" to={t.href}>{kids}</Link> : /^https:\/\//.test(t.href) ? <a key={i} className="link" href={t.href} target="_blank" rel="noreferrer">{kids}</a> : <Fragment key={i}>{kids}</Fragment>
   return <Fragment key={i}>{kids}</Fragment>
 })
-const Block = ({ t }: { t: Token }): ReactNode => {
+export const Block = ({ t }: { t: Token }): ReactNode => {
   if (t.type === 'heading') { const H = (t as Tokens.Heading).depth <= 2 ? 'h2' : 'h3'; return <H id={idOf(plain(t.tokens))} className={`scroll-mt-24 ${H === 'h2' ? 'text-3xl sm:text-4xl mt-14 mb-4' : 'text-2xl mt-9 mb-3'}`}>{inline(t.tokens)}</H> }
   if (t.type === 'paragraph') { const m = t.raw.trim().match(/^\[\[\s*([a-z]+)(?:\s+([a-z0-9-]+))?\s*\]\]$/); return m ? <Live kind={m[1]} id={m[2]} /> : <p className="my-5">{inline(t.tokens)}</p> }
   if (t.type === 'text') return <>{t.tokens ? inline(t.tokens) : unescape(t.text)}</>
@@ -79,7 +79,7 @@ function Live({ kind, id }: { kind: string; id?: string }) {
   return o && wrap(`${n} covers its interest in ${Math.round(o.covers * 100)} of 100 possible futures`, <><Futures o={o} name={n} /><Fan labels={l} past={ds.map((d) => d.ebitdaMargin!)} o={o} pick="margin" unit="%" /><p className="text-sm text-muted">Operating margin was {fmt(ds.at(-1)!.ebitdaMargin, '%')} in {y.fy}. An estimate, not a promise.</p></>)
 }
 
-const loaded = new Map<string, string>()
+export const loaded = new Map<string, string>()
 /** Fetches an article's text ahead of drawing it, so the first page view has no gap. */
 export const loadArticle = async (path: string) => { const slug = path.match(/^\/articles\/([\w-]+)/)?.[1]; if (slug && bodies[slug] && !loaded.has(slug)) loaded.set(slug, (await bodies[slug]()).default) }
 export function Article() {

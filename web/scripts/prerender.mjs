@@ -29,7 +29,7 @@ const all = routes()
 for (const path of all) page(path, await render(path), pageMeta(path))
 page('/404', await render('/404'), { title: `Page not found | ${SITE.name}`, description: 'This page does not exist.' })
 if (SITE.url) {
-  const date = (p) => { const d = pageMeta(p).jsonLd?.dateModified; return d ? `<lastmod>${d.slice(0, 10)}</lastmod>` : '' }
+  const date = (p) => { const d = pageMeta(p).changed; return d ? `<lastmod>${d}</lastmod>` : '' }
   writeFileSync(at('dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map((p) => `  <url><loc>${esc(SITE.url + p)}</loc>${date(p)}</url>`).join('\n')}\n</urlset>\n`)
 }
 writeFileSync(at('dist/robots.txt'), `User-agent: *\nAllow: /\n${SITE.url ? `Sitemap: ${SITE.url}/sitemap.xml\n` : ''}`)

@@ -23,7 +23,7 @@ const rnd = (n: number) => { const x = Math.sin(n * 127.1) * 43758.5453; return 
 const Stars = memo(({ W, H }: { W: number; H: number }) => <>{Array.from({ length: 70 }, (_, i) => <circle key={i} className={i % 5 ? undefined : 'twinkle'} style={{ animationDelay: `${(i % 9) * 0.45}s` }} cx={rnd(i + 1) * W} cy={(W < 900 ? 100 : 72) + rnd(i + 200) * H * 0.55} r={0.8 + rnd(i + 90) * 1.5} fill="#fff7e6" opacity={0.35 + rnd(i + 40) * 0.6} />)}</>)
 
 /** One frame of the opening. Everything on it follows from how far the reader has scrolled, p, from 0 to 1. */
-function Frame({ p, W, H }: { p: number; W: number; H: number }) {
+export function PeakFrame({ p, W, H }: { p: number; W: number; H: number }) {
   const mask = useId(), small = W < 900, sun = part(p, 0.02, 0.34), near = part(p, 0.06, 0.38), step = Math.floor((p - 0.44) / 0.075), shown = clamp(step + 1 > 0 ? 1 : 0) * Math.min(BANDS.length, step + 1)
   const cx = small ? W / 2 : Math.max(W * 0.69, W / 2 + 190), hw = Math.min(small ? W * 0.46 : W * 0.29, H * 0.62) * (0.86 + near * 0.14), tall = H * (small ? 0.23 + near * 0.31 : 0.56 + near * 0.24), X = (u: number) => cx + (u - 0.5) * 2 * hw, V = (h: number) => H - h * tall + 2
   const pts = (q: number[][]) => q.map(([u, h]) => `${X(u).toFixed(1)},${V(h).toFixed(1)}`).join(' ')
@@ -53,25 +53,27 @@ function Frame({ p, W, H }: { p: number; W: number; H: number }) {
 const Hero = ({ facts }: { facts: string }) => <><h1 className="text-[clamp(3.1rem,6.6vw,7rem)] leading-[.92] max-w-[11ch]">See what holds a business up.</h1>
   <p className="text-lg sm:text-xl mt-6 max-w-[36ch]">We read the annual reports of Indian companies and startups, and show you their health, their weak spots and what could fix them.</p>
   <div className="flex flex-wrap gap-3 mt-8"><Link className="btn bg-sun! text-onsun border-sun!" to="/overview">Open the app <Arrow /></Link><Link className="btn" to="/companies">See the companies</Link></div><p className="text-sm mt-6 opacity-80">{facts}</p></>
-function Caption({ i }: { i: number }) {
+export function PeakCaption({ i }: { i: number }) {
   if (i < 0) return <><p className="poster text-[2.2rem] leading-none sm:text-6xl lg:text-7xl max-w-[12ch]">This is ₹100 spent at {NAME}.</p><p className="text-lg sm:text-xl mt-4 max-w-[30ch]">{NAME} sells low-priced fashion across India. Watch where the money goes.</p></>
   const b = BANDS[Math.min(i, BANDS.length - 1)], left = 100 - BANDS.slice(0, i + 1).filter((x) => x.name !== 'Kept').reduce((a, x) => a + x.n, 0)
   if (b.name === 'Kept') return <><p className="poster text-[2.2rem] leading-none sm:text-6xl lg:text-7xl max-w-[11ch]">Only the snow is profit: ₹{b.n}.</p><p className="text-lg sm:text-xl mt-4 max-w-[32ch]">Before tax, in {Y.fy}. One bad season could melt it. Every company here has this picture.</p></>
   return <><p className="poster text-[4.6rem] leading-[.85] sm:text-[8rem] lg:text-[10rem]">₹{b.n}</p><p className="poster text-[1.7rem] sm:text-5xl max-w-[14ch] mt-2">{SAY[b.name]}</p><p className="text-lg sm:text-xl mt-4">₹{left} left.</p></>
 }
-function useBox() {
+export function useBox() {
   const ref = useRef<HTMLDivElement>(null), [box, set] = useState([1440, 900])
   useEffect(() => { const el = ref.current; if (!el) return; const ro = new ResizeObserver(() => { if (el.clientWidth) set([el.clientWidth, el.clientHeight]) }); ro.observe(el); return () => ro.disconnect() }, [])
   return [ref, box] as const
 }
+export const PEAK_STEPS = BANDS.length
+export const PEAK_STORY = `Of every ₹100 spent at ${C.short} in ${Y.fy}: ${BANDS.map((b) => `₹${b.n} ${b.name === 'Kept' ? 'is kept before tax' : `goes on ${b.name.toLowerCase()}`}`).join(', ')}.`
 export function Opening({ facts }: { facts: string }) {
-  const moving = canMove(), [ref, p] = useScrub(260), [stage, [W, H]] = useBox(), [end, [W2, H2]] = useBox(), i = Math.floor((p - 0.44) / 0.075), scene = p > 0.3, story = `Of every ₹100 spent at ${C.short} in ${Y.fy}: ${BANDS.map((b) => `₹${b.n} ${b.name === 'Kept' ? 'is kept before tax' : `goes on ${b.name.toLowerCase()}`}`).join(', ')}.`
+  const moving = canMove(), [ref, p] = useScrub(260), [stage, [W, H]] = useBox(), [end, [W2, H2]] = useBox(), i = Math.floor((p - 0.44) / 0.075), scene = p > 0.3
   const hero = <div className="wrap relative w-full pt-28 lg:pt-20 text-[#fff7e6]" style={{ opacity: 1 - part(p, 0.05, 0.17), transform: `translateY(${-part(p, 0.03, 0.2) * (W < 900 ? 24 : 90)}px)`, visibility: p > 0.18 ? 'hidden' : undefined }}><Hero facts={facts} /></div>
-  if (!moving) return <><div ref={stage} className="on-colour relative overflow-hidden min-h-[100svh] -mt-20 flex items-start lg:items-center bg-[#120a33]"><Frame p={0} W={W} H={H} />{hero}</div>
-    <div ref={end} className="on-colour relative overflow-hidden min-h-[100svh] flex items-start lg:items-center pt-16 lg:pt-0 text-[#170f3d] bg-[#ffb21f]"><Frame p={1} W={W2} H={H2} /><div className="wrap relative w-full"><Caption i={BANDS.length} /></div></div><p className="sr-only">{story}</p></>
+  if (!moving) return <><div ref={stage} className="on-colour relative overflow-hidden min-h-[100svh] -mt-20 flex items-start lg:items-center bg-[#120a33]"><PeakFrame p={0} W={W} H={H} />{hero}</div>
+    <div ref={end} className="on-colour relative overflow-hidden min-h-[100svh] flex items-start lg:items-center pt-16 lg:pt-0 text-[#170f3d] bg-[#ffb21f]"><PeakFrame p={1} W={W2} H={H2} /><div className="wrap relative w-full"><PeakCaption i={BANDS.length} /></div></div><p className="sr-only">{PEAK_STORY}</p></>
   return <div ref={ref} className="relative h-[620svh] -mt-20"><div ref={stage} className="on-colour sticky top-0 h-[100svh] overflow-hidden flex items-start lg:items-center">
-    <Frame p={p} W={W} H={H} />{hero}
-    <div className="wrap absolute inset-x-0 top-28 lg:top-[31svh] text-[#170f3d] pointer-events-none" aria-hidden="true"><div key={scene ? Math.min(i, BANDS.length - 1) : 'none'} className="caption" style={{ visibility: scene ? undefined : 'hidden' }}><Caption i={Math.max(-1, i)} /></div></div>
-    {p < 0.02 && <div className="absolute bottom-5 inset-x-0 text-[#fff7e6]" aria-hidden="true"><p className="wrap text-sm font-semibold hint">Scroll to open the mountain</p></div>}
-    <p className="sr-only">{story}</p></div></div>
+    <PeakFrame p={p} W={W} H={H} />{hero}
+    <div className="wrap absolute inset-x-0 top-28 lg:top-[31svh] text-[#170f3d] pointer-events-none" aria-hidden="true"><div key={scene ? Math.min(i, BANDS.length - 1) : 'none'} className="caption" style={{ visibility: scene ? undefined : 'hidden' }}><PeakCaption i={Math.max(-1, i)} /></div></div>
+    {p < 0.02 && <div className="[@media(max-height:680px)]:hidden absolute bottom-5 inset-x-0 text-[#fff7e6]" aria-hidden="true"><p className="wrap text-sm font-semibold hint">Scroll to open the mountain</p></div>}
+    <p className="sr-only">{PEAK_STORY}</p></div></div>
 }

@@ -1,14 +1,15 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { Contact } from './contact.tsx'
+import { Contact, Socials } from './contact.tsx'
+import { LabCredit } from './lab.tsx'
 import { canMove } from './motion.tsx'
 import { SITE } from './site.ts'
 
-const LINKS = [['/companies', 'Companies'], ['/startups', 'Startups'], ['/your-company', 'Analyse your company'], ['/articles', 'Articles'], ['/method', 'Method and sources']]
+const LINKS = [['/companies', 'Companies'], ['/startups', 'Startups'], ['/your-company', 'Analyse your company'], ['/articles', 'Articles'], ['/method', 'Method and sources'], ['/about', 'About']]
 const clear = (g: CanvasRenderingContext2D) => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, g.canvas.width, g.canvas.height); g.restore() }
 
 /** The site name as empty letters. The border draws itself when first seen, then a light follows the pointer along it. */
-function Name() {
+export function Name() {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const cv = ref.current, g = cv?.getContext('2d'); if (!cv || !g) return
@@ -73,7 +74,7 @@ export function Footer() {
         <nav aria-label="Footer" className="max-xl:order-3 max-xl:w-full"><ul className="flex flex-wrap gap-x-8 font-semibold">{LINKS.map(([to, l]) => <li key={to}><Link className={link} to={to}>{l}</Link></li>)}</ul></nav>
       </div>
       <p className="mt-8 pt-8 border-t-2 border-onnight/15 text-sm leading-relaxed max-w-none text-pretty opacity-85">Research and education only, not investment, legal or restructuring advice. Figures come from published company reports and can contain errors, so check the linked source before relying on one.</p>
-      <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-1 mt-5 text-sm"><p>© 2026 <a className="link" href={SITE.ownerUrl}>{SITE.owner}</a></p><ul className="flex gap-x-7"><li><Link className={link} to="/privacy">Privacy</Link></li><li><Link className={link} to="/terms">Terms of use</Link></li></ul></div>
+      <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-2 mt-5 text-sm"><LabCredit /><div className="flex flex-wrap items-center gap-x-7 gap-y-2"><span>© 2026</span><Link className={link} to="/privacy">Privacy</Link><Link className={link} to="/terms">Terms of use</Link><Socials /></div></div>
     </div>
     <div className="relative max-w-[1500px] mx-auto px-3 pt-10 sm:pt-14"><Name /></div>
   </footer>

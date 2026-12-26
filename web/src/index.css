@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/archivo/standard.css";
+@import "./phone/phone.css";
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 /* s1 to s3 are chart series, c1 to c5 are the five costs in the ₹100 picture. Both sets were checked for colour-blind readers. */
 :root { --paper:#fff; --card:#f4f2fe; --ink:#170f3d; --muted:#5d5682; --line:#170f3d22; --sun:#ffb21f; --on-sun:#170f3d; --night:#170f3d; --on-night:#fff7e6; --rani:#d81e5b; --neel:#4a42d0;
@@ -51,7 +52,6 @@
 @keyframes page-out { to { opacity:0; transform:translateY(-10px) } } @keyframes page-in { from { opacity:0; transform:translateY(26px) } }
 /* The menu floats over every page as a dark pill, so it reads on any colour. */
 .nav-pill { background:#170f3d; color:#fff7e6; box-shadow:0 0 0 1.5px #fff7e629,0 10px 30px #0b042840 } [data-theme=dark] .nav-pill { background:#261b6b }
-@media (max-width:1023.9px) { #main-menu { background:#170f3d; box-shadow:0 0 0 1.5px #fff7e629,0 18px 50px #0b042870 } [data-theme=dark] #main-menu { background:#261b6b } }
 .toc { background:var(--card); box-shadow:0 0 0 1.5px var(--line),0 8px 24px #0b04281f; scrollbar-width:none } .toc::-webkit-scrollbar { display:none }
 /* Effects tied to the scroll position. Browsers without them show the finished page. */
 .reading { position:fixed; inset:0 0 auto; height:5px; z-index:60; background:var(--rani); transform-origin:0 50%; transform:scaleX(0) }
@@ -81,3 +81,10 @@
 @keyframes swell { to { transform:translateX(120px) } } @keyframes bob { from { transform:rotate(-2.5deg) translateY(3px) } to { transform:rotate(2.5deg) translateY(-4px) } }
 @media (prefers-reduced-motion:reduce) { *,*::before { animation:none!important; transition:none!important; scroll-behavior:auto!important } }
 @media print { .wait :is(.widen,.grow-up,.pop,.drop) { transform:none!important; opacity:1!important } .wait .draw { stroke-dashoffset:0!important } .wait .late-in { opacity:1!important } header,footer,nav,.no-print { display:none!important } body { background:#fff } .card { break-inside:avoid } }
+.tools-panel { background:#170f3d; color:#fff7e6; box-shadow:0 0 0 1.5px #fff7e629,0 24px 60px #0b042880 } [data-theme=dark] .tools-panel { background:#261b6b } .tool-tile { transition:rotate .25s,scale .25s } .tool:hover .tool-tile { rotate:-6deg; scale:1.06 }
+@media (prefers-reduced-motion:no-preference) { .tools-panel { animation:unfold .24s cubic-bezier(.2,.8,.2,1) } } @keyframes unfold { from { opacity:0; translate:0 -10px } }
+/* The contact form: a marigold poster you write on */
+.line { display:block; width:100%; min-height:48px; padding:6px 0 8px; border:0; border-bottom:2.5px solid #170f3d99; border-radius:0; background:transparent; color:#170f3d; font-size:1.2rem; font-weight:600; outline:none; transition:border-color .2s,box-shadow .2s } .line::placeholder { color:#170f3db8; font-weight:450 } .line:hover { border-color:#170f3dcc } .line:focus-visible { border-color:#170f3d; box-shadow:0 2.5px 0 #170f3d; outline:none!important }
+.line:-webkit-autofill { -webkit-text-fill-color:#170f3d; transition:background-color 99999s }
+textarea.line { min-height:112px; resize:vertical; line-height:1.4 }
+.climber { transition:transform .8s cubic-bezier(.3,.8,.3,1) }

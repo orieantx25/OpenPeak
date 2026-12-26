@@ -6,6 +6,7 @@ import { quantile, type Outlook } from './lib/outlook.ts'
 import { hundred, PARTS } from './lib/story.ts'
 import type { Company } from './lib/types.ts'
 import { canMove, useScrub, useSeen } from './motion.tsx'
+import { usePhone } from './phone/use-phone.ts'
 import { cr, fmt } from './ui.tsx'
 
 /** Real pixel width, so type inside a drawing never shrinks with it. */
@@ -24,8 +25,18 @@ export const L = ({ x, y, children, size = 13, bold, end, mid, fill = 'var(--ink
   <text x={x} y={y} {...(halo && { stroke: halo, strokeWidth: 4, strokeLinejoin: 'round', paintOrder: 'stroke' })} fontSize={size} fontWeight={bold ? 780 : 500} style={bold ? { fontStretch: '82%' } : undefined} textAnchor={end ? 'end' : mid ? 'middle' : 'start'} fill={fill} className={className}>{children}</text>
 
 /* ---------- The range: every company is a mountain. Height is its health score, width follows its sales. ---------- */
-const peaks = (list: Company[]) => list.map((c) => { const ds = deriveAll(c), h = health(ds); return { c, d: ds.at(-1)!, h, v: verdict(ds) } }).filter((r) => r.h.score !== null).sort((a, b) => a.h.score! - b.h.score! || (b.d.revenue ?? 0) - (a.d.revenue ?? 0))
+export const peaks = (list: Company[]) => list.map((c) => { const ds = deriveAll(c), h = health(ds); return { c, d: ds.at(-1)!, h, v: verdict(ds) } }).filter((r) => r.h.score !== null).sort((a, b) => a.h.score! - b.h.score! || (b.d.revenue ?? 0) - (a.d.revenue ?? 0))
 const jag = (s: string, k: number) => { let h = 7 + k * 131; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 9973; return (h % 100) / 100 }
+/** The outline, shaded side and snow of one company's mountain. The shape always follows from its id. */
+export function mountain(id: string, cx: number, hw: number, H: number, top: number) {
+  const j = (k: number) => jag(id, k), ht = H - top
+  const left = [[cx - hw, H], [cx - hw * (0.62 + j(1) * 0.08), H - ht * 0.3], [cx - hw * (0.36 + j(2) * 0.08), H - ht * (0.56 + j(3) * 0.08)], [cx - hw * 0.15, H - ht * (0.78 + j(4) * 0.05)]], right = [[cx + hw * (0.17 + j(5) * 0.05), H - ht * 0.8], [cx + hw * 0.42, H - ht * (0.48 + j(6) * 0.1)], [cx + hw * (0.7 + j(7) * 0.06), H - ht * 0.26], [cx + hw, H]]
+  const pts = (p: number[][]) => p.map((q) => q.map((n) => n.toFixed(1)).join()).join(' '), sum = [cx, top]
+  const spine = [[cx + hw * 0.1, H], [cx - hw * 0.04, H - ht * 0.3], [cx + hw * 0.09, H - ht * 0.55], [cx - hw * 0.02, H - ht * 0.8]]
+  const at = (a: number[], b: number[], t: number) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], l = at(sum, left[3], 0.72), rr = at(sum, right[0], 0.78), wide = rr[0] - l[0]
+  const cap = [sum, rr, [l[0] + wide * 0.78, rr[1] - ht * 0.045], [l[0] + wide * 0.6, rr[1] + ht * 0.03], [l[0] + wide * 0.4, rr[1] - ht * 0.05], [l[0] + wide * 0.2, l[1] + ht * 0.02], l]
+  return { all: pts([...left, sum, ...right]), shade: pts([sum, ...right, ...spine]), snow: pts(cap) }
+}
 export function Range({ list }: { list: Company[] }) {
   const rows = useMemo(() => peaks(list), [list]), big = Math.max(...rows.map((r) => r.d.revenue ?? 0))
   const [ref, W] = useWidth<HTMLDivElement>(), per = W < 760 ? 3 : rows.length > 14 ? Math.ceil(rows.length / 2) : rows.length, groups = Array.from({ length: Math.ceil(rows.length / per) }, (_, i) => rows.slice(i * per, i * per + per))
@@ -34,16 +45,12 @@ export function Range({ list }: { list: Company[] }) {
   return <div ref={ref} className="range relative" onMouseLeave={() => setOn(null)}>
     {groups.map((g, gi) => { const step = W / (W < 760 ? per : g.length), y = (s: number) => head + tall * (1 - s / 100)
       return <svg key={gi} width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="block" role="group" aria-label="Companies as mountains. Taller means a higher health score.">
-        {[45, 70].map((s) => <g key={s} opacity=".55"><line x1="0" x2={W} y1={y(s)} y2={y(s)} stroke="var(--on-sky)" strokeDasharray="2 7" />{W >= 1200 && gi === 0 && Math.abs(y(g[0].h.score!) - 30 - y(s)) > 48 && <L x={14} y={y(s) - 7} fill="var(--on-sky)">{s === 45 ? 'Mixed from 45' : 'Strong from 70'}</L>}</g>)}
+        {[45, 70].map((s) => <g key={s} opacity=".55"><line x1="0" x2={W} y1={y(s)} y2={y(s)} stroke="var(--on-sky)" strokeDasharray="2 7" />{W >= 1200 && gi === 0 && y(g[0].h.score!) - 30 - y(s) > 48 && <L x={14} y={y(s) - 7} fill="var(--on-sky)">{s === 45 ? 'Mixed from 45' : 'Strong from 70'}</L>}</g>)}
         {g.map((r, i) => ({ r, i })).sort((a, b) => b.r.h.score! - a.r.h.score!).map(({ r, i }) => {
-          const cx = step * (i + 0.5), s = r.h.score!, top = y(s), hw = step * (0.52 + 0.43 * Math.pow((r.d.revenue ?? 0) / big, 0.4)), j = (k: number) => jag(r.c.id, k), ht = H - top, up = r.c.kind === 'startup', full = brief(r.c), cut = full.lastIndexOf(' '), name = W < 760 || cut < 0 || full.length * 7.8 < step - 4 ? [full] : [full.slice(0, cut), full.slice(cut + 1)]
-          const left = [[cx - hw, H], [cx - hw * (0.62 + j(1) * 0.08), H - ht * 0.3], [cx - hw * (0.36 + j(2) * 0.08), H - ht * (0.56 + j(3) * 0.08)], [cx - hw * 0.15, H - ht * (0.78 + j(4) * 0.05)]], right = [[cx + hw * (0.17 + j(5) * 0.05), H - ht * 0.8], [cx + hw * 0.42, H - ht * (0.48 + j(6) * 0.1)], [cx + hw * (0.7 + j(7) * 0.06), H - ht * 0.26], [cx + hw, H]]
-          const pts = (p: number[][]) => p.map((q) => q.map((n) => n.toFixed(1)).join()).join(' '), sum = [cx, top]
-          const spine = [[cx + hw * 0.1, H], [cx - hw * 0.04, H - ht * 0.3], [cx + hw * 0.09, H - ht * 0.55], [cx - hw * 0.02, H - ht * 0.8]]
-          const at = (a: number[], b: number[], t: number) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], l = at(sum, left[3], 0.72), rr = at(sum, right[0], 0.78), wide = rr[0] - l[0]
-          const cap = [sum, rr, [l[0] + wide * 0.78, rr[1] - ht * 0.045], [l[0] + wide * 0.6, rr[1] + ht * 0.03], [l[0] + wide * 0.4, rr[1] - ht * 0.05], [l[0] + wide * 0.2, l[1] + ht * 0.02], l]
+          const cx = step * (i + 0.5), s = r.h.score!, top = y(s), hw = step * (0.52 + 0.43 * Math.pow((r.d.revenue ?? 0) / big, 0.4)), up = r.c.kind === 'startup', full = brief(r.c), cut = full.lastIndexOf(' '), name = W < 760 || cut < 0 || full.length * 7.8 < step - 4 ? [full] : [full.slice(0, cut), full.slice(cut + 1)]
+          const m = mountain(r.c.id, cx, hw, H, top)
           return <Link key={r.c.id} to={`/companies/${r.c.id}`} className="peak-link" aria-label={`${r.c.short}, health ${s} of 100, ${r.h.band}`} onMouseEnter={() => setOn(r.c.id)}>
-            <g className="peak" style={{ animationDelay: `${(gi * per + i) * 60}ms` }}><g className="hill"><polygon points={pts([...left, sum, ...right])} fill={up ? 'var(--rani)' : 'var(--hill)'} /><polygon points={pts([sum, ...right, ...spine])} fill={up ? 'var(--rani-2)' : 'var(--hill-2)'} />{r.h.band === 'Strong' && <polygon points={pts(cap)} fill="var(--snow)" />}</g></g>
+            <g className="peak" style={{ animationDelay: `${(gi * per + i) * 60}ms` }}><g className="hill"><polygon points={m.all} fill={up ? 'var(--rani)' : 'var(--hill)'} /><polygon points={m.shade} fill={up ? 'var(--rani-2)' : 'var(--hill-2)'} />{r.h.band === 'Strong' && <polygon points={m.snow} fill="var(--snow)" />}</g></g>
             <g className="late"><L x={cx} y={top - (W < 760 ? 26 : name.length > 1 ? 47 : 32)} size={W < 760 ? 26 : 38} bold mid fill="var(--on-sky)">{s}</L><L x={cx} y={top - 11} size={W < 760 ? 13 : 15} mid fill="var(--on-sky)">{name.at(-1)}</L>{name.length > 1 && <L x={cx} y={top - 27} size={15} mid fill="var(--on-sky)">{name[0]}</L>}</g></Link> })}
       </svg> })}
     {hot && W >= 760 && (() => { const i = rows.indexOf(hot), x = (W / rows.length) * (i + 0.5); return <div className="absolute z-20 w-72 bg-paper text-ink rounded-2xl p-4 text-sm pointer-events-none" style={{ bottom: 24, left: Math.min(W - 304, Math.max(16, i > rows.length / 2 ? x - 288 - 40 : x + 40)) }}><p className="poster text-xl">{hot.c.short}</p><p className="mt-1">{hot.v}</p><p className="mt-2 text-muted">{hot.d.fy} sales {cr(hot.d.revenue)}</p></div> })()}
@@ -161,8 +168,8 @@ export function Fan({ labels, past, o, pick, unit }: { labels: string[]; past: n
 
 /* ---------- Startups recognised, by state ---------- */
 export function States() {
-  const top = STARTUP_INDIA.states as [string, number][], max = top[0][1], ref = useRef<HTMLOListElement>(null); useSeen(ref)
-  return <ol ref={ref} className="grid gap-1.5">{top.map(([s, n], i) => <li key={s} className="flex items-center h-10 sm:h-11"><span className="widen h-full rounded-r-xl shrink-0 flex items-center px-3 text-white font-semibold whitespace-nowrap" style={{ '--i': i, width: `${(n / max) * 82}%`, background: i < 5 ? 'var(--rani)' : 'var(--neel)' } as React.CSSProperties}>{n / max > 0.34 && s}</span><span className="pl-3 num font-semibold whitespace-nowrap">{n / max <= 0.34 && `${s} `}{n.toLocaleString('en-IN')}+</span></li>)}</ol>
+  const top = STARTUP_INDIA.states as [string, number][], max = top[0][1], ref = useRef<HTMLOListElement>(null), phone = usePhone(); useSeen(ref)
+  return <ol ref={ref} className="grid gap-1.5">{top.map(([s, n], i) => <li key={s} className="flex items-center h-10 sm:h-11"><span className="widen h-full rounded-r-xl shrink-0 flex items-center px-3 text-white font-semibold whitespace-nowrap" style={{ '--i': i, width: `${(n / max) * (phone ? 76 : 82)}%`, background: i < 5 ? 'var(--rani)' : 'var(--neel)' } as React.CSSProperties}>{n / max > 0.34 && s}</span><span className="pl-3 num font-semibold whitespace-nowrap">{n / max <= 0.34 && `${s} `}{n.toLocaleString('en-IN')}+</span></li>)}</ol>
 }
 
 /** Sales by year as a ridge along the bottom of a company's header. */
@@ -179,8 +186,8 @@ export function Ridge({ c }: { c: Company }) {
 const S = 'var(--sun)', N = '#170f3d', B = '#4a42d0', B2 = '#332b9f', R = '#d81e5b', R2 = '#a40f41', C = '#fff7e6'
 const Mount = ({ x, h, w, a, b, snow }: { x: number; h: number; w: number; a: string; b: string; snow?: boolean }) => { const t = 400 - h; return <><polygon points={`${x - w},400 ${x - w * 0.55},${400 - h * 0.42} ${x - w * 0.2},${400 - h * 0.76} ${x},${t} ${x + w * 0.24},${400 - h * 0.74} ${x + w * 0.5},${400 - h * 0.46} ${x + w},400`} fill={a} /><polygon points={`${x},${t} ${x + w * 0.24},${400 - h * 0.74} ${x + w * 0.5},${400 - h * 0.46} ${x + w},400 ${x + w * 0.1},400 ${x - w * 0.05},${400 - h * 0.35} ${x + w * 0.08},${400 - h * 0.66}`} fill={b} />{snow && <polygon points={`${x},${t} ${x + w * 0.17},${400 - h * 0.82} ${x + w * 0.07},${400 - h * 0.86} ${x},${400 - h * 0.78} ${x - w * 0.07},${400 - h * 0.87} ${x - w * 0.16},${400 - h * 0.81}`} fill={C} />}</> }
 export type Art = 'range' | 'dawn' | 'paths' | 'valley' | 'slabs' | 'rings' | 'contours'
-export function Poster({ kind, tile }: { kind: Art; tile?: boolean }) {
-  return <svg viewBox="0 0 520 400" className={tile ? 'absolute bottom-0 right-0 w-[64%] h-[52%] max-w-[420px] transition-transform duration-500 origin-bottom-right group-hover:scale-110' : 'poster-art absolute bottom-0 right-0 h-full w-[46%] max-w-[760px] hidden lg:block'} preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+export function Poster({ kind, tile, className }: { kind: Art; tile?: boolean; className?: string }) {
+  return <svg viewBox="0 0 520 400" className={className ?? (tile ? 'absolute bottom-0 right-0 w-[64%] h-[52%] max-w-[420px] transition-transform duration-500 origin-bottom-right group-hover:scale-110' : 'poster-art absolute bottom-0 right-0 h-full w-[46%] max-w-[760px] hidden lg:block')} preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
     {kind === 'range' && <><circle cx="330" cy="130" r="96" fill={C} opacity=".6" /><Mount x={150} h={210} w={150} a={R} b={R2} /><Mount x={420} h={250} w={170} a={R} b={R2} snow /><Mount x={280} h={330} w={190} a={B} b={B2} snow /></>}
     {kind === 'dawn' && <>{[250, 200, 150].map((r, i) => <circle key={r} cx="300" cy="330" r={r} fill={S} opacity={[0.22, 0.4, 1][i]} />)}<Mount x={90} h={90} w={80} a={N} b="#0b0626" /><Mount x={210} h={150} w={100} a={N} b="#0b0626" /><Mount x={330} h={220} w={120} a={N} b="#0b0626" snow /><Mount x={455} h={310} w={140} a={N} b="#0b0626" snow /></>}
     {kind === 'paths' && <>{[40, 95, 150, 205, 260, 315, 365].map((y, i) => <g key={y}><path d={`M20 230 C 190 230, 260 ${y}, 470 ${y}`} fill="none" stroke={i < 5 ? S : C} strokeWidth="7" opacity={i < 5 ? 1 : 0.55} /><circle cx="480" cy={y} r="17" fill={i < 5 ? S : 'none'} stroke={i < 5 ? S : C} strokeWidth="6" opacity={i < 5 ? 1 : 0.7} /></g>)}<circle cx="24" cy="230" r="24" fill={C} /></>}

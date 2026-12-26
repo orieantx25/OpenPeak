@@ -69,7 +69,7 @@ If a recent year is missing, look at the filing dates of earlier years. A compan
 
 ### Is it legal to download another company's accounts?
 
-Yes. The law requires them to be filed so that the public can inspect them.
+Yes. Section 399 of the Companies Act 2013 lets any person inspect documents kept by the Registrar for a fee. A few papers are excluded, such as certain board resolutions.
 
 ### Will the company know?
 
@@ -82,4 +82,5 @@ Much easier. They publish quarterly results and full annual reports on their own
 ## Sources
 
 - [Ministry of Corporate Affairs](https://www.mca.gov.in/)
+- [Companies Act 2013, section 399](https://ca2013.com/399-inspection-production-and-evidence-of-documents-kept-by-registrar/)
 - [Entiva, How to download MCA documents](https://entiva.in/blog/how-to-download-mca-documents/)

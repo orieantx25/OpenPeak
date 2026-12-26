@@ -6,6 +6,8 @@ const files = import.meta.glob<{ default: Company }>('../../data/companies/*.jso
 export const companies: Company[] = Object.values(files).map((f) => f.default).sort((a, b) => a.short.localeCompare(b.short))
 export const byId = (id?: string) => companies.find((c) => c.id === id)
 export const startups = companies.filter((c) => c.kind === 'startup')
+/** How many reported figures the site holds. */
+export const FIGURES = companies.reduce((a, c) => a + c.years.reduce((b, y) => b + Object.values(y.values).filter((f) => f?.v !== null).length, 0), 0)
 export const deals = dealsJson as Deal[]
 export const { benchmark: RBI, startups: STARTUP_INDIA } = india
 /** "Honasa (Mamaearth)" is "Honasa" where space is short. */

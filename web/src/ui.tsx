@@ -1,8 +1,9 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import type { ECharts } from 'echarts/core'
 import { Poster, type Art } from './art.tsx'
 import type { N } from './lib/finance.ts'
 import { canMove } from './motion.tsx'
+import { usePhone } from './phone/use-phone.ts'
 // The chart library is large, so it is fetched after the page has been drawn.
 type Lib = typeof import('./echarts.ts')
 let lib: Lib | undefined
@@ -71,15 +72,22 @@ export function Slider({ label, value, set, min, max, step = 1, unit, help }: { 
   return <div><div className="flex justify-between gap-3 text-sm"><label htmlFor={id}>{label}</label><output htmlFor={id} className="num whitespace-nowrap">{unit === '₹' ? cr(value) : `${value.toLocaleString('en-IN')}${unit}`}</output></div>
     <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => set(+e.target.value)} className="h-8" />{help && <p className="text-xs text-muted -mt-1">{help}</p>}</div>
 }
-export const Section = ({ title, lead, children, id }: { title: string; lead?: ReactNode; children: ReactNode; id?: string }) => (
-  <section id={id} className="mt-20 sm:mt-28 scroll-mt-40"><div className="rise"><h2 className="h-sec max-w-[20ch]">{title}</h2>{lead && <p className="text-lg text-muted mt-4 max-w-[62ch]">{lead}</p>}</div><div className="mt-8">{children}</div></section>)
+/** Inside this, on a phone, sections fold away under their headings. */
+export const Folding = createContext(false)
+export function Section({ title, lead, children, id }: { title: string; lead?: ReactNode; children: ReactNode; id?: string }) {
+  const phone = usePhone(), folds = useContext(Folding)
+  if (phone && folds) return <details id={id} className="fold"><summary><h2 className="text-[1.45rem] grow">{title}</h2><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7.500 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg></summary><div className="pb-7">{lead && <p className="text-muted mb-5">{lead}</p>}{children}</div></details>
+  return <section id={id} className="mt-20 sm:mt-28 scroll-mt-40"><div className="rise"><h2 className="h-sec max-w-[20ch]">{title}</h2>{lead && <p className="text-lg text-muted mt-4 max-w-[62ch]">{lead}</p>}</div><div className="mt-8">{children}</div></section>
+}
 const BANDS = { night: 'bg-night text-onnight', sun: 'bg-sun text-onsun', rani: 'bg-rani text-white', neel: 'bg-neel text-white', tint: 'bg-card' }
 /** A full-width block of colour. */
 export const Band = ({ colour, children, className = '' }: { colour: keyof typeof BANDS; children: ReactNode; className?: string }) => <section className={`${colour === 'tint' ? '' : 'on-colour'} ${BANDS[colour]} ${className}`}><div className="wrap py-16 sm:py-24">{children}</div></section>
 /** Numbers up to 29 in words, for headings. */
 export const word = (n: number): string => ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'][n] ?? (n < 30 ? `Twenty-${word(n - 20).toLowerCase()}` : String(n))
+/** The same opening on a phone: a poster with the drawing standing under the words. */
+const PhoneHead = ({ title, lead, colour, art, children }: { title: ReactNode; lead?: ReactNode; art?: Art; colour: keyof typeof BANDS; children?: ReactNode }) => <div className={`on-colour relative overflow-hidden rounded-b-[32px] px-5 pt-[calc(84px+env(safe-area-inset-top))] ${art ? 'pb-44' : 'pb-9'} ${BANDS[colour]}`}>{art && <Poster kind={art} className="absolute bottom-0 right-0 h-44 w-[86%]" />}<div className="relative"><h1 className="text-[clamp(2.3rem,11vw,3.1rem)] leading-[.98]">{title}</h1>{lead && <p className="text-[1.08rem] leading-snug mt-4">{lead}</p>}{children}</div></div>
 /** Every page except Home opens with one of these. */
-export const PageHead = ({ title, lead, colour = 'sun', art, small, children }: { title: ReactNode; lead?: ReactNode; art?: Art; small?: boolean; colour?: keyof typeof BANDS; children?: ReactNode }) => <div className={`on-colour relative overflow-hidden -mt-20 pt-20 ${BANDS[colour]}`}>{art && <Poster kind={art} />}<div className={`wrap relative flex flex-col justify-center pt-12 pb-12 sm:pt-16 sm:pb-16 ${art ? 'lg:min-h-[27rem]' : ''}`}><h1 className={small ? 'text-[clamp(2.5rem,5vw,4.6rem)] max-w-[17ch] lg:max-w-[54%]' : 'h-page max-w-[13ch]'}>{title}</h1>{lead && <p className="text-lg sm:text-xl mt-6 max-w-[44ch]">{lead}</p>}{children}</div></div>
+export const PageHead = ({ title, lead, colour = 'sun', art, small, children }: { title: ReactNode; lead?: ReactNode; art?: Art; small?: boolean; colour?: keyof typeof BANDS; children?: ReactNode }) => usePhone() ? <PhoneHead {...{ title, lead, colour, art, children }} /> : <div className={`on-colour relative overflow-hidden -mt-20 pt-20 ${BANDS[colour]}`}>{art && <Poster kind={art} />}<div className={`wrap relative flex flex-col justify-center pt-12 pb-12 sm:pt-16 sm:pb-16 ${art ? 'lg:min-h-[27rem]' : ''}`}><h1 className={small ? 'text-[clamp(2.5rem,5vw,4.6rem)] max-w-[17ch] lg:max-w-[54%]' : 'h-page max-w-[13ch]'}>{title}</h1>{lead && <p className="text-lg sm:text-xl mt-6 max-w-[44ch]">{lead}</p>}{children}</div></div>
 export const tone = (band: string) => band === 'Strong' ? 'text-good' : band === 'Mixed' ? 'text-warn' : band === 'Not enough data' ? 'text-muted' : 'text-bad'
 /** Bar colour that agrees with the band's text colour. */
 export const fill = (band: string) => band === 'Strong' ? 'var(--good)' : band === 'Mixed' ? 'var(--s2)' : 'var(--bad)'

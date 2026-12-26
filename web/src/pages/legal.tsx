@@ -1,15 +1,21 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { CHOICE } from '../analytics.ts'
 import { AskLink } from '../contact.tsx'
 import { SITE } from '../site.ts'
-import { PageHead } from '../ui.tsx'
-const Text = ({ parts }: { parts: [string, ReactNode][] }) => <div className="wrap py-16 sm:py-20"><div className="max-w-[66ch] grid gap-10 text-lg">{parts.map(([h, p]) => <section key={h}><h2 className="text-3xl mb-3">{h}</h2>{p}</section>)}<p className="text-base text-muted">Last changed on 24 December 2026.</p></div></div>
+import { PageHead, useStored } from '../ui.tsx'
+const Text = ({ parts }: { parts: [string, ReactNode][] }) => <div className="wrap py-10 sm:py-20"><div className="max-w-[66ch] grid gap-10 text-lg">{parts.map(([h, p]) => <section key={h}><h2 className="text-3xl mb-3">{h}</h2>{p}</section>)}<p className="text-base text-muted">Last changed on 26 December 2026.</p></div></div>
 const Us = () => <AskLink topic="other">{SITE.owner}</AskLink>
-export const Privacy = () => <><PageHead colour="night" small title="Privacy" lead="Short version: there are no accounts, no adverts and no tracking on this site." /><Text parts={[
-  ['What we collect', <p>Nothing, unless you write to us. The site has no sign-up, sets no cookies and runs no analytics or advertising code.</p>],
+/** Lets a visitor stop being counted. It takes effect at once and is remembered. */
+function Count() {
+  const [count, set] = useStored<'on' | 'off'>(CHOICE, 'on'), on = count === 'on'
+  return <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3"><button type="button" className="btn" onClick={() => { Object.assign(window, { [`ga-disable-${SITE.analytics}`]: on }); set(on ? 'off' : 'on') }}>{on ? 'Stop counting my visits' : 'Count my visits again'}</button><span role="status">{on ? 'Your visits are counted.' : 'Your visits are not counted in this browser.'}</span></p>
+}
+export const Privacy = () => <><PageHead colour="night" small title="Privacy" lead="Short version: no accounts and no adverts. We count visits with Google Analytics, and you can switch that off here." /><Text parts={[
+  ['How we count visits', <><p>We use Google Analytics to see which pages people read, what kind of device they use, roughly where they are and how they found the site. It sets cookies that tell a returning visitor from a new one, and Google receives this information. Advertising features are switched off. We never send it your name, your messages or your files.</p><p className="mt-4">In the EU, the UK and nearby countries it runs without cookies. <a className="link" href="https://policies.google.com/technologies/partner-sites">How Google uses this information</a></p><Count /></>],
   ['When you write to us', <p>The contact form sends your name, email address, message and any company name you add to <a className="link" href="https://web3forms.com/privacy">Web3Forms</a>, a service that passes them on to our inbox. We use them only to reply to you and to do what you asked for. Ask us to delete them and we will.</p>],
   ['Files you upload', <p>When you use <Link className="link" to="/your-company">Analyse your own company</Link>, your file is read inside your browser tab. It is not sent to us, and it is gone when you close the tab.</p>],
-  ['What stays in your browser', <p>Your browser remembers two choices for you: light or dark mode, and the companies on your watchlist. Clear your browser’s site data to remove them.</p>],
+  ['What stays in your browser', <p>Your browser remembers your choices: light or dark mode, the companies on your watchlist, and whether we may count your visits. Clear your browser’s site data to remove them, along with any analytics cookies.</p>],
   ['Our host', <p>Like any website, this one is delivered by a hosting company, which may keep short technical logs, such as the address of each visitor’s connection, to keep the service safe.</p>],
   ['Links to other sites', <p>Our sources open on company, government and news websites. Those sites have their own privacy rules.</p>],
   ['Questions', <p>Write to <Us /> with the form below.</p>]]} /></>

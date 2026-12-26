@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { metas } from 'virtual:articles'
 import { Futures } from '../art.tsx'
-import { brief, byId, companies, look, startups } from '../data.ts'
+import { FIGURES, brief, byId, companies, look, startups } from '../data.ts'
 import { Iceberg } from '../iceberg.tsx'
 import { deriveAll, get, health, verdict } from '../lib/finance.ts'
 import { baseOf, defaults, simulate } from '../lib/simulate.ts'
@@ -12,12 +12,11 @@ import { Opening } from '../scene.tsx'
 import { Arrow, Band, cr, word } from '../ui.tsx'
 import { Tile } from './articles.tsx'
 
-const FIGURES = companies.reduce((a, c) => a + c.years.reduce((b, y) => b + Object.values(y.values).filter((f) => f?.v !== null).length, 0), 0)
 
 /* ---------- Companies pass sideways while the page scrolls down ---------- */
-const ranked = companies.map((c) => { const ds = deriveAll(c); return { c, h: health(ds), v: verdict(ds) } }).filter((r) => r.h.score !== null).sort((a, b) => b.h.score! - a.h.score!)
-const shown = ranked.length <= 9 ? ranked : Array.from({ length: 9 }, (_, i) => ranked[Math.round((i * (ranked.length - 1)) / 8)])
-const Peak = ({ s }: { s: number }) => { const h = 40 + s * 2.1, y = 260 - h; return <svg viewBox="0 0 340 260" className="w-full block" aria-hidden="true"><polygon points={`0,260 58,${260 - h * 0.34} 104,${260 - h * 0.62} 170,${y} 226,${260 - h * 0.58} 284,${260 - h * 0.28} 340,260`} fill="#fff7e6" opacity=".92" /><polygon points={`170,${y} 226,${260 - h * 0.58} 284,${260 - h * 0.28} 340,260 190,260 158,${260 - h * 0.3} 186,${260 - h * 0.6}`} fill="#170f3d" opacity=".22" /></svg> }
+export const ranked = companies.map((c) => { const ds = deriveAll(c); return { c, h: health(ds), v: verdict(ds) } }).filter((r) => r.h.score !== null).sort((a, b) => b.h.score! - a.h.score!)
+export const shown = ranked.length <= 9 ? ranked : Array.from({ length: 9 }, (_, i) => ranked[Math.round((i * (ranked.length - 1)) / 8)])
+export const Peak = ({ s }: { s: number }) => { const h = 40 + s * 2.1, y = 260 - h; return <svg viewBox="0 0 340 260" className="w-full block" aria-hidden="true"><polygon points={`0,260 58,${260 - h * 0.34} 104,${260 - h * 0.62} 170,${y} 226,${260 - h * 0.58} 284,${260 - h * 0.28} 340,260`} fill="#fff7e6" opacity=".92" /><polygon points={`170,${y} 226,${260 - h * 0.58} 284,${260 - h * 0.28} 340,260 190,260 158,${260 - h * 0.3} 186,${260 - h * 0.6}`} fill="#170f3d" opacity=".22" /></svg> }
 function Parade() {
   const outer = useRef<HTMLDivElement>(null), track = useRef<HTMLUListElement>(null), [far, setFar] = useState(0)
   useEffect(() => {
@@ -55,10 +54,10 @@ function Try() {
 
 /* ---------- Proof ---------- */
 const PROOF: [string, Metric, string][] = [['swiggy', 'revenue', 'Swiggy’s sales'], ['suzlon', 'netProfit', 'Suzlon’s net profit'], ['vodafone-idea', 'financeCosts', 'Vodafone Idea’s interest and finance costs'], ['v-mart', 'operatingCashFlow', 'V-Mart’s cash from operations']]
-const proof = PROOF.flatMap(([id, m, what]) => { const c = byId(id), y = c?.years.at(-1), f = y?.values[m], s = c?.sources.find((q) => q.id === f?.src); return f && s && f.v !== null && f.page ? [{ what: `${what}, ${y!.fy}`, v: cr(get(y, m)), href: `${s.url}#page=${f.page}`, page: f.page }] : [] })
+export const proof = PROOF.flatMap(([id, m, what]) => { const c = byId(id), y = c?.years.at(-1), f = y?.values[m], s = c?.sources.find((q) => q.id === f?.src); return f && s && f.v !== null && f.page ? [{ what: `${what}, ${y!.fy}`, v: cr(get(y, m)), href: `${s.url}#page=${f.page}`, page: f.page }] : [] })
 
-const WHO: [string, string, string, string][] = [['You want to work in finance', 'Learn to read a business from real Indian accounts, in short articles with live charts.', 'Start reading', '/articles'], ['You run a business', 'Choose your annual report PDF, or fill in one sheet, and get the same analysis. The file never leaves your browser.', 'Analyse your company', '/your-company'], ['You buy, lend or advise', 'Compare companies on the same rules, test a buyout price, or ask us for a written brief.', 'Open the buyout lab', '/buyout']]
-const ASK: [string, ReactNode][] = [
+export const WHO: [string, string, string, string][] = [['You want to work in finance', 'Learn to read a business from real Indian accounts, in short articles with live charts.', 'Start reading', '/articles'], ['You run a business', 'Choose your annual report PDF, or fill in one sheet, and get the same analysis. The file never leaves your browser.', 'Analyse your company', '/your-company'], ['You buy, lend or advise', 'Compare companies on the same rules, test a buyout price, or ask us for a written brief.', 'Open the buyout lab', '/buyout']]
+export const ASK: [string, ReactNode][] = [
   ['Is it free?', 'Yes. Every page and tool is free to use, and there is nothing to sign up for.'],
   ['Where do the figures come from?', <>From each company’s own audited accounts. Every figure links to its page in the report. <Link className="link" to="/method">See the method</Link></>],
   ['Does it tell me which shares to buy?', 'No. It explains how a business is doing. It gives no buy or sell calls and no price targets.'],

@@ -29,7 +29,7 @@ const STEPS = [0, 0.23, 0.37, 0.53, 0.68, 0.84], stepOf = (p: number) => p > 0.1
 const rnd = (n: number) => { const x = Math.sin(n * 91.7) * 9631.17; return x - Math.floor(x) }
 
 /** One frame. Everything follows from how far the reader has scrolled, p, from 0 to 1. */
-function Frame({ p, W, H }: { p: number; W: number; H: number }) {
+export function BergFrame({ p, W, H }: { p: number; W: number; H: number }) {
   const id = useId(), small = W < 900, step = stepOf(p), eye = small ? 0.4 : 0.56, stop = (i: number) => Math.min(i ? 9 : 0.2, eye - MID[i] * DEPTH)
   const water = H * track([[0, small ? 0.6 : 0.74], [0.11, small ? 0.6 : 0.74], [0.3, 0.2], [0.36, 0.2], [0.42, stop(0)], [0.52, stop(0)], [0.57, stop(1)], [0.67, stop(1)], [0.72, stop(2)], [0.82, stop(2)], [0.92, small ? 0.24 : 0.34]], p), k = track([[0, 1], [0.82, 1], [0.92, small ? (H < 760 ? 0.3 : 0.36) : 0.54]], p)
   const cx = small ? W / 2 : Math.max(W * 0.7, W / 2 + 190), hw = Math.min(small ? W * 0.46 : W * 0.27, H * 0.6) * (0.25 + 0.75 * k) * (small ? 1 : 1.02), X = (u: number) => cx + (u - 0.5) * 2 * hw, D = (d: number) => water + d * DEPTH * H * k, U = (h: number) => water - h * TALL * H * k
@@ -58,27 +58,28 @@ function Frame({ p, W, H }: { p: number; W: number; H: number }) {
       <polygon points={down([...SHADE, ...[...RIGHT].reverse().slice(1)])} fill="#0b0428" opacity=".17" />
       {[1, 2].map((i) => <line key={i} x1={cx - hw} x2={cx + hw} y1={D(CUTS[i])} y2={D(CUTS[i])} stroke="#fff7e6" strokeWidth="3" />)}
     </g>
-    {LAYERS.map((l, i) => { const room = D(CUTS[i + 1]) - D(CUTS[i]), wide = (at(RIGHT, MID[i]) - at(LEFT, MID[i])) * 2 * hw, size = Math.min(small ? 40 : 76, last ? wide * 0.17 : wide * 0.2, room * 0.34); return <g key={l.name} className="berg" style={{ opacity: step >= i + 2 ? 1 : 0 }} textAnchor="middle" fill={l.ink} fontWeight="780">
+    {LAYERS.map((l, i) => { const room = D(CUTS[i + 1]) - D(CUTS[i]), wide = (at(RIGHT, MID[i]) - at(LEFT, MID[i])) * 2 * hw, size = Math.min(small ? 40 : 76, last ? wide * 0.17 : wide * 0.2, room * 0.34); return last && size * 0.72 < 9 ? null : <g key={l.name} className="berg" style={{ opacity: step >= i + 2 ? 1 : 0 }} textAnchor="middle" fill={l.ink} fontWeight="780">
       <text x={cx} y={D(MID[i]) + (last ? -2 : size * 0.34)} fontSize={last ? size * 0.72 : size} style={{ fontStretch: '82%' }}>{l.name}</text>{last && <text x={cx} y={D(MID[i]) + size * 0.8} fontSize={size * 0.82} style={{ fontStretch: '82%' }}>{cr(l.v)}</text>}</g> })}
     <g fill="#170f3d" fontWeight="780" style={{ fontStretch: '82%', opacity: water > H * 0.25 ? 1 : 0, transition: 'opacity .3s' }}><line x1={X(0.6)} x2={X(0.72)} y1={U(0.66)} y2={U(0.76)} stroke="#170f3d" strokeWidth="2.5" /><text x={X(0.74)} y={U(0.76) + 4} fontSize={small ? 17 : 26}>Share price</text></g>
   </svg>
 }
 const BIG = 'poster text-[2.1rem] leading-none sm:text-6xl lg:text-7xl', SMALL = 'text-lg sm:text-xl mt-4 max-w-[30ch]'
-function Caption({ i }: { i: number }) {
+export function BergCaption({ i }: { i: number }) {
   if (i <= 0) return <><p className={`${BIG} max-w-[11ch]`}>A share price is only the tip.</p><p className={SMALL}>It tells you what people think of a company, and people disagree.</p></>
   if (i === 1) return <><p className={`${BIG} lg:max-w-[11ch]`}>The accounts are everything below.</p><p className={SMALL}>They tell you what really happened. This is {NAME} in {Y.fy}.</p></>
   if (i <= 4) { const l = LAYERS[i - 2]; return <><p className="poster text-[2.6rem] leading-none sm:text-7xl lg:text-8xl">{cr(l.v)}</p><p className="text-xl sm:text-2xl mt-4 max-w-[26ch]">{l.say}</p></> }
   return <><p className={`${BIG} lg:max-w-[11ch]`}>We turn accounts into pictures.</p><p className={SMALL}>Each colour is drawn to size, from {NAME}’s own report.</p><Link className="btn mt-6 pointer-events-auto" to={`/companies/${C.id}`}>Open {NAME} <Arrow /></Link></>
 }
+export const BERG_STORY = `A share price tells you what people think of a company. Its accounts tell you what really happened. In ${Y.fy}, ${NAME} earned ${cr(earned)} from customers, spent ${cr(spent)} and owed ${cr(owed)}. We turn accounts into pictures.`
+export const BERG_OK = !!(earned && spent && owed)
 export function Iceberg() {
   const moving = canMove(), [ref, p] = useScrub(300), stage = useRef<HTMLDivElement>(null), [[W, H], set] = useState([1440, 900])
   useEffect(() => { const el = stage.current; if (!el) return; const ro = new ResizeObserver(() => { if (el.clientWidth) set([el.clientWidth, el.clientHeight]) }); ro.observe(el); return () => ro.disconnect() }, [])
-  if (!(earned && spent && owed)) return null
+  if (!BERG_OK) return null
   const q = moving ? p : 1, i = stepOf(q), sky = i <= 0
-  const story = `A share price tells you what people think of a company. Its accounts tell you what really happened. In ${Y.fy}, ${NAME} earned ${cr(earned)} from customers, spent ${cr(spent)} and owed ${cr(owed)}. We turn accounts into pictures.`
   return <section ref={ref} aria-label="Why accounts matter" className={`relative ${moving ? 'h-[560svh]' : ''}`}><div ref={stage} className="on-colour sticky top-0 h-[100svh] min-h-[560px] overflow-hidden bg-[#ffb21f]">
-    <Frame p={q} W={W} H={H} /><p className="sr-only">{story}</p>
+    <BergFrame p={q} W={W} H={H} /><p className="sr-only">{BERG_STORY}</p>
     <div className={`absolute inset-x-4 bottom-4 lg:inset-x-0 lg:bottom-auto ${i === 5 ? 'lg:top-[45svh]' : 'lg:top-[27svh]'} pointer-events-none`}><div className="lg:max-w-[1240px] lg:mx-auto lg:px-10">
-      <div key={i} aria-hidden={i < 5} className={`caption max-lg:rounded-[28px] max-lg:p-6 max-lg:bg-[#120a33] text-[#fff7e6] ${sky ? 'lg:text-[#170f3d]' : ''}`} style={{ visibility: i < 0 ? 'hidden' : undefined }}><Caption i={i} /></div></div></div>
+      <div key={i} aria-hidden={i < 5} className={`caption max-lg:rounded-[28px] max-lg:p-6 max-lg:bg-[#120a33] text-[#fff7e6] ${sky ? 'lg:text-[#170f3d]' : ''}`} style={{ visibility: i < 0 ? 'hidden' : undefined }}><BergCaption i={i} /></div></div></div>
   </div></section>
 }

@@ -71,4 +71,4 @@ A single venture investment is riskier. Whole funds of either type can do well o
 
 - [PRESS Insider, report on the Bain and IVCA India Private Equity Report 2026](https://pressinsider.com/news/india-pe-investments-dive-33-as-big-buyouts-slow-says-report/)
 - [Bain & Company, India Private Equity Report 2026](https://www.bain.com/insights/india-private-equity-report-2026/)
-- [Trilithon, SEBI AIF regulations explained](https://www.trilithon.in/sebi-aif-regulations)
+- [SEBI, Alternative Investment Funds Regulations 2012](https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1785301664601.pdf)

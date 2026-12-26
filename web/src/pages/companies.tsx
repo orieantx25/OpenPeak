@@ -1,45 +1,24 @@
 import { FitDetail, fitTitle } from '../fit-view.tsx'
 import { fit } from '../lib/fit.ts'
-import { INDUSTRIES, inIndustry, LARGEST, Options, useGroup, useMore } from '../groups.tsx'
+import { INDUSTRIES, inIndustry, Options, useGroup, useMore } from '../groups.tsx'
 import { FieldView, RaceView } from '../views.tsx'
 import { metas } from 'virtual:articles'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { CoinStory, Coins, Fan, Futures, Key, Poster, Range, Ridge, States, Strip, type Art } from '../art.tsx'
 import { Climb, Heat, Mix, Panel, Recipe, Towers, Walk } from '../charts.tsx'
+import { cashTitle, climbTitle, mixTitle, QUICK, Spark, Statement, summary, takeaways } from '../company-parts.tsx'
 import { AskLink } from '../contact.tsx'
 import { brief, byId, companies, deals, look, RBI, STARTUP_INDIA, startups } from '../data.ts'
 import { cashWalk, changeWalk, profitWalk, returns, scores } from '../lib/analysis.ts'
-import { checks, deriveAll, diagnose, get, health, RULES, verdict } from '../lib/finance.ts'
+import { checks, deriveAll, diagnose, get, RULES } from '../lib/finance.ts'
 import { room } from '../lib/outlook.ts'
 import { cashStory, coverStory, daysStory, debtStory, hundred, marginStory, salesStory } from '../lib/story.ts'
-import type { Company, Metric } from '../lib/types.ts'
-import { ROWS } from '../lib/upload.ts'
+import type { Company } from '../lib/types.ts'
 import { Count, Seen } from '../motion.tsx'
 import { Arrow, Band, Chart, cr, fmt, PageHead, Section, Stat, tone, useStored, word } from '../ui.tsx'
 import { Tile } from './articles.tsx'
 import { NotFound } from './missing.tsx'
-
-const summary = (c: Company) => { const ds = deriveAll(c); return { c, ds, d: ds.at(-1)!, h: health(ds), v: verdict(ds) } }
-const list = (xs: string[]) => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`
-
-/** The first few names, and how many more there are. */
-const named = (xs: string[]) => xs.length <= 5 ? list(xs) : `${xs.slice(0, 4).join(', ')} and ${xs.length - 4} more`
-
-/** Findings for the front page, worked out from the accounts so they stay true after a sync. */
-function takeaways() {
-  const all = companies.map(summary), cannot = all.filter((x) => { const r = room(x.c); return r && r.kind !== 'room' })
-  const climb = all.map((x) => ({ x, r: (x.d.revenue ?? 0) / (x.ds[0].revenue || Infinity) })).sort((a, b) => b.r - a.r)[0]
-  const owed = all.map((x) => ({ x, i: hundred(x.c.years.at(-1)!)?.parts[4] ?? 0 })).sort((a, b) => b.i - a.i)[0]
-  return [
-    { n: `₹${owed.i}`, t: `of every ₹100 ${brief(owed.x.c)} earns from customers goes on interest.`, id: owed.x.c.id },
-    { n: `${climb.r.toFixed(1)}×`, t: `is how much ${brief(climb.x.c)}’s sales have multiplied since ${climb.x.ds[0].fy}, the steepest climb here.`, id: climb.x.c.id },
-    { n: `${Math.round((cannot.length / all.length) * 100)}%`, t: `of these ${all.length} companies do not earn enough from operations to pay their interest: ${named(cannot.sort((a, b) => (b.d.revenue ?? 0) - (a.d.revenue ?? 0)).map((x) => brief(x.c)))}.`, id: null },
-  ]
-}
-
-/** A few well-known names from both ends, one tap away. */
-const QUICK = [0, 7, 1, 8, 2, 9].flatMap((i) => LARGEST[i] ?? [])
 
 export function Home() {
   const [pick, setPick] = useState('swiggy'), g = useGroup(), c = byId(pick) ?? companies[0], growth = Math.round((STARTUP_INDIA.recognised / STARTUP_INDIA.before - 1) * 100)
@@ -67,14 +46,13 @@ export function Home() {
   </>
 }
 
-const Spark = ({ c }: { c: Company }) => { const v = c.years.map((y) => get(y, 'revenue') ?? 0), m = Math.max(...v); return <svg width="92" height="46" viewBox="0 0 92 46" aria-hidden="true">{v.map((q, i) => <rect key={i} x={i * 24} y={46 - (q / m) * 44} width="20" height={(q / m) * 44} rx="3" fill={i === v.length - 1 ? (c.kind === 'startup' ? 'var(--s3)' : 'var(--s1)') : 'var(--line)'} />)}</svg> }
 export function Companies() {
   const [q, setQ] = useState(''), [trade, setTrade] = useState(''), [sort, setSort] = useState('health'), [kind, setKind] = useState('all'), [watch, setWatch] = useStored<string[]>('watchlist', []), [only, setOnly] = useState(false)
   const rows = useMemo(() => companies.map(summary), [])
   const found = rows.filter(({ c }) => `${c.name} ${c.short} ${c.ticker} ${c.sector} ${c.industry}`.toLowerCase().includes(q.trim().toLowerCase()) && (!only || watch.includes(c.id)) && (kind === 'all' || (kind === 'startup') === (c.kind === 'startup')) && (!trade || c.industry === trade))
     .sort((a, b) => sort === 'name' ? a.c.short.localeCompare(b.c.short) : sort === 'revenue' ? (b.d.revenue ?? 0) - (a.d.revenue ?? 0) : sort === 'growth' ? (b.d.growth ?? -999) - (a.d.growth ?? -999) : (b.h.score ?? -1) - (a.h.score ?? -1))
   const { shown, more } = useMore(found, 20), grid = useMore(found.map((x) => x.c), 20)
-  return <><PageHead art="range" title="Companies" lead={`${word(companies.length)} Indian businesses. Every figure was read from the company’s own report and checked against its page.`}>
+  return <><PageHead art="range" title="Indian companies, ranked by health" lead={`${word(companies.length)} Indian businesses. Every figure was read from the company’s own report and checked against its page.`}>
     <div className="flex flex-wrap gap-2 mt-8" role="group" aria-label="Kind of company">{[['all', 'All'], ['startup', 'Startups'], ['old', 'Established']].map(([k, l]) => <button key={k} className={`pick ${kind === k ? 'bg-night text-onnight border-night!' : ''}`} aria-pressed={kind === k} onClick={() => setKind(k)}>{l}</button>)}</div></PageHead>
     <div className="wrap pt-8 pb-24"><div className="flex flex-wrap gap-3 items-center"><label className="grow max-w-md"><span className="sr-only">Search</span><input className="field w-full" type="search" placeholder="Name, ticker or industry" value={q} onChange={(e) => setQ(e.target.value)} /></label>
       <label className="flex items-center gap-2">Industry <select className="field min-w-0 max-w-[15rem]" value={trade} onChange={(e) => setTrade(e.target.value)}><option value="">All</option>{INDUSTRIES.map((x) => <option key={x}>{x}</option>)}</select></label>
@@ -92,14 +70,6 @@ export function Companies() {
 
 export function CompanyPage() { const c = byId(useParams().id); return c ? <Profile c={c} key={c.id} /> : <NotFound /> }
 
-/** Names the cost that moved most between the first and last year. */
-function mixTitle(c: Company) {
-  const h = c.years.map(hundred), a = h[0], b = h.at(-1); if (!a || !b) return 'Where each year’s ₹100 went'
-  const names = ['goods and materials', 'people', 'other running costs', 'wear of equipment', 'interest'], m = b.parts.map((x, i) => ({ i, by: x - a.parts[i] })).sort((p, q) => Math.abs(q.by) - Math.abs(p.by))[0]
-  return Math.abs(m.by) < 2 ? 'The mix of costs has barely changed' : `Spending on ${names[m.i]} went from ₹${a.parts[m.i]} to ₹${b.parts[m.i]} of every ₹100`
-}
-const cashTitle = (cash: number, profit: number) => profit < 0 && cash < 0 ? `It used ${cash >= profit ? 'less' : 'more'} cash than the operating loss suggests` : `${cash >= profit ? 'More' : 'Less'} cash came in than operating profit suggests`
-const climbTitle = (s: { fy: string; score: number | null }[]) => { const v = s.filter((x) => x.score !== null), a = v[0]?.score ?? 0, b = v.at(-1)?.score ?? 0; return b > a + 2 ? `Health climbed from ${a} to ${b}` : b < a - 2 ? `Health slipped from ${a} to ${b}` : `Health has held near ${b}` }
 /** A menu that stays in view and marks the part being read. */
 function Contents({ items }: { items: [string, string][] }) {
   const [on, set] = useState('')
@@ -173,14 +143,4 @@ export function Profile({ c }: { c: Company }) {
       {!mine && <><h3 className="text-xl mt-8">Source documents</h3><ul className="mt-2 grid gap-2">{c.sources.map((s) => <li key={s.id}><a className="link" href={s.url} target="_blank" rel="noreferrer">{s.title}</a> <span className="text-muted text-sm">{s.publisher}, read {s.retrieved}</span></li>)}</ul></>}</Section>
     </div>{!mine && <Band colour="sun" className="no-print"><div className="flex flex-wrap gap-8 items-end justify-between"><h2 className="h-sec max-w-[18ch]">Need a deeper look at {c.short}?</h2><div className="max-w-sm"><p className="text-lg">Ask for a written brief with peers, scenarios and sources.</p><AskLink topic="deep" company={c.short} className="btn mt-5 bg-night text-onnight border-night! hover:bg-neel!">Request an analysis <Arrow /></AskLink></div></div></Band>}
   </>
-}
-export const pct = (p: number) => p < 0.01 ? 'Under 1%' : p > 0.99 ? 'Over 99%' : `${Math.round(p * 100)}%`
-
-function Statement({ c }: { c: Company }) {
-  const [open, setOpen] = useState<{ m: Metric; l: string; fy: string } | null>(null)
-  const y = c.years.find((x) => x.fy === open?.fy), f = open ? y?.values[open.m] : null, s = c.sources.find((x) => x.id === f?.src)
-  const groups: [string, number, number][] = [['Profit and loss', 0, 11], ['Balance sheet', 11, 26], ['Cash flow', 26, 28]]
-  return <><div className="card overflow-x-auto"><table className="w-full text-sm"><caption className="sr-only">Reported figures by year</caption><thead><tr><th className="text-left p-3 sticky left-0 bg-card">₹ crore</th>{c.years.map((x) => <th key={x.fy} className="text-right p-3 font-semibold">{x.fy}</th>)}</tr></thead>
-    {groups.map(([g, a, b]) => <tbody key={g}><tr><th colSpan={c.years.length + 1} className="text-left p-3 pt-5 poster text-xl">{g}</th></tr>{ROWS.slice(a, b).filter(([m]) => c.years.some((x) => x.values[m])).map(([m, l]) => <tr key={m} className="border-t border-line"><td className="p-3 py-1 sticky left-0 bg-card min-w-36">{l}</td>{c.years.map((x) => { const v = get(x, m); return <td key={x.fy} className="text-right"><button className="num px-3 min-h-9 w-full text-right whitespace-nowrap hover:bg-paper" aria-label={`${l}, ${x.fy}: ${v ?? 'not found'}. Show source`} onClick={() => setOpen({ m, l, fy: x.fy })}>{v === null ? <span className="text-muted">Not found</span> : v.toLocaleString('en-IN', { maximumFractionDigits: 0 }).replace('-', '−')}</button></td> })}</tr>)}</tbody>)}</table></div>
-    <p className="mt-3 min-h-12 text-sm" role="status">{open && f ? <><strong>{open.l}, {open.fy}: {cr(f.v, 2)}.</strong> {s?.url ? <a className="link" href={`${s.url}${f.page ? `#page=${f.page}` : ''}`} target="_blank" rel="noreferrer">{s.title}{f.page ? `, PDF page ${f.page}` : ''}</a> : s?.title}{f.note ? `. ${f.note}` : ''}</> : open ? 'This figure was not found in the source.' : 'Select any figure to open its source.'}</p></>
 }

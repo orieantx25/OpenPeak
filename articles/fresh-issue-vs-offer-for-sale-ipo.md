@@ -50,11 +50,11 @@ Not by itself. Venture funds must return money to their own investors, and a lis
 
 SEBI gives companies two routes to the main exchanges.
 
-**With a profit record.** Among other tests, an average operating profit of at least ₹15 crore over the last three years, and net worth of at least ₹1 crore in each of them.
+**With a profit record.** Among other tests, an average operating profit of at least ₹15 crore over the last three years, with a profit in each, and net worth of at least ₹1 crore in each of them.
 
-**Without one.** The company can still list if at least 75% of the offer goes to large institutions. Individual investors then get no more than 10%. This is the route for many loss-making startups.
+**Without one.** The company can still list if at least 75% of the offer goes to large institutions. Individual investors then get no more than 10%. This is the route for many loss-making startups. It also limits selling: holders with more than 20% can sell at most half of their shares, and smaller holders can sell at most 10% of the company.
 
-Promoters normally have to hold at least 20% after the listing, and that part is locked in for a set time.
+Promoters normally have to hold at least 20% after the listing. That part is locked in for 18 months, or three years if most of the new money is for buildings and equipment. Shares put into an offer for sale must usually have been held for at least a year.
 
 ## Dilution in one example
 
@@ -83,4 +83,4 @@ This article explains how offers work. It is not a view on any IPO or share.
 - [Swiggy prospectus, November 2024, page 3](https://www.swiggy.com/corporate/wp-content/uploads/2025/01/Swiggy-Limited-Prospectus-Final-filing1.pdf#page=3)
 - [Ather Energy annual report 2025-26, pages 32 and 59](https://media.atherenergy.com/Annual-Report-FY-25-26.pdf#page=32)
 - [Honasa annual report 2023-24, page 41](https://honasa.in/cdn/shop/files/Annual_Report.pdf#page=41)
-- [Knewspaper, Eligibility to launch an IPO in India](https://www.knewspaper.in/post/eligibility-to-launch-an-ipo.html)
+- [SEBI, Issue of Capital and Disclosure Requirements Regulations 2018, amended to March 2026](https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774592300989.pdf)

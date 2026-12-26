@@ -12,7 +12,7 @@ export const inIndustry = (g: string) => companies.filter((c) => (c.industry ?? 
 const sales = (c: Company) => get(c.years.at(-1), 'revenue') ?? 0, top = (xs: Company[], n: number) => [...xs].sort((a, b) => sales(b) - sales(a)).slice(0, n)
 /** The largest of each kind, so that a chart opens on names people know and mixes both kinds. */
 export const LARGEST = [...top(startups, 7), ...top(companies.filter((c) => c.kind !== 'startup'), 7)]
-const MIX = 'Largest of each kind'
+export const MIX = 'Largest of each kind'
 export const listOf = (g: string) => g === MIX ? LARGEST : inIndustry(g)
 
 /** Buttons that choose which companies a chart shows. It opens on a group that holds `first`, if one is given. */

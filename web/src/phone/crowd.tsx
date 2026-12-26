@@ -1,0 +1,73 @@
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Key, L, mountain, peaks, useWidth } from '../art.tsx'
+import { brief, companies, RBI } from '../data.ts'
+import { rank } from '../lib/analysis.ts'
+import { deriveAll, get, type Derived, type N } from '../lib/finance.ts'
+import { hundred, PARTS } from '../lib/story.ts'
+import type { Company } from '../lib/types.ts'
+import { clamp } from '../motion.tsx'
+import { Arrow, fmt } from '../ui.tsx'
+import { Reel, Story, Tabs } from './kit.tsx'
+
+/* Pictures of many companies at once. A phone has no pointer to hover with, so each picture has a strip of names
+   under it: swipe the names, and the one in the middle lights up in the picture. */
+
+/** The mountain range as one long ridge. Swipe along it; the peak in the middle opens below. */
+export function Ridgeline({ list }: { list: Company[] }) {
+  const rows = useMemo(() => peaks(list).reverse(), [list]), [at, set] = useState(0), i = Math.min(at, rows.length - 1), now = rows[i], big = Math.max(...rows.map((r) => r.d.revenue ?? 0)), H = 270, step = 124; if (!now) return null
+  return <><Reel n={rows.length} at={i} set={set} width={step} label="Companies as mountains, strongest first. Taller means a higher health score." item={(k, on) => { const r = rows[k], s = r.h.score!, top = 74 + (H - 74) * (1 - s / 100), hw = step * (0.6 + 0.4 * Math.pow((r.d.revenue ?? 0) / big, 0.4)), m = mountain(r.c.id, step / 2, hw, H, top), up = r.c.kind === 'startup'
+    return <svg width={step} height={H} viewBox={`0 0 ${step} ${H}`} className="block overflow-visible" role="img" aria-label={`${r.c.short}, health ${s} of 100`}><polygon points={m.all} fill={up ? 'var(--rani)' : 'var(--hill)'} /><polygon points={m.shade} fill={up ? 'var(--rani-2)' : 'var(--hill-2)'} />{r.h.band === 'Strong' && <polygon points={m.snow} fill="var(--snow)" />}<polygon points={m.all} fill="var(--sky)" opacity={on ? 0 : 0.45} style={{ transition: 'opacity .3s' }} /><L x={step / 2} y={top - 30} size={on ? 46 : 30} bold mid fill="var(--on-sky)">{s}</L><L x={step / 2} y={top - 11} size={on ? 16 : 14} bold={on} mid fill="var(--on-sky)">{brief(r.c).length > 15 ? brief(r.c).split(' ')[0] : brief(r.c)}</L></svg> }} />
+    <div className="relative bg-paper text-ink rounded-[28px] p-5 -mt-5 mb-1 min-h-[12.5rem] flex flex-col"><div className="flex items-baseline justify-between gap-3"><p className="poster text-[1.7rem]">{brief(now.c)}</p><p className="font-semibold text-sm whitespace-nowrap">{now.h.band}, {now.h.score} of 100</p></div><p className="mt-2 leading-snug" role="status">{now.v}</p><Link to={`/companies/${now.c.id}`} className="mt-auto pt-3 min-h-11 font-semibold inline-flex items-center gap-3">Open {brief(now.c)} <Arrow /></Link></div></>
+}
+const Chip = ({ c, on, value }: { c: Company; on: boolean; value: string }) => <span className={`reel-chip ${on ? (c.kind === 'startup' ? 'bg-rani text-white' : 'bg-neel text-white') : 'bg-card'}`}><span className="font-semibold text-[.95rem] truncate max-w-full">{brief(c)}</span><span className="text-sm num">{value}</span></span>
+const colour = (c: Company) => c.kind === 'startup' ? 'var(--s3)' : 'var(--s1)'
+const Keys = () => <><Key colour="var(--s1)">Established</Key><Key colour="var(--s3)">Startup</Key></>
+
+/** Sales since the first year. One line is lit at a time, chosen from the names below. */
+export function Climbers({ list, first }: { list: Company[]; first?: string }) {
+  const { rows, years, late } = useMemo(() => { const years = [...new Set(companies.flatMap((c) => c.years.map((y) => y.fy)))].sort(), late = list.filter((c) => c.years[0].fy !== years[0]); return { years, late, rows: list.filter((c) => !late.includes(c)).flatMap((c) => { const v = c.years.map((y) => get(y, 'revenue')), a = v[0]; return a && v.every((q) => q !== null) ? [{ c, v: (v as number[]).map((q) => (q / a) * 100) }] : [] }).sort((a, b) => b.v.at(-1)! - a.v.at(-1)!) } }, [list])
+  const [at, set] = useState(() => Math.max(0, rows.findIndex((r) => r.c.id === first))), [ref, W] = useWidth<HTMLDivElement>(350), H = 320, now = rows[Math.min(at, rows.length - 1)]; if (!now) return <p>No company in this group starts in {years[0]}.</p>
+  const all = rows.flatMap((r) => r.v), hi = Math.log(Math.max(...all) * 1.05), lo = Math.log(Math.min(...all) * 0.95), x = (i: number) => 18 + (i / (years.length - 1)) * (W - 78), y = (q: number) => 24 + ((hi - Math.log(q)) / (hi - lo)) * (H - 62), end = now.v.length - 1
+  return <figure><p className="poster text-[1.7rem] min-h-[2.1em]" role="status">{brief(now.c)} turned ₹100 of {years[0]} sales into ₹{Math.round(now.v[end])} by {now.c.years.at(-1)!.fy}.</p>
+    <div ref={ref} className="mt-4"><svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="block" role="img" aria-label={`Sales with ${years[0]} set to 100: ${now.v.map((q, i) => `${years[i]} ${Math.round(q)}`).join(', ')}`}>{years.map((f, i) => <g key={f}><line x1={x(i)} x2={x(i)} y1="8" y2={H - 28} stroke="var(--line)" strokeWidth="2" /><L x={x(i)} y={H - 8} mid fill="var(--muted)">{f}</L></g>)}
+      {rows.map((r) => <polyline key={r.c.id} points={r.v.map((q, i) => `${x(i)},${y(q)}`).join(' ')} fill="none" stroke={colour(r.c)} strokeWidth="2.5" opacity=".2" strokeLinejoin="round" />)}
+      <polyline points={now.v.map((q, i) => `${x(i)},${y(q)}`).join(' ')} fill="none" stroke={colour(now.c)} strokeWidth="6" strokeLinejoin="round" strokeLinecap="round" />{now.v.map((q, i) => <circle key={i} cx={x(i)} cy={y(q)} r="6" fill="var(--paper)" stroke={colour(now.c)} strokeWidth="4" />)}<L x={x(end) + 14} y={y(now.v[end]) + 7} bold size={20} halo="var(--paper)">₹{Math.round(now.v[end])}</L></svg></div>
+    <Reel n={rows.length} at={Math.min(at, rows.length - 1)} set={set} width={128} label="Choose a company to follow" className="mt-4" item={(i, on) => <Chip c={rows[i].c} on={on} value={`₹${Math.round(rows[i].v.at(-1)!)}`} />} />
+    <figcaption className="text-sm text-muted mt-4 flex flex-wrap gap-x-5 gap-y-1"><Keys /><span>Swipe the names to follow a company. A steeper line is faster growth.</span>{late.length > 0 && <span>Left out because their accounts here start later: {late.map(brief).join(', ')}.</span>}</figcaption></figure>
+}
+
+/** Growth against margin. The company in the middle of the strip is the bright circle. */
+export function Clearing({ list }: { list: Company[] }) {
+  const all = useMemo(() => companies.map((c) => ({ c, d: deriveAll(c).at(-1)! })).filter((p) => p.d.growth !== null && p.d.ebitdaMargin !== null && p.d.revenue !== null).sort((a, b) => b.d.revenue! - a.d.revenue!), []), lit = useMemo(() => all.filter((p) => list.includes(p.c)), [all, list])
+  const [at, set] = useState(0), [ref, W] = useWidth<HTMLDivElement>(350), H = 400, now = lit[Math.min(at, lit.length - 1)]; if (!now) return null
+  const G = 78, x = (g: number) => 8 + ((clamp((g + 16) / (G + 16))) * (W - 16)), lo = Math.min(-22, ...all.map((p) => p.d.ebitdaMargin! - 6)), hi = Math.max(50, ...all.map((p) => p.d.ebitdaMargin! + 6)), y = (v: number) => 14 + ((hi - v) / (hi - lo)) * (H - 46), big = Math.max(...all.map((p) => p.d.revenue!)), r = (v: number) => 5 + 22 * Math.sqrt(v / big), avg = x(RBI.salesGrowth.all), px = x(now.d.growth!), py = y(now.d.ebitdaMargin!), pr = r(now.d.revenue!) + 3
+  return <figure><p className="poster text-[1.7rem] min-h-[2.1em]" role="status">{brief(now.c)} {Math.abs(now.d.growth!) < 0.5 ? 'held steady' : `${now.d.growth! > 0 ? 'grew' : 'shrank'} ${fmt(Math.abs(now.d.growth!), '%', 0)}`} and {now.d.ebitdaMargin! >= 0 ? 'keeps' : 'loses'} ₹{fmt(Math.abs(now.d.ebitdaMargin!), '', 0)} of every ₹100.</p>
+    <div ref={ref} className="mt-4"><svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="block" role="img" aria-label="Sales growth from left to right, operating margin from bottom to top."><rect x={avg} y="14" width={W - 8 - avg} height={y(0) - 14} rx="14" fill="var(--sun)" opacity=".22" /><line x1="8" x2={W - 8} y1={y(0)} y2={y(0)} stroke="var(--ink)" strokeWidth="2" /><line x1={avg} x2={avg} y1="14" y2={H - 32} stroke="var(--ink)" strokeDasharray="3 6" />
+      {all.map((p) => <circle key={p.c.id} cx={x(p.d.growth!)} cy={y(p.d.ebitdaMargin!)} r={r(p.d.revenue!)} fill={colour(p.c)} opacity={list.includes(p.c) ? 0.42 : 0.12} />)}<circle cx={px} cy={py} r={pr} fill={colour(now.c)} stroke="var(--ink)" strokeWidth="3" style={{ transition: 'cx .3s,cy .3s,r .3s' }} />
+      <L x={W - 16} y={36} end bold size={17} halo="var(--paper)">Growing and profitable</L><L x={W - 16} y={H - 42} end bold size={17} halo="var(--paper)">Growing at a loss</L>{[0, 20, 40, 60].map((t) => <L key={t} x={x(t)} y={H - 10} mid fill="var(--muted)">{t}%</L>)}</svg></div>
+    <Reel n={lit.length} at={Math.min(at, lit.length - 1)} set={set} width={128} label="Choose a company to find" className="mt-3" item={(i, on) => <Chip c={lit[i].c} on={on} value={`${Math.round(lit[i].d.growth!) >= 0 ? '+' : '−'}${Math.round(Math.abs(lit[i].d.growth!))}% sales`} />} />
+    <Link to={`/companies/${now.c.id}`} className="btn rounded-full! mt-4">Open {brief(now.c)} <Arrow /></Link>
+    <figcaption className="text-sm text-muted mt-4 flex flex-wrap gap-x-5 gap-y-1"><Keys /><span>Right is faster growth, up is a higher margin, bigger is more sales. The dotted line is the average Indian company, {RBI.salesGrowth.all}%.{(now.d.growth! > G) && ` ${brief(now.c)} grew too fast to fit, so it sits at the edge.`}</span></figcaption></figure>
+}
+
+const MEASURES: [string, string, (d: Derived) => N, (v: N) => string, boolean?][] = [['growth', 'Growth', (d) => d.growth, (v) => fmt(v, '%', 0)], ['margin', 'Margin', (d) => d.ebitdaMargin, (v) => fmt(v, '%', 0)], ['cover', 'Interest cover', (d) => d.interestCover, (v) => fmt(v, '×')], ['debt', 'Debt', (d) => d.debtToEquity, (v) => fmt(v, '×', 2), true], ['roce', 'Return on capital', (d) => d.roce, (v) => fmt(v, '%', 0)], ['days', 'Days to be paid', (d) => d.receivableDays, (v) => fmt(v, '', 0), true]]
+const EXPLAIN: Record<string, string> = { growth: 'Sales growth over the last year.', margin: 'Operating profit from every ₹100 of sales.', cover: 'Operating profit divided by interest. Below 1, profit does not cover the bill.', debt: 'Debt for every ₹1 of owners’ money. Lower ranks higher.', roce: 'Operating profit on all the money put in.', days: 'Days customers take to pay. Lower ranks higher.' }
+/** One measure at a time, ranked. It takes the place of the wide table. */
+export function Ranking({ list, mine }: { list: Company[]; mine?: string }) {
+  const [on, set] = useState('growth'), [, , f, show, low] = MEASURES.find(([k]) => k === on)!, rows = useMemo(() => list.map((c) => ({ c, v: f(deriveAll(c).at(-1)!) })), [list, f]), vs = rows.map((r) => r.v), full = rows.map((r) => ({ ...r, k: rank(r.v, vs, low) })).sort((a, b) => (b.k ?? -1) - (a.k ?? -1)), [open, more] = useState(false), cut = open ? full : full.filter((r, i) => i < 12 || r.c.id === mine)
+  return <div><Tabs label="Measure" items={MEASURES.map(([k, l]) => [k, l] as const)} on={on} set={set} /><p className="text-sm text-muted mt-4 mb-1">{EXPLAIN[on]}</p>
+    <ol>{cut.map((r) => <li key={r.c.id}><Link to={`/companies/${r.c.id}`} className={`flex items-center gap-3 min-h-13 py-2 border-b border-line ${r.c.id === mine ? 'font-semibold' : ''}`}><span className="w-7 text-sm text-muted num">{r.k === null ? '' : full.indexOf(r) + 1}</span><span className="grow min-w-0"><span className="block truncate">{r.c.id === mine ? <mark className="bg-sun text-onsun rounded px-1.5">{brief(r.c)}</mark> : brief(r.c)}</span>{r.k !== null && <span className="block h-1.5 rounded-full bg-line mt-1.5"><span className="block h-full rounded-full transition-[width] duration-500" style={{ width: `${8 + r.k * 92}%`, background: colour(r.c) }} /></span>}</span><span className="num font-semibold w-20 text-right">{r.k === null ? <span className="text-sm font-normal text-muted">No figure</span> : show(r.v)}</span></Link></li>)}</ol>
+    {full.length > cut.length && <button type="button" className="btn rounded-full! mt-5" onClick={() => more(true)}>Show all {full.length}</button>}<p className="text-sm text-muted mt-4">Bars show the place among the companies here, not the size of the figure.</p></div>
+}
+
+/** A customer's ₹100, spent by swiping. */
+export function CoinSwipe({ c }: { c: Company }) {
+  const h = hundred(c.years.at(-1)!); if (!h) return <p className="px-5">One of the costs was not found, so this picture cannot be drawn.</p>
+  const name = brief(c), n = Math.max(100, h.total), used = PARTS.map((p, i) => ({ p, i, v: h.parts[i] })).filter((q) => q.v > 0), coins = h.parts.flatMap((k, i) => Array<number>(k).fill(i)), ends = used.reduce<number[]>((a, q) => [...a, a.at(-1)! + q.v], [0]), left = (k: number) => 100 - k
+  const big = (t: string) => <p className="poster text-[2.3rem] leading-none">{t}</p>, say = (k: number) => <p className="mt-2 text-lg">{left(k) >= 0 ? `₹${left(k)} left of ₹100.` : `That is ₹${-left(k)} more than customers paid.`}</p>
+  const cards = [<div key="a">{big(`A customer pays ${name} ₹100`)}<p className="mt-2 text-lg">Each coin is one rupee. Swipe to spend them.</p></div>, ...used.map((q, i) => <div key={q.p}>{big(`${q.p} take${q.i > 2 ? 's' : ''} ₹${q.v}`)}{say(ends[i + 1])}</div>), <div key="z">{big(h.kept >= 0 ? `${name} keeps ₹${h.kept}` : `${name} spends ₹${h.total} for every ₹100 it earns`)}<p className="mt-2 text-lg">Before tax, in {c.years.at(-1)!.fy}.</p></div>]
+  const art = (t: number, W: number, H: number) => { const k = Math.min(used.length, Math.floor(t)), spent = k >= used.length ? h.total : ends[k] + (ends[k + 1] - ends[k]) * clamp(t - k), cols = 10, gap = n > 100 ? 26 : 0, R = Math.ceil(n / cols), room = H - 64 - 200, s = Math.min((Math.min(W, 560) - 40) / cols, (room - gap) / R), x0 = (W - s * cols) / 2, y0 = 196 + Math.max(0, (room - gap - R * s) / 2)
+    return <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="block">{Array.from({ length: n }, (_, i) => { const out = i < spent, part = coins[i]; return i >= 100 && !out ? null : <circle key={i} className="coin" cx={x0 + ((i % cols) + 0.5) * s} cy={y0 + (Math.floor(i / cols) + 0.5) * s + (i >= 100 ? gap : 0)} r={s * (out ? 0.44 : 0.36)} fill={out && part !== undefined ? `var(--c${part + 1})` : 'var(--sun)'} /> })}{spent > 100 && <><line x1={x0} x2={x0 + s * cols} y1={y0 + 10 * s + 7} y2={y0 + 10 * s + 7} stroke="var(--ink)" strokeWidth="2.5" /><L x={x0} y={y0 + 10 * s + 22} size={12}>Money customers did not bring in</L></>}</svg> }
+  return <Story key={c.id} label={`Where ₹100 goes at ${name}`} place="top" className="bg-card text-ink" cards={cards} art={art} />
+}

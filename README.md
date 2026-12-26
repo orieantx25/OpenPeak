@@ -46,8 +46,10 @@ On other hosts, build with the live address, or search engines will not get a si
 - Mac or Linux: `SITE_URL=https://your-domain.com npm run build`
 
 Security headers and caching are already set: `vercel.json` is read by Vercel, and `_headers` by Cloudflare Pages and Netlify.
-Those headers block scripts from other sites, so if you add an outside tool such as analytics, add its address to both
+Those headers block scripts from other sites, so if you add an outside tool, add its address to both
 files and update the privacy page.
+
+Google Analytics runs only on the live site. Its ID is `analytics` in `web/src/site.ts`; leave it empty to turn it off.
 
 The build writes one finished HTML file for every page, company and article, each with its own title, description and
 structured data, plus `sitemap.xml` and `robots.txt`. After uploading, add the site in
@@ -86,3 +88,10 @@ names the file if something is missing. A line such as `[[coins swiggy]]` on its
 The plan is that the app is open while the checked data and model stay private. Keep `data/` and `cache/` out of the public
 repository, and add a licence file. Without one, nobody else may legally use the code. Note that the built site
 contains the data, as any website does.
+
+## Being found in search
+
+- Titles, descriptions and the facts search engines read are in `web/src/lib/seo.ts`. A title starts with the words people type.
+- Questions and steps under each tool are in `web/src/guides.tsx`. Answers about a company are written from its figures, so they update with the data.
+- Industry pages, the side-by-side comparisons and the list of InfraNova Labs products are in `web/src/topics.ts`. Add a pair to `PAIRS` only when the two companies really compete.
+- What to do outside this code: `docs/get-found.md`.

@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { readArticle } from '../articles-plugin.ts'
 import { byId } from './data.ts'
+import { GUIDES } from './guides.tsx'
 import { pageMeta, routes } from './lib/seo.ts'
 
 const files = readdirSync(new URL('../../articles', import.meta.url)).filter((f) => f.endsWith('.md') && f !== 'README.md')
@@ -17,5 +18,11 @@ test.each(files)('%s is ready to show', (file) => {
 })
 test('every page has its own title and description', () => {
   const all = routes().map((r) => pageMeta(r)!)
+  expect(new Set(all.map((m) => m.description)).size).toBe(all.length)
+  expect(all.filter((m) => m.title.length > 80 || m.description.length > 170).map((m) => m.title), 'too long for a search result').toEqual([])
   expect(new Set(all.map((m) => m.title)).size).toBe(all.length); expect(all.every((m) => m.description.length > 40)).toBe(true)
+})
+test('every tool guide points to articles that exist', () => {
+  const known = new Set(routes())
+  expect(Object.entries(GUIDES).flatMap(([p, g]) => [p, ...g.reads.map((r) => `/articles/${r}`)]).filter((l) => !known.has(l))).toEqual([])
 })

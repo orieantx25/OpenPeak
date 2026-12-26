@@ -8,8 +8,8 @@ import { articles } from './articles-plugin.ts'
 // A library holds the "unreadable character" sign itself, which some hosts take for a damaged file. This spells it out.
 const plainText: Plugin = { name: 'plain-text', enforce: 'post', transformIndexHtml: (h) => h.replace(/\s*<(script src="[^"]*theme\.js"><\/script>|link [^>]*(favicon|icon-180|webmanifest)[^>]*>)/g, ''), generateBundle(_, bundle) { for (const f of Object.values(bundle)) if (f.type === 'chunk') f.code = f.code.replaceAll('`\ufffd`', 'String.fromCharCode(65533)') } }
 
-// The live address. Vercel names the project's own domain by itself, so SITE_URL is only needed elsewhere.
-const address = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '')
+// The one address search engines should show. The free .vercel.app address opens the same pages, so it must not be used here.
+const address = process.env.SITE_URL || (process.env.VERCEL ? 'https://openpeak.infranovalabs.com' : '')
 
 // `--mode preview` makes one self-contained HTML file for sharing before launch.
 export default defineConfig(({ mode }) => ({

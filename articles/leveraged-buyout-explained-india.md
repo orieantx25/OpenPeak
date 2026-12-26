@@ -72,11 +72,11 @@ Businesses that burn cash are poor candidates, however fast they grow. There is 
 
 Three rules explain most of it.
 
-**Bank lending.** For many years the Reserve Bank kept banks from funding share purchases of this kind. That has started to change: see [RBI's acquisition finance rules](/articles/rbi-acquisition-finance-rules-2026). The new rules are written for established companies buying other companies. They do not name private equity funds as eligible borrowers.
+**Bank lending.** For many years the Reserve Bank kept banks from funding share purchases of this kind. That has started to change: see [RBI's acquisition finance rules](/articles/rbi-acquisition-finance-rules-2026). The new rules are written for established companies buying other companies. The borrower must be a non-financial company, and private equity funds are not named.
 
-**Financial assistance.** Section 67 of the Companies Act 2013 bars a public company from helping anyone buy its own shares, for example by giving security for the buyer's loan. Private companies are not caught by that bar.
+**Financial assistance.** Section 67 of the Companies Act 2013 bars a public company from helping anyone buy its own shares, for example by giving security for the buyer's loan. The words of the section name only public companies. But a 2015 government notification ties relief for private companies to conditions, such as having no other company as a shareholder and keeping borrowings low. Lawyers disagree about its effect, so get advice before relying on it.
 
-**Fund borrowing.** SEBI lets Category I and II funds, the usual homes for venture capital and private equity, borrow only for short-term needs. A fund cannot simply take a large loan itself.
+**Fund borrowing.** SEBI lets Category I and II funds, the usual homes for venture capital and private equity, borrow only for short-term needs: up to 30 days, four times a year, and 10% of the money available to invest. A fund cannot simply take a large loan itself.
 
 Buyers have used finance companies, bonds and overseas borrowing instead, which tends to cost more. Many Indian buyouts therefore use much less debt than American ones.
 
@@ -93,6 +93,7 @@ Look at [interest cover](/articles/interest-coverage-ratio) in a bad year, not a
 ## Sources
 
 - [Lakshmikumaran & Sridharan, Leveraged buyouts in India](https://www.lkslaw.com/insights/articles/leveraged-buyouts-in-india)
-- [DSK Legal, Acquisition financing by commercial banks](https://dsklegal.com/legal-update-acquisition-financing-by-commercial-banks/)
-- [Trilithon, SEBI AIF regulations explained](https://www.trilithon.in/sebi-aif-regulations)
+- [Reserve Bank of India, Credit Facilities Amendment Directions, 13 February 2026](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13297&Mode=0)
+- [Cyril Amarchand Mangaldas, Section 67 and private companies](https://corporate.cyrilamarchandblogs.com/2021/10/mcas-notification-on-section-67-of-the-companies-act-2013-is-it-an-exemption-or-an-inclusion-under-the-henry-viii-clause/)
+- [SEBI, Alternative Investment Funds Regulations 2012](https://www.sebi.gov.in/sebi_data/attachdocs/jul-2026/1785301664601.pdf)
 - Example figures were calculated with this site's own [buyout model](/buyout)

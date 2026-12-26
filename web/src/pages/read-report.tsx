@@ -3,6 +3,8 @@ import { type Draft, PER_CRORE, type Unit } from '../lib/pdf.ts'
 import { readPdf } from '../lib/pdf-file.ts'
 import type { Company, Metric } from '../lib/types.ts'
 import { num, ROWS, toCompany } from '../lib/upload.ts'
+import { Tabs } from '../phone/kit.tsx'
+import { usePhone } from '../phone/use-phone.ts'
 
 interface Read { name: string; draft: Draft }
 interface Cell { text: string; page: number; line: string; worked: boolean; file: string }
@@ -32,6 +34,8 @@ export function ReadReport({ done }: { done: (c: Company | null) => void }) {
     setBusy(''); setErr(bad); setReads(got); setUnits(Object.fromEntries(got.map((r) => [r.name, r.draft.unit ?? undefined]))); setName(files[0].name.replace(/\.pdf$/i, '').replace(/[-_]+/g, ' ').replace(/\b(?:integrated|annual|report|consolidated|fy ?\d+|20\d\d(?: \d\d)?)\b/gi, '').replace(/\s+/g, ' ').trim())
   }
   const { cells, years } = useMemo(() => merge(reads, units), [reads, units]), rows = ROWS.filter(([m]) => m !== 'retainedEarnings' && m !== 'otherDebt')
+  // A phone checks one year at a time, so nothing has to scroll sideways.
+  const phone = usePhone(), [year, setYear] = useState(''), cols = phone ? [years.includes(year) ? year : years.at(-1)!] : years
   const value = (m: Metric, fy: string) => edits[`${m} ${fy}`] ?? cells[m]?.[fy]?.text ?? ''
   const failed = reads.flatMap((r) => r.draft.checks.filter((c) => !c.ok).map((c) => `${c.fy}: ${c.what.toLowerCase()} did not come out right.`)), passed = reads.reduce((a, r) => a + r.draft.checks.filter((c) => c.ok).length, 0)
   const doubt = reads.filter((r) => r.draft.years.some((fy) => r.draft.checks.filter((c) => c.fy === fy).length < 2))
@@ -56,9 +60,10 @@ export function ReadReport({ done }: { done: (c: Company | null) => void }) {
       {reads.some((r) => !r.draft.group) && <p className="mt-3 max-w-[68ch]">These look like the accounts of the single company. If it has subsidiaries, the consolidated accounts give the full picture.</p>}
       <div className="grid sm:grid-cols-2 gap-4 mt-5"><label className="block min-w-0"><span className="font-semibold">Company name</span><input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} className="field mt-1 w-full" /></label>
         {reads.map((r) => <label key={r.name} className="block min-w-0"><span className="font-semibold break-words">{r.name} is printed in</span><select value={units[r.name] ?? ''} onChange={(e) => setUnits({ ...units, [r.name]: e.target.value as Unit })} className="field mt-1 w-full"><option value="" disabled>Choose the unit</option>{(['crore', 'million', 'lakh', 'thousand'] as Unit[]).map((u) => <option key={u} value={u}>₹ {u}</option>)}</select></label>)}</div>
+      {phone && <Tabs label="Year" className="mt-6" items={years.map((fy) => [fy, fy] as const)} on={cols[0]} set={setYear} />}
       <div className="overflow-x-auto mt-5" tabIndex={0} role="group" aria-label="Figures read from the report, scrolls sideways"><table className="w-full"><caption className="text-left text-sm text-muted pb-2">All figures below are in ₹ crore, whatever the report uses.</caption>
-        <thead><tr><th scope="col" className="text-left">Item</th>{years.map((fy) => <th key={fy} scope="col" className="text-right">{fy}</th>)}</tr></thead>
-        <tbody>{rows.map(([m, l]) => <tr key={m} className="border-t border-line"><th scope="row" className="text-left font-normal py-2 pr-2 min-w-24 sm:min-w-36">{l}</th>{years.map((fy) => { const c = cells[m]?.[fy], own = edits[`${m} ${fy}`] !== undefined; return <td key={fy} className="py-2 pl-2 text-right align-top"><input aria-label={`${l}, ${fy}, ₹ crore`} aria-invalid={num(value(m, fy)) === undefined} inputMode="decimal" value={value(m, fy)} onChange={(e) => setEdits({ ...edits, [`${m} ${fy}`]: e.target.value })} className="field w-22 sm:w-28 px-2 sm:px-3.5 text-right tabular-nums" /><span className="block text-xs text-muted mt-1" title={c?.line}>{own ? 'Your figure' : c ? c.worked ? 'Worked out' : `Page ${c.page}` : 'Not found'}</span></td> })}</tr>)}</tbody></table></div>
+        <thead><tr><th scope="col" className="text-left">Item</th>{cols.map((fy) => <th key={fy} scope="col" className="text-right">{fy}</th>)}</tr></thead>
+        <tbody>{rows.map(([m, l]) => <tr key={m} className="border-t border-line"><th scope="row" className="text-left font-normal py-2 pr-2 min-w-24 sm:min-w-36">{l}</th>{cols.map((fy) => { const c = cells[m]?.[fy], own = edits[`${m} ${fy}`] !== undefined; return <td key={fy} className="py-2 pl-2 text-right align-top"><input aria-label={`${l}, ${fy}, ₹ crore`} aria-invalid={num(value(m, fy)) === undefined} inputMode="decimal" value={value(m, fy)} onChange={(e) => setEdits({ ...edits, [`${m} ${fy}`]: e.target.value })} className="field w-22 sm:w-28 px-2 sm:px-3.5 text-right tabular-nums" /><span className="block text-xs text-muted mt-1" title={c?.line}>{own ? 'Your figure' : c ? c.worked ? 'Worked out' : `Page ${c.page}` : 'Not found'}</span></td> })}</tr>)}</tbody></table></div>
       {(noUnit || bad.length > 0) && <p role="alert" className="mt-4 font-semibold">{noUnit ? 'Choose the unit the report is printed in first.' : `Not a number: ${bad.slice(0, 3).join('; ')}.`}</p>}
       <button className="btn mt-5" onClick={go} disabled={noUnit || bad.length > 0 || !years.some((fy) => num(value('revenue', fy)))}>These are right, analyse them</button>
     </div>}

@@ -1,19 +1,16 @@
-import { useMemo, useState, type ChangeEvent } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Futures, States, useWidth } from '../art.tsx'
 import { brief, byId, companies, deals, look, RBI, STARTUP_INDIA, startups, tested } from '../data.ts'
 import { derive, deriveAll } from '../lib/finance.ts'
 import { Count } from '../motion.tsx'
-import { SHARED } from '../site.ts'
 import type { Company } from '../lib/types.ts'
-import { parseCsv, template, toCompany } from '../lib/upload.ts'
-import { Arrow, Band, cr, fmt, PageHead, Section, Stat, word } from '../ui.tsx'
+import { Arrow, Band, cr, fmt, Folding, PageHead, Section, Stat, word } from '../ui.tsx'
 import { Profile } from './companies.tsx'
 import { COVER_WORD } from '../fit-view.tsx'
 import { RATE } from '../lib/fit.ts'
 import { useGroup, useMore } from '../groups.tsx'
-import { ReadReport } from './read-report.tsx'
-import { setUploaded, uploaded } from './labs.tsx'
+import { YourFigures } from '../your-figures.tsx'
 
 
 export function Deals() {
@@ -27,7 +24,7 @@ export function Deals() {
 }
 
 /** Operating margin by year, as bars that hang below the line while the company loses money. */
-function Steps({ c }: { c: Company }) {
+export function Steps({ c }: { c: Company }) {
   const [ref, W] = useWidth<HTMLDivElement>(280), ds = deriveAll(c), v = ds.map((d) => d.ebitdaMargin ?? 0), H = 272, zero = 86, y = (q: number) => zero - Math.max(-58, Math.min(24, q)) * 2.7, w = W / v.length, b = ds.at(-1)!.ebitdaMargin!
   return <div className="min-w-0"><h3 className="text-3xl"><Link className="hover:underline" to={`/companies/${c.id}`}>{brief(c)}</Link></h3><p className="mt-1 min-h-20 lg:min-h-14">{b >= 0 ? `Now keeps ₹${fmt(b)} of every ₹100.` : `Still loses ₹${fmt(-b)} on every ₹100.`}</p><div ref={ref}><svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ds.map((d) => `${d.fy} ${fmt(d.ebitdaMargin, '%')}`).join(', ')}>
     {v.map((q, i) => { const last = i === v.length - 1; return <g key={i}><rect className={q >= 0 ? 'grow-up' : 'grow-up grow-down'} style={{ '--i': i } as React.CSSProperties} x={i * w + 3} y={Math.min(y(q), zero)} width={w - 6} height={Math.max(3, Math.abs(y(q) - zero))} rx="5" fill={last ? (q >= 0 ? 'var(--c2)' : 'var(--s3)') : 'var(--ink)'} opacity={last ? 1 : 0.22} /><text x={(i + 0.5) * w} y={q >= 0 ? y(q) - 8 : y(q) + 19} textAnchor="middle" fontSize="16" fontWeight="760" fill="var(--ink)">{fmt(q, '', 0)}</text><text x={(i + 0.5) * w} y={H - 4} textAnchor="middle" fontSize="12" fill="var(--muted)">{ds[i].fy}</text></g> })}<line x1="0" x2={W} y1={zero} y2={zero} stroke="var(--ink)" strokeWidth="2" /></svg></div></div>
@@ -53,40 +50,19 @@ export function OutlookPage() {
       <div className="grid sm:grid-cols-3 gap-x-6 gap-y-8 my-10"><Stat label="Sales growth landed inside the range" value={`${hit} of ${back.length}`} hint={`A perfect 8-in-10 range would catch about ${Math.round(back.length * 0.8)}`} /><Stat label="Margin landed inside the range" value={`${hitM} of ${back.length}`} hint={hitM / back.length < 0.74 ? 'Company margins jump more than the past suggests' : 'The same 8-in-10 target'} /><Stat label="Average miss on growth" value={`${fmt(avg('missRule'))} points`} hint={`Simply assuming average growth misses by ${fmt(avg('missFlat'))}`} /></div>
       <Back rows={back} /><p className="mt-8 max-w-[68ch]"><strong>What this is not.</strong> {back.length} checks on {companies.length} companies cover only two years, FY25 and FY26. The drift in step one was chosen with some of these companies in view. Every company here survived long enough to be listed, so failures are missing, and a bad year for the whole country could break any of these ranges.</p></Band></>
 }
-function Back({ rows: all }: { rows: ReturnType<typeof tested> }) {
-  const { shown: rows, more } = useMore(all, 24)
-  const [ref, W] = useWidth<HTMLDivElement>(900), left = W < 640 ? 112 : 190, rowH = 27, lo = -30, hi = 110, x = (v: number) => left + ((Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo)) * (W - left - 14), H = rows.length * rowH + 34
+export function Back({ rows: all, first = 24 }: { rows: ReturnType<typeof tested>; first?: number }) {
+  const { shown: rows, more } = useMore(all, first)
+  const [ref, W] = useWidth<HTMLDivElement>(900), left = W < 640 ? 142 : 190, rowH = 27, lo = -30, hi = 110, x = (v: number) => left + ((Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo)) * (W - left - 14), H = rows.length * rowH + 34
   return <div ref={ref}><svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Predicted range and actual sales growth for ${rows.length} company-years.`}>
     {[0, 25, 50, 75, 100].map((t) => <g key={t}><line x1={x(t)} x2={x(t)} y1="0" y2={H - 28} stroke="var(--line)" strokeWidth={t === 0 ? 2 : 1} /><text x={x(t)} y={H - 8} textAnchor="middle" fontSize="13" fill="var(--muted)">{t}%</text></g>)}
     {rows.map((r, i) => <g key={r.c.id + r.fy}><title>{`${r.c.short} ${r.fy}: predicted ${fmt(r.growth[0], '%', 0)} to ${fmt(r.growth[2], '%', 0)}, actual ${fmt(r.actual, '%', 0)}`}</title><text x="0" y={i * rowH + 18} fontSize="13" fill="var(--ink)">{brief(r.c)} {r.fy}</text><rect className="widen" style={{ '--i': i / 3 } as React.CSSProperties} x={x(r.growth[0])} y={i * rowH + 7} width={Math.max(4, x(r.growth[2]) - x(r.growth[0]))} height="13" rx="6.5" fill="var(--sun)" opacity={r.hitG ? 1 : 0.45} /><rect x={x(r.actual) - 2.5} y={i * rowH + 3} width="5" height="21" rx="2.5" className="late-in" fill={r.hitG ? 'var(--ink)' : 'var(--s3)'} /></g>)}</svg><p className="text-sm text-muted mt-2">Marigold bars are the predicted range. Dark marks landed inside it; pink marks missed.</p>{more}</div>
 }
 
-function CopyTemplate() {
-  const [said, say] = useState('')
-  return <><button className="btn" onClick={() => navigator.clipboard.writeText(template()).then(() => say('Copied. Paste it into a blank text file and save it as company.csv.'), () => say('Copying was blocked. Open the site itself to download the template.'))}>Copy the template</button><p role="status" className="text-sm mt-2">{said}</p></>
-}
-
-export function Yours() {
-  const [c, setC] = useState<Company | null>(uploaded), [err, setErr] = useState<string[]>([])
-  const pick = async (e: ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0]; if (!f) return
-    try {
-      if (f.size > 5e6) throw new Error('That file is over 5 MB. Use the template, which is much smaller.')
-      const rows: unknown[][] = /\.xlsx$/i.test(f.name) ? await (await import('read-excel-file/browser')).readSheet(f) : /\.csv$/i.test(f.name) ? parseCsv(await f.text()) : (() => { throw new Error('Choose an .xlsx or .csv file.') })()
-      const r = toCompany(rows, f.name); setErr(r.errors); setC(r.company ?? null); setUploaded(r.company ?? null)
-    } catch (x) { setErr([x instanceof Error ? x.message : 'The file could not be read.']); setC(null); setUploaded(null) }
-  }
-  return <><PageHead colour="neel" art="dawn" title="Analyse your own company" lead="Your file is read inside this browser tab. It is never uploaded, and it is gone when you close the tab." /><div className="wrap pb-16">
-    <ReadReport done={(x) => { setErr([]); setC(x); setUploaded(x) }} />
-    <h2 className="text-3xl mt-12">Or type the figures in</h2><p className="text-muted mt-1">Best for accounts that are not in an annual report, or are scanned pictures.</p>
-    <ol className="grid md:grid-cols-2 gap-5 mt-5"><li className="card p-7 min-w-0"><h3 className="text-2xl">1. Fill in the template</h3><p className="text-muted mt-1 mb-4">Use ₹ crore. Leave a cell blank if you do not have the figure.</p>{SHARED ? <CopyTemplate /> : <a className="btn" download="company-template.csv" href={`data:text/csv;charset=utf-8,${encodeURIComponent('\ufeff' + template())}`}>Download the template</a>}</li><li className="card p-7 min-w-0"><h3 className="text-2xl"><label htmlFor="file">2. Choose the finished file</label></h3><p className="text-muted mt-1 mb-4">Excel (.xlsx) or CSV.</p><input id="file" type="file" accept=".csv,.xlsx" onChange={pick} className="picker" /></li></ol>
-    {err.length > 0 && <div role="alert" className="card border-l-4 border-bad p-4 mt-4"><p className="font-semibold">{c ? 'Some rows need a look' : 'The file could not be used'}</p><ul className="list-disc pl-5 mt-1">{err.slice(0, 8).map((x) => <li key={x}>{x}</li>)}</ul></div>}</div>
-    {c && <div id="your-result"><Profile c={c} key={JSON.stringify(c.years)} /></div>}</>
-}
+export const Yours = () => <YourFigures show={(c) => <Profile c={c} key={JSON.stringify(c.years)} />} />
 
 export function Method() {
   const z = companies.map((c) => ({ c, d: derive(c.years, c.years.length - 1) }))
-  return <><PageHead colour="night" art="contours" title="Method and sources" lead="Every rule and limit on this site, in plain words." /><div className="wrap pb-24 [&_p]:max-w-[68ch]">
+  return <><PageHead colour="night" art="contours" title="Method and sources" lead="Every rule and limit on this site, in plain words." /><Folding value={true}><div className="wrap pt-8 md:pt-0 pb-10 md:pb-24 [&_p]:max-w-[68ch]">
     <Section title="Where figures come from"><p>Every figure is read from the annual report a company publishes on its own website. The site links to that document and does not host a copy. Every figure was looked up again on the page it cites. Where the report is a scanned picture, the figures were read by eye instead. Three totals are recalculated for each year, and a company is published only if all of them match.</p></Section>
     <Section title="Who is covered, and why"><p>Every company is Indian. “Startup” here means a company that grew up on venture money and now publishes audited accounts. Private startups file accounts with the Ministry of Corporate Affairs, which charges for each copy, so they are not included. Banks, insurers and groups with a large lending arm are left out because debt is their raw material, and these measures would misread them. A few well-known companies, such as TCS, Infosys and Hindustan Unilever, are missing because their websites do not allow automatic downloads. You can still <Link className="link" to="/your-company">analyse one from its own figures</Link>.</p><p className="mt-4">Averages come from the Reserve Bank of India: <a className="link" href={RBI.url} target="_blank" rel="noreferrer">{RBI.title}</a>. Startup counts come from the <a className="link" href={STARTUP_INDIA.url} target="_blank" rel="noreferrer">{STARTUP_INDIA.title}</a>.</p></Section>
     <Section title="Choices we made in the accounts"><ul className="grid gap-3 list-disc pl-5 max-w-[68ch]"><li>Only continuing businesses are counted. ITC’s hotels, for example, drop out in the year they became a separate company.</li><li>Where a report shows its share of a joint venture’s profit after the profit line, it is added to profit before tax.</li><li>NTPC and Tata Power sales include the yearly movement in regulatory accounts: money owed by, or to, electricity customers under tariff rules.</li><li>ONGC reports staff costs only in a note, so they are taken from there and removed from other costs.</li><li>Fees to outside contractors count as other costs, not staff costs.</li><li>Travel, payment and investing apps hold money for customers and partners. It can make their unpaid bills and yearly cash swing widely.</li></ul></Section>
@@ -96,5 +72,5 @@ export function Method() {
     <Section title="Reading a PDF"><p>Your own annual report is read by fixed rules inside your browser, with no AI service and no upload. It finds the consolidated profit and loss statement, balance sheet and cash flow statement, then tests the figures against the totals printed there. Every figure shows its page and can be corrected before use. Scanned reports cannot be read.</p></Section>
     <Section title="Key terms"><dl className="grid gap-4">{[['EBITDA', 'Operating profit before interest, tax and depreciation. Other income and one-off items are left out.'], ['One-off items', 'Gains and losses the report marks as exceptional. Two large investment gains, at Nazara and Dixon in FY26, are moved here from other income so that they do not hide the usual profit.'], ['Net debt', 'Borrowings, leases and debt-like dues, less cash and current investments.'], ['Interest cover', 'Operating profit after depreciation, divided by finance costs.'], ['Free cash flow', 'Cash from operations, less spending on equipment and intangible assets.'], ['Payable days', 'Trade payables against materials and other expenses.'], ['Months of cash', 'Cash and current investments, divided by the cash a loss-making company used in the year after investment.'], ['Crore', 'Ten million. ₹1 crore is ₹10,000,000.']].map(([t, x]) => <div key={t}><dt className="font-semibold">{t}</dt><dd className="text-muted max-w-[68ch]">{x}</dd></div>)}</dl></Section>
     <Section title="Altman Z″-score" lead="A published distress formula, shown for comparison. Above 5.85 is usually read as safe and below 4.15 as distressed."><div className="card overflow-auto max-w-xl max-h-[32rem]" tabIndex={0} role="region" aria-label="Altman scores"><table className="w-full"><tbody>{z.map(({ c, d }) => <tr key={c.id} className="border-b border-line last:border-0"><td className="p-3">{c.short}</td><td className="p-3 num text-right">{fmt(d.altmanZ, '', 2)}</td></tr>)}</tbody></table></div></Section>
-    <Section title="What this site does not do"><p>It gives no buy, sell or price view on any security, and it does not predict share prices. Diagnoses come from fixed rules. They are prompts for questions, not conclusions about a company or its management.</p></Section></div></>
+    <Section title="What this site does not do"><p>It gives no buy, sell or price view on any security, and it does not predict share prices. Diagnoses come from fixed rules. They are prompts for questions, not conclusions about a company or its management.</p></Section></div></Folding></>
 }
